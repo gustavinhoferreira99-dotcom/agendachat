@@ -432,9 +432,20 @@ footer a{color:var(--mu)}
   <button class="pxbtn" id="pxcopy">Copiar código Pix</button>
   <div class="pxw"><i></i><span>Aguardando o pagamento…</span></div>
   <p class="pxn">O Pix aparece no nome de José Gustavo Ferreira Silva, responsável pelo AgendaChat. Vale por 30 minutos.</p></div>
- <div id="px3" hidden style="text-align:center"><h3>Pagamento aprovado! ✅</h3><p class="pxs">Seu kit já está liberado e vamos abrir ele agora. Também mandamos o acesso para <b id="pxok"></b>, para você entrar depois.</p>
-  <a class="pxbtn" id="pxacc" href="/bonus/" style="text-decoration:none">Acessar meu kit agora</a></div>
-</div></div>
+ <div id="px3" hidden><div style="text-align:center"><div style="font-size:13px;color:#4ade80;font-weight:700;letter-spacing:.5px">✅ PAGAMENTO APROVADO · SEU KIT ESTÁ LIBERADO</div>
+  <p class="pxs" style="margin:6px 0 0;font-size:12.5px">Também mandamos o acesso do Kit para <b id="pxok"></b>.</p>
+  <div style="font-size:40px;margin:10px 0 0">🎁</div>
+  <h3 style="margin-top:4px">Você ganhou 14 dias grátis do AgendaChat</h3>
+  <p class="pxs">As artes e o QR code do seu Kit chamam o cliente para <b>agendar online</b>. Com o AgendaChat, o agendamento cai direto na sua agenda, sem você parar o corte para responder WhatsApp.</p></div>
+  <div class="pxr" style="display:block"><ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.7;color:var(--mu)">
+    <li>Cliente agenda sozinho pelo link, 24 horas por dia</li>
+    <li>Cliente não instala app nem cria cadastro</li>
+    <li>Vários barbeiros sem pagar a mais</li></ul></div>
+  <button class="pxbtn" id="pxtrial">Ativar meus 14 dias grátis</button>
+  <a class="pxbtn pxgh" href="/#demo" target="_blank" rel="noopener" onclick="ev('kit_demo')" style="text-decoration:none;text-align:center">Ver o sistema funcionando</a>
+  <p class="pxs" style="text-align:center;font-size:12.5px;margin:10px 0 0">Sem cartão de crédito. Leva 1 minuto: é só colocar o nome da barbearia e o WhatsApp. Depois dos 14 dias, você escolhe se quer continuar.</p>
+  <a class="pxwa" id="pxacc" href="/bonus/" onclick="ev('kit_open')" style="font-size:14px">Agora não, abrir meu Kit →</a></div>
+ </div></div>
 <div class="bar" id="bar" aria-hidden="true"><div><b>R$ 19,90</b><small>pagamento único</small></div><a class="cta" href="#oferta" data-buy="barra" tabindex="-1">Quero meu kit</a></div>
 
 <script>
@@ -469,6 +480,7 @@ function pxShow(n){[1,2,3].forEach(k=>$px('px'+k).hidden=k!==n)}
 function pxOpen(){$px('pxm').classList.add('on');document.body.style.overflow='hidden';if(!pxId){pxShow(1);setTimeout(()=>$px('pxem').focus(),80)}}
 function pxClose(){if(!pxId&&!window.__pxc){window.__pxc=1;ev('kit_close')}$px('pxm').classList.remove('on');document.body.style.overflow=''}
 $px('pxx').onclick=pxClose;$px('pxm').addEventListener('click',e=>{if(e.target.id==='pxm')pxClose()});
+$px('pxtrial').onclick=()=>{ev('kit_trial');try{localStorage.removeItem('ag:kit')}catch(_){};setTimeout(()=>{location.href='/?admin'},250)};
 $px('pxcard').onclick=()=>{ev('kit_card');try{fbq('track','InitiateCheckout',{content_name:'Kit de Marketing para Barbearia',value:19.90,currency:'BRL'})}catch(_){};setTimeout(()=>{location.href=KIT_PAY},120)};
 $px('pxgo').onclick=async()=>{const em=$px('pxem').value.trim();$px('pxerr').textContent='';
  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){$px('pxerr').textContent='Confira o e-mail.';return}
@@ -483,7 +495,7 @@ $px('pxgo').onclick=async()=>{const em=$px('pxem').value.trim();$px('pxerr').tex
 $px('pxcopy').onclick=async()=>{const c=$px('pxcode').textContent;try{await navigator.clipboard.writeText(c)}catch(_){const t=document.createElement('textarea');t.value=c;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}$px('pxcopy').textContent='Código copiado ✓';setTimeout(()=>$px('pxcopy').textContent='Copiar código Pix',2500)};
 
 function pxSb(){return new Promise(res=>{if(window.supabase)return res(window.supabase);const t=document.createElement('script');t.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';t.onload=()=>res(window.supabase);t.onerror=()=>res(null);document.head.appendChild(t)})}
-async function pxLogin(em,pw){try{const S=await pxSb();if(!S)return;const c=S.createClient(SB,SK);const {error}=await c.auth.signInWithPassword({email:em,password:pw});if(!error)setTimeout(()=>{location.href='/bonus/'},1500)}catch(_){}}
+async function pxLogin(em,pw){try{const S=await pxSb();if(!S)return;const c=S.createClient(SB,SK);const {error}=await c.auth.signInWithPassword({email:em,password:pw});}catch(_){}}
 async function pxPoll(){if(!pxId)return;try{const r=await fetch(PXF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'status',id:pxId})});const j=await r.json();
  if(j.status==='approved'){clearInterval(pxT);pxShow(3);$px('pxm').classList.add('on');if(j.pw&&j.email)pxLogin(j.email,j.pw)}
  else if(j.status==='cancelled'||j.status==='rejected'){clearInterval(pxT);pxId=null;pxShow(1);$px('pxerr').textContent='O Pix expirou. Gere um novo.'}}catch(_){}}
