@@ -213,6 +213,9 @@ footer a{color:var(--mu)}
 .pxw{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--mu);font-size:14px;margin-top:12px}
 .pxw i{width:10px;height:10px;border-radius:50%;background:var(--ac);animation:pxp 1.2s infinite}
 @keyframes pxp{50%{opacity:.25}}
+.pxg{display:flex;gap:10px;align-items:flex-start;background:rgba(31,174,91,.10);border:1px solid rgba(31,174,91,.35);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:13.5px;line-height:1.4}
+.pxsafe{font-size:12.5px;color:var(--mu);text-align:center;margin:10px 0 0}
+.pxwa{display:block;text-align:center;margin-top:14px;font-size:13.5px;color:var(--mu);text-decoration:underline}
 .pxn{font-size:12px;color:var(--mu2);margin:12px 0 0;text-align:center}
 .pxx{float:right;background:none;border:0;color:var(--mu);font-size:26px;line-height:1;cursor:pointer;margin:-6px -4px 0 0}
 .pxe{color:#ff8a80;font-size:13px;margin-top:8px;min-height:1em}
@@ -414,13 +417,15 @@ footer a{color:var(--mu)}
 
 <div class="pxm" id="pxm" role="dialog" aria-modal="true" aria-labelledby="pxt"><div class="pxb">
  <button class="pxx" id="pxx" aria-label="Fechar">×</button>
- <div id="px1"><h3 id="pxt">Pague com Pix</h3><p class="pxs">Aprovação na hora. O acesso é liberado no seu e-mail.</p>
+ <div id="px1"><h3 id="pxt">Falta só 1 passo</h3><p class="pxs">Pagou, o acesso chega no seu e-mail <b>na hora</b>. Sem mensalidade.</p>
   <div class="pxr"><span>Kit de Marketing para Barbearia<br><small style="color:var(--mu2)">17 ferramentas · pagamento único</small></span><b>R$ 19,90</b></div>
-  <label for="pxe">Seu e-mail (é com ele que você acessa o kit)</label><input id="pxem" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@gmail.com">
+  <div class="pxg">🛡️ <span><b>Garantia de 7 dias.</b> Não gostou? Devolvemos 100% do valor, sem perguntas.</span></div>
+  <label for="pxem">Seu e-mail (é com ele que você acessa o kit)</label><input id="pxem" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@gmail.com">
   <div class="pxe" id="pxerr"></div>
   <button class="pxbtn" id="pxgo">Gerar Pix de R$ 19,90</button>
+  <p class="pxsafe">🔒 Pagamento seguro processado pelo <b>Mercado Pago</b></p>
   <button class="pxbtn pxgh" id="pxcard">Prefiro pagar com cartão</button>
-  <p class="pxn">Garantia de 7 dias: se não gostar, devolvemos seu dinheiro.</p></div>
+  <a class="pxwa" href="https://wa.me/5584998299967?text=Oi!%20Tenho%20uma%20d%C3%BAvida%20antes%20de%20comprar%20o%20Kit%20de%20Marketing" target="_blank" rel="noopener" onclick="ev('kit_wa')">💬 Ficou com dúvida? Fale com a gente no WhatsApp</a></div>
  <div id="px2" hidden><h3>Pix gerado</h3><p class="pxs">Abra o app do seu banco e pague pelo QR Code ou pelo código "copia e cola".</p>
   <img class="pxq" id="pxqr" alt="QR Code do Pix">
   <div class="pxc" id="pxcode"></div>
@@ -462,7 +467,7 @@ const PXF='https://cdejbtrdfogzerqwjplz.supabase.co/functions/v1/kit-pix';let px
 const $px=id=>document.getElementById(id);
 function pxShow(n){[1,2,3].forEach(k=>$px('px'+k).hidden=k!==n)}
 function pxOpen(){$px('pxm').classList.add('on');document.body.style.overflow='hidden';if(!pxId){pxShow(1);setTimeout(()=>$px('pxem').focus(),80)}}
-function pxClose(){$px('pxm').classList.remove('on');document.body.style.overflow=''}
+function pxClose(){if(!pxId&&!window.__pxc){window.__pxc=1;ev('kit_close')}$px('pxm').classList.remove('on');document.body.style.overflow=''}
 $px('pxx').onclick=pxClose;$px('pxm').addEventListener('click',e=>{if(e.target.id==='pxm')pxClose()});
 $px('pxcard').onclick=()=>{ev('kit_card');try{fbq('track','InitiateCheckout',{content_name:'Kit de Marketing para Barbearia',value:19.90,currency:'BRL'})}catch(_){};setTimeout(()=>{location.href=KIT_PAY},120)};
 $px('pxgo').onclick=async()=>{const em=$px('pxem').value.trim();$px('pxerr').textContent='';
