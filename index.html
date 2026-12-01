@@ -973,7 +973,7 @@ function ppOpen(k){ppK=k==='v'?'v':'m';const d=PPD[ppK];const loja=(typeof cfg!=
  $pp('ppl').innerHTML=d.l.map(x=>'<li>'+esc(x)+'</li>').join('');$pp('ppgo').textContent='Gerar Pix de '+d.v;$pp('ppnote').textContent=d.note;$pp('pperr').textContent='';
  if(!ppId)ppShow(1);$pp('ppm').classList.add('on');document.body.style.overflow='hidden'}
 function ppClose(){$pp('ppm').classList.remove('on');document.body.style.overflow=''}
-$pp('ppx').onclick=ppClose;$pp('ppm').addEventListener('click',e=>{if(e.target.id==='ppm')ppClose()});
+function ppBind(){$pp('ppx').onclick=ppClose;$pp('ppm').addEventListener('click',e=>{if(e.target.id==='ppm')ppClose()});
 $pp('ppcard').onclick=()=>{const u=PAY[ppK];if(u)window.open(u+(u.includes('?')?'&':'?')+'email='+encodeURIComponent(uemail),'_blank')};
 $pp('ppgo').onclick=async()=>{const bt=$pp('ppgo'),lbl=bt.textContent;bt.disabled=true;bt.textContent='Gerando Pix…';$pp('pperr').textContent='';
  try{const {data:{session}}=await sb.auth.getSession();if(!session)throw new Error('Entre na sua conta para assinar.');
@@ -983,10 +983,11 @@ $pp('ppgo').onclick=async()=>{const bt=$pp('ppgo'),lbl=bt.textContent;bt.disable
  catch(err){$pp('pperr').textContent=(err.message&&err.message!=='erro')?err.message:'Não consegui gerar o Pix. Tente de novo ou pague pelo cartão.'}
  finally{bt.disabled=false;bt.textContent=lbl}};
 $pp('ppcopy').onclick=async()=>{const c=$pp('ppcode').textContent;try{await navigator.clipboard.writeText(c)}catch(_){const t=document.createElement('textarea');t.value=c;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}$pp('ppcopy').textContent='Código copiado ✓';setTimeout(()=>$pp('ppcopy').textContent='Copiar código Pix',2500)};
+$pp('ppdone').onclick=()=>location.reload();}
 async function ppPoll(){if(!ppId)return;try{const r=await fetch(PPF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'status',id:ppId})});const j=await r.json();
  if(j.status==='approved'){clearInterval(ppT);ppId=null;$pp('ppok').textContent=ppK==='v'?'Sua barbearia agora é vitalícia no AgendaChat. Obrigado pela confiança!':'Sua barbearia está com o plano mensal ativo por 31 dias. Obrigado pela confiança!';ppShow(3);$pp('ppm').classList.add('on')}
  else if(j.status==='cancelled'||j.status==='rejected'){clearInterval(ppT);ppId=null;ppShow(1);$pp('pperr').textContent='O Pix expirou. Gere um novo.'}}catch(_){}}
-$pp('ppdone').onclick=()=>location.reload();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ppBind);else ppBind();
 </script>
 
 <div class="ppm" id="ppm" role="dialog" aria-modal="true"><div class="ppb">
