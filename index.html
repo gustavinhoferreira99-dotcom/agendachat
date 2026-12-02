@@ -685,6 +685,54 @@ html.cmon body{overflow:hidden}
   .rd .cmx{left:256px}
 }
 
+/* ===== Equipe com login ===== */
+.stacc{margin-top:6px}
+.stbox{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--bd);border-radius:16px;background:color-mix(in srgb,var(--ac) 5%,transparent)}
+.stbox .btn{margin:0!important}
+.strole{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.strole button{text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--bd);background:transparent;color:var(--tx,inherit);font:inherit;cursor:pointer}
+.strole button b{display:block;font-size:14px}.strole button small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+.strole button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,transparent)}
+.stg .nm small{display:block;color:var(--mu);font-size:12px;font-weight:400;margin-top:1px}
+.stst{display:flex;align-items:center;gap:10px}
+.stst .dt{width:10px;height:10px;border-radius:50%;background:#2ea44f;box-shadow:0 0 0 4px rgba(46,164,79,.18)}
+.stst.off .dt{background:#888;box-shadow:none}
+.stst b{display:block;font-size:14px}.stst small{color:var(--mu);font-size:12.5px}
+.st2{display:flex;gap:8px;flex-wrap:wrap}.st2 .btn{flex:1;min-width:150px}
+.stlk{display:flex;flex-direction:column;gap:6px}
+.stsw .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.stsw .hd h3{margin:0}.stsw .hd span{color:var(--mu);font-size:12px}
+.stavs{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}
+.stavs::-webkit-scrollbar{display:none}
+.stav{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;width:62px;background:none;border:0;color:var(--tx,inherit);font:inherit;cursor:pointer;padding:0}
+.stav .eqav{width:52px;height:52px;border-radius:50%;opacity:.55;transition:.15s;outline:2px solid transparent;outline-offset:2px}
+.stav small{font-size:12px;color:var(--mu);max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stav.on .eqav{opacity:1;outline-color:var(--ac)}.stav.on small{color:var(--tx,inherit);font-weight:700}
+.sthd .stme{display:flex;align-items:center;gap:12px}
+.sthd .stav{width:auto}.sthd .stav .eqav{opacity:1;width:48px;height:48px}
+.sthd .stme>div{flex:1;min-width:0}.sthd small{display:block;color:var(--mu);font-size:12px}.sthd b{display:block;font-size:18px}.sthd span{display:block;color:var(--mu);font-size:12.5px}
+.stout{width:auto!important;margin:0!important;padding:8px 14px!important}
+.stpay{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.stpay span{font-size:12.5px;color:var(--mu);margin-right:2px}
+#v-stf .sa .sure{background:#b42318!important;color:#fff!important}
+.stblk summary{cursor:pointer;list-style:none;display:flex;flex-direction:column}.stblk summary::-webkit-details-marker{display:none}
+.stblk summary span{color:var(--mu);font-size:12.5px}
+.stblk .btn{margin-top:8px}
+.stcm .hd{display:flex;justify-content:space-between;align-items:baseline}.stcm .hd h3{margin:0}.stcm .hd span{color:var(--mu);font-size:12.5px;text-transform:capitalize}
+.stn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.stn div{padding:10px;border:1px solid var(--bd);border-radius:12px}.stn small{display:block;color:var(--mu);font-size:12px}.stn b{font-size:16px}
+.sttot{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--ac) 14%,transparent)}.sttot b{font-size:20px}
+.stpw label{display:block;margin-top:10px}
+#sttoast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#1f1f1f;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:9999}
+#sttoast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:1024px){#v-stf,#v-stp{max-width:720px;margin:0 auto}}
+.rdst .rdb,.rdst .rdq,.rdst #v-own{display:none!important}
+.stmeav{width:52px!important;height:52px!important;border-radius:16px!important;font-size:22px!important;display:grid!important;place-items:center!important;line-height:1}
+.stnv{min-width:40px;height:36px;padding:0 12px;margin-left:6px;border-radius:12px;border:1px solid var(--bd);background:transparent;color:var(--tx,inherit);font:700 14px inherit;cursor:pointer}
+.stav .eqav{display:grid!important;place-items:center!important;line-height:1}
+.stpwr{display:flex;gap:6px;align-items:center}.stpwr .fi{flex:1;font-family:ui-monospace,monospace;letter-spacing:.5px}.stpwr .stnv{margin:0;height:44px}
+.stnp{display:flex;flex-direction:column;gap:8px}.stnp[hidden]{display:none}
+.stbt{display:flex;flex-direction:column;gap:6px}
+
 </style>
 <!-- Pixel da Meta (Agendachat Divulgação + conjunto da conta de anúncios 999866409577770). Não carrega nas páginas de agendamento dos clientes das barbearias (?s=). -->
 <script>
@@ -1026,7 +1074,7 @@ async function owner(){
   $('#sw').hidden=false;uemail=session.user.email||'';
   if(!q.has('loja')&&(await sb.rpc('is_admin')).data===true)return admin();
   const {data}=await sb.from('shops').select(SCOLS).eq('owner',session.user.id).maybeSingle();
-  if(!data){show('v-onb');return}shop=data;await loadComm();panel()}
+  if(!data){if(window.staffGo&&await staffGo(session))return;show('v-onb');return}shop=data;await loadComm();panel()}
 $('#on-name').oninput=e=>{$('#on-slug').value=slugify(e.target.value)};
 $('#on-go').onclick=async()=>{const name=$('#on-name').value.trim(),s=$('#on-slug').value.trim(),wa=$('#on-wa').value.replace(/\D/g,''),e=$('#on-e');e.textContent='';
   if(!name||!/^[a-z0-9-]{3,30}$/.test(s)){e.textContent='Informe o nome e um link com 3 a 30 letras minúsculas, números ou hífen.';return}
@@ -1881,6 +1929,7 @@ function open(n){ED={old:n};DEL=0;const f=fichaOf(n),sv=svcNames(),cm=(shop.comm
   <button type="button" class="btn" data-eqsave>${isNew?'Cadastrar profissional':'Salvar alterações'}</button>
   ${isNew?'':'<button type="button" class="btn ghost eqrm" data-eqdel>Remover profissional</button>'}
   <button type="button" class="btn ghost" data-eqx>Cancelar</button></div>`;
+  try{window.EQ.onOpen&&EQ.onOpen(n,sh)}catch(_){}
   sh.classList.add('on');if(isNew)setTimeout(()=>$('#eqn').focus(),50)}
 
 function readH(){const h={};sh.querySelectorAll('.eqd').forEach(r=>{const w=+r.dataset.w,on=r.querySelector('[data-eqon]').checked,g=k=>+r.querySelector(`[data-k="${k}"]`).value;
@@ -1905,6 +1954,7 @@ async function save(){const old=ED.old,name=$('#eqn').value.replace(/[,\n]/g,' '
   if(old&&old!==name){ /* renomeado: os agendamentos e bloqueios passam para o novo nome */
     try{await sb.from('bookings').update({barber:name}).eq('shop_id',shop.id).eq('barber',old);BK.forEach(x=>{if(x.barber===old)x.barber=name})}catch(_){}
     try{const {data}=await sb.from('blocks').select('*').eq('shop_id',shop.id).eq('barber',old);for(const k of data||[]){const {id,created_at,...r}=k;await sb.from('blocks').insert({...r,barber:name});await sb.from('blocks').delete().eq('id',id)}}catch(_){}
+    try{EQ.onRename&&await EQ.onRename(old,name)}catch(_){}
     if(A.bar===old)A.bar=name}
   persist();try{await savePriv()}catch(_){}
   close();list();try{toast(old?'Ficha de '+name+' salva.':name+' cadastrado na equipe.')}catch(_){}}
@@ -1913,6 +1963,7 @@ async function del(){const n=ED.old;if(!DEL){DEL=1;const fut=BK.filter(b=>b.barb
   const b=sh.querySelector('[data-eqdel]');b.textContent='Toque de novo para remover '+n;err(fut?`${n} tem ${fut} agendamento${fut>1?'s':''} futuro${fut>1?'s':''}. Eles continuam marcados; confira na Agenda.`:'');return}
   const st={...(shop.staff||{})},ph={...(shop.barber_photos||{})},cm={...(shop.commissions||{})};delete st[n];delete ph[n];delete cm[n];delete PRIV[n];
   shop.barbers=team().filter(x=>x!==n).join(', ');shop.staff=st;shop.barber_photos=ph;shop.commissions=cm;const fb=$('#f-barbers');if(fb)fb.value=shop.barbers;
+  try{EQ.onDel&&EQ.onDel(n)}catch(_){}
   if(A.bar===n)A.bar='';persist();try{await savePriv()}catch(_){}close();list();try{toast(n+' removido da equipe.')}catch(_){}}
 
 sh.addEventListener('click',e=>{const t=e.target;
@@ -2087,6 +2138,147 @@ window.openComissoes=openCm;
   add.forEach(([t,l])=>{if(have.has(t))return;const b=document.createElement('button');b.type='button';b.className='dk';b.dataset.rt=t;b.innerHTML=icon(t)+'<span>'+l+'</span>';nav.insertBefore(b,plus);
     if(t=='f'){const c=document.createElement('button');c.type='button';c.className='dk';c.innerHTML=icon('f').replace('<svg','<svg style="opacity:.8"')+'<span>Comissões</span>';c.onclick=()=>{go_f();setTimeout(()=>window.openComissoes&&openComissoes(''),300)};nav.insertBefore(c,plus)}});
   function go_f(){const b=nav.querySelector('[data-rt="f"]');if(b)b.click()}
+})();
+
+</script>
+<script>
+/* ===== Equipe com login: acesso do profissional, troca de agenda do dono e painel do profissional =====
+   O profissional entra com o próprio e-mail e senha e vê SÓ a agenda dele (ou a de todos, se for líder).
+   Ele nunca abre o painel do dono: faturamento, despesas, comissões dos outros, clientes e configurações ficam fora.
+   Tudo o que ele lê ou altera passa por funções do banco que conferem quem é ele (staff_*). */
+(()=>{
+const FN=(typeof SUPA_URL!=='undefined'?SUPA_URL:'')+'/functions/v1/staff-invite';
+const tst=t=>{let e=document.getElementById('sttoast');if(!e){e=document.createElement('div');e.id='sttoast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
+const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),blkFull=k=>k.from_slot=='00:00'&&k.to_slot=='23:59';
+try{AUTHERR['User is banned']='Seu acesso foi desativado pelo dono da barbearia.'}catch(_){}
+let ST={};               // dono: acessos da equipe {nome: linha de shop_staff}
+let ME=null,SD={d:'',bar:'',BK:[],BL:[],CM:null,sel:null,cx:''}; // profissional
+
+/* ---------- DONO: acessos ---------- */
+async function loadST(){if(!shop)return;try{const {data}=await sb.from('shop_staff').select('*').eq('shop_id',shop.id);ST={};(data||[]).forEach(r=>ST[r.barber]=r)}catch(_){ST={}}}
+async function call(body){const {data:{session}}=await sb.auth.getSession();
+  const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(session?session.access_token:''),apikey:typeof SUPA_KEY!=='undefined'?SUPA_KEY:''},body:JSON.stringify({shop_id:shop.id,...body})});
+  let j={};try{j=await r.json()}catch(_){}if(!r.ok||j.error)throw new Error(j.error||'Não foi possível concluir. Tente de novo.');return j}
+const waNum=n=>{const w=((window.EQ&&EQ.priv()[n])||{}).wa||'';let d=w.replace(/\D/g,'');if(d&&d.length<=11)d='55'+d;return d};
+const waMsg=(n,email,pw)=>`Olá, ${n.split(' ')[0]}! 👋\n\nVocê foi cadastrado como profissional na *${shop.name}* no *AgendaChat*.\n\nPara acessar sua agenda:\n🔗 Link: https://agendachat.digital/?admin\n📧 E-mail: ${email}\n🔑 Senha: ${pw}\n\nQualquer dúvida, fale comigo.`;
+const genPw=()=>{const c='abcdefghjkmnpqrstuvwxyz23456789';let o='';const r=crypto.getRandomValues(new Uint32Array(8));r.forEach(x=>o+=c[x%c.length]);return o};
+
+function accessHtml(n){const r=ST[n],p=(r&&r.perms)||{};
+  const tg=(k,t,s,on)=>`<label class="eqsw row stg"><span class="nm">${t}<small>${s}</small></span><input type="checkbox" data-stp="${k}" ${on?'checked':''}><span></span></label>`;
+  const role=`<div class="strole"><button type="button" data-strl="colaborador" class="${!r||r.role!='lider'?'on':''}"><b>Colaborador</b><small>Vê só a própria agenda</small></button><button type="button" data-strl="lider" class="${r&&r.role=='lider'?'on':''}"><b>Líder</b><small>Vê a agenda de todos</small></button></div>`;
+  const perms=tg('past','Mexer em dias que já passaram','Marcar como concluído ou faltou depois do dia',p.past)+tg('contacts','Ver o telefone dos clientes','Sem isso, o telefone aparece escondido',p.contacts);
+  const head=`<p class="eqsub">Acesso ao app</p><p class="fine">${esc(n)} entra com o próprio e-mail e senha e vê a agenda. Não vê faturamento, despesas, comissões dos outros nem as configurações da barbearia.</p>`;
+  const pwf=`<label><small>Senha do colaborador</small><div class="stpwr"><input class="fi" id="stpw" type="text" autocomplete="off" maxlength="72" value="${genPw()}"><button type="button" class="stnv" data-stgen aria-label="Gerar outra senha">↻</button></div></label>`;
+  if(!r)return head+`<div class="stbox"><label><small>E-mail de ${esc(n.split(' ')[0])}</small><input class="fi" id="stem" type="email" inputmode="email" autocomplete="off" maxlength="120" placeholder="email@exemplo.com"></label>${pwf}${role}${perms}
+    <p class="eqerr" id="ster"></p><button type="button" class="btn" data-stinv>Criar acesso e enviar pelo WhatsApp</button><p class="fine">A mensagem sai pronta com o link de entrada, o e-mail e a senha.</p></div>`;
+  return head+`<div class="stbox"><div class="stst ${r.active?'ok':'off'}"><span class="dt"></span><div><b>${r.active?'Acesso ativo':'Acesso desativado'}</b><small>${esc(r.email)}</small></div></div>${role}${perms}
+    <p class="eqerr" id="ster"></p><div class="stnp" hidden>${pwf}<button type="button" class="btn" data-stpass>Salvar senha e enviar pelo WhatsApp</button></div><div class="st2"><button type="button" class="btn ghost" data-stnew>${r.active?'Trocar senha':'Reativar com nova senha'}</button>${r.active?'<button type="button" class="btn ghost eqrm" data-stoff>Desativar acesso</button>':''}</div></div>`}
+
+function mountAccess(n,sh){const old=sh.querySelector('.stacc');if(old)old.remove();if(!n)return;
+  const box=document.createElement('div');box.className='stacc';box.innerHTML=accessHtml(n);const er=sh.querySelector('#eqer');er.parentNode.insertBefore(box,er);
+  const R={role:(ST[n]&&ST[n].role)||'colaborador'},serr=t=>{const e=box.querySelector('#ster');if(e)e.textContent=t||''};
+  const perms=()=>{const o={};box.querySelectorAll('[data-stp]').forEach(i=>o[i.dataset.stp]=i.checked);return o};
+  const saveRow=async()=>{const r=ST[n];if(!r)return;const v={role:R.role,perms:perms()};const {error}=await sb.from('shop_staff').update(v).eq('id',r.id);if(error){serr('Não foi possível salvar a permissão.');return}Object.assign(r,v);tst('Permissões de '+n+' salvas.')};
+  const send=(j,pw)=>{const msg=waMsg(n,j.email,pw),w=waNum(n);
+    box.querySelector('#ster').innerHTML='';const lk=document.createElement('div');lk.className='stlk';
+    lk.innerHTML=`<p class="fine">${w?'Abrimos o WhatsApp com a mensagem pronta.':'Cadastre o WhatsApp acima para enviar direto. Por enquanto, copie a mensagem:'}</p><button type="button" class="btn ghost" data-stcp>Copiar mensagem com a senha</button>`;
+    box.querySelector('.stbox').appendChild(lk);lk.querySelector('[data-stcp]').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(msg);tst('Mensagem copiada.')};
+    if(w)window.open('https://wa.me/'+w+'?text='+encodeURIComponent(msg),'_blank')};
+  box.addEventListener('click',async e=>{const t=e.target;
+    const rl=t.closest('[data-strl]');if(rl){R.role=rl.dataset.strl;box.querySelectorAll('[data-strl]').forEach(b=>b.classList.toggle('on',b===rl));if(ST[n])saveRow();return}
+    if(t.closest('[data-stgen]')){box.querySelector('#stpw').value=genPw();return}
+    if(t.closest('[data-stnew]')){const np=box.querySelector('.stnp');np.hidden=!np.hidden;return}
+    const b=t.closest('[data-stinv],[data-stpass],[data-stoff]');if(!b||b.disabled)return;serr('');
+    if(b.dataset.stoff!=null&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Toque de novo para desativar';return}
+    const tx=b.textContent;b.disabled=true;b.textContent='Aguarde…';
+    try{
+      const pw=(box.querySelector('#stpw')||{}).value||'';
+      if(b.dataset.stinv!=null){const email=box.querySelector('#stem').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))throw new Error('Digite um e-mail válido.');
+        if(pw.length<6)throw new Error('A senha precisa ter pelo menos 6 caracteres.');
+        const j=await call({action:'invite',barber:n,email,password:pw,role:R.role,perms:perms()});await loadST();mountAccess(n,sh);send(j,pw);tst('Acesso de '+n+' criado.')}
+      else if(b.dataset.stpass!=null){if(pw.length<6)throw new Error('A senha precisa ter pelo menos 6 caracteres.');const j=await call({action:'pass',barber:n,password:pw});await loadST();mountAccess(n,sh);send(j,pw);tst('Senha de '+n+' trocada.')}
+      else{await call({action:'off',barber:n});await loadST();mountAccess(n,sh);tst('Acesso de '+n+' desativado.')}
+    }catch(x){b.disabled=false;b.textContent=tx;serr(x.message)}});
+  box.addEventListener('change',e=>{if(e.target.dataset.stp&&ST[n])saveRow()})}
+
+if(window.EQ){
+  EQ.onOpen=(n,sh)=>{mountAccess(n,sh);loadST().then(()=>{if(sh.classList.contains('on'))mountAccess(n,sh)})};
+  EQ.onRename=async(o,n)=>{if(ST[o]){await sb.from('shop_staff').update({barber:n}).eq('id',ST[o].id);ST[n]={...ST[o],barber:n};delete ST[o]}};
+  EQ.onDel=n=>{if(ST[n])call({action:'off',barber:n}).catch(()=>{})};
+}
+
+/* ---------- DONO: trocar de agenda com um toque ---------- */
+function avS(n,on,lbl){const ph=n&&(((shop||(ME&&ME.shop)||{}).barber_photos)||{})[n];return `<button type="button" class="stav${on?' on':''}" data-stbar="${esc(n||'')}"><span class="eqav">${ph?`<img src="${esc(ph)}" alt="">`:n?esc(n.charAt(0).toUpperCase()):'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2.5 1.5-4.5 4-4.5s3 1 3 3"/></svg>'}</span><small>${esc(lbl||n)}</small></button>`}
+const baseDraw=drawAg;
+drawAg=function(){baseDraw.apply(this,arguments);const el=$('#t-a'),ns=team();if(!el||ns.length<2)return;
+  const s=document.createElement('div');s.className='card stsw';s.innerHTML=`<div class="hd"><h3>Agenda de</h3><span>Toque para trocar</span></div><div class="stavs">${avS('',!A.bar,'Todos')}${ns.map(n=>avS(n,A.bar===n)).join('')}</div>`;
+  el.prepend(s);const ab=$('#ab');if(ab)ab.classList.add('eqhide')};
+document.addEventListener('click',e=>{const b=e.target.closest('#t-a [data-stbar]');if(!b)return;A.bar=b.dataset.stbar;drawAg()});
+
+/* o visual escuro do painel também vale para as telas do profissional (sem o menu do dono) */
+function rdOn(v){if(v._rd)return;v._rd=1;const sync=()=>{const on=v.classList.contains('on');document.documentElement.classList.toggle('rdst',on);if(on)document.documentElement.classList.add('rd')};new MutationObserver(sync).observe(v,{attributes:true,attributeFilter:['class']});sync()}
+/* ---------- PROFISSIONAL: painel ---------- */
+window.staffGo=async function(session){
+  const {data,error}=await sb.rpc('my_staff');const r=!error&&data&&data[0];
+  if(!r){const {data:old}=await sb.from('shop_staff').select('id').eq('user_id',session.user.id).limit(1);
+    if(old&&old.length){msg('Acesso desativado','O dono da barbearia desativou seu acesso à agenda. Fale com ele se achar que é um engano.');return true}return false}
+  ME=r;const {data:sp}=await sb.from('shops').select(SCOLS).eq('id',r.shop_id).maybeSingle();ME.shop=sp||{name:r.shop_name,color:'#a4262c',emoji:'💈'};
+  cfg=ME.shop;try{theme()}catch(_){}
+  staffPanel();return true};
+
+const STT2={agendado:['Agendado','trial'],confirmado:['Confirmado','ok'],concluido:['Concluído','ok'],faltou:['Faltou','bad'],cancelado:['Cancelado','']};
+const PM2={dinheiro:'Dinheiro',pix:'Pix',cartao:'Cartão'};
+const today=()=>key(new Date());
+function staffPanel(){cfg=ME.shop;try{theme()}catch(_){}
+  let v=$('#v-stf');if(!v){v=document.createElement('div');v.className='view';v.id='v-stf';$('#v-own').parentNode.appendChild(v);v.addEventListener('click',sClick);v.addEventListener('change',sChange)}
+  rdOn(v)
+  const sub=$('#sub');if(sub)sub.textContent='agenda do profissional';SD.d=SD.d||today();show('v-stf');sLoad()}
+async function sLoad(){const v=$('#v-stf');v.innerHTML='<div class="card"><p>Carregando…</p></div>';
+  const d=SD.d,a=addD(d,-1),z=addD(d,1),m0=d.slice(0,8)+'01',m1=key(new Date(+d.slice(0,4),+d.slice(5,7),0));
+  const [b,k,c]=await Promise.all([sb.rpc('staff_bookings',{p_from:a,p_to:z}),sb.rpc('staff_blocks',{p_from:a,p_to:z}),sb.rpc('staff_commission',{p_from:m0,p_to:m1})]);
+  if(b.error){v.innerHTML='<div class="card"><p>Não foi possível carregar a agenda. Puxe para atualizar ou entre de novo.</p></div>';return}
+  SD.BK=b.data||[];SD.BL=k.data||[];SD.CM=c.data||null;sDraw()}
+function sRow(b){const [t,c]=STT2[b.status]||['',''],ac=b.status=='agendado'||b.status=='confirmado',past=b.day<today(),can=!past||(ME.perms||{}).past;
+  const tel=b.phone?esc(b.phone):'<i>telefone escondido</i>',f=b.name.split(' ')[0],wa=b.phone?'55'+b.phone.replace(/\D/g,'').replace(/^55/,''):'';
+  let act='';if(can&&ac){act=SD.sel==b.id?`<div class="stpay"><span>Recebeu como?</span>${Object.entries(PM2).map(([k,l])=>`<button data-sp="${k}">${l}</button>`).join('')}<button data-sx>Voltar</button></div>`
+    :`${b.status=='agendado'?'<button data-sa="confirmado">Confirmar</button>':''}<button data-sc>Concluir</button><button data-sa="faltou">Faltou</button><button data-sa="cancelado" class="${SD.cx==b.id?'sure':''}">${SD.cx==b.id?'Toque de novo para cancelar':'Cancelar'}</button>${wa&&!past?`<a class="wa2" target="_blank" href="https://wa.me/${wa}?text=${encodeURIComponent(`Olá, ${f}! Aqui é da ${ME.shop.name}. Passando para confirmar seu horário às ${b.slot} (${b.svc}). Pode confirmar?`)}">WhatsApp</a>`:''}`}
+  else if(can&&(b.status=='concluido'||b.status=='faltou'))act='<button data-sa="agendado">Desfazer</button>';
+  return `<div class="bk ag" data-id="${b.id}"><div style="flex:1"><b>${b.slot} ${esc(b.name)}</b> <span class="bdg ${c}">${t}</span><br><small>${esc(b.svc)}${ME.role=='lider'?' com '+esc(b.barber):''}, ${brl(b.price)}, ${tel}${b.pay_method?', pago em '+PM2[b.pay_method]:''}</small>${act?`<div class="sa">${act}</div>`:''}</div></div>`}
+function sComm(){const C=SD.CM;if(!C)return '';const st=C.settings||{},k={nao:0,dividir:.5,descontar:1}[st.fee_mode]||0,fc=+st.fee_card||0,g=+C.pct||0,sv=C.svc||{};
+  const r2=x=>Math.round(x*100)/100,its=(C.done||[]).map(b=>{const v=Number(b.paid_amount??b.price)||0,p=sv[b.svc]!=null&&sv[b.svc]!==''?+sv[b.svc]:g,fee=b.pay_method=='cartao'?v*fc/100*k:0;return r2((v-fee)*p/100)});
+  const s=a=>a.reduce((x,y)=>x+y,0),aj=t=>s((C.adj||[]).filter(x=>x.kind==t).map(x=>+x.amount)),tot=r2(s(its)+aj('bonus')-aj('vale')-aj('desconto'));
+  const d=SD.d,m0=d.slice(0,8)+'01',m1=key(new Date(+d.slice(0,4),+d.slice(5,7),0)),pg=s((C.paid||[]).filter(p=>p.to>=m0&&p.from<=m1).map(p=>+p.amount));
+  const mn=new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{month:'long'});
+  return `<div class="card stcm"><div class="hd"><h3>Minha comissão</h3><span>${mn}</span></div><div class="stn"><div><small>Atendimentos</small><b>${its.length}</b></div><div><small>Comissão</small><b>${brl(s(its))}</b></div><div><small>Vales e descontos</small><b>${brl(aj('vale')+aj('desconto'))}</b></div><div><small>Bônus</small><b>${brl(aj('bonus'))}</b></div></div>
+  <div class="sttot"><span>Total do mês</span><b>${brl(tot)}</b></div>${pg?`<p class="fine">Já recebido neste mês: ${brl(pg)}</p>`:''}</div>`}
+function sDraw(){const v=$('#v-stf'),d=SD.d,lid=ME.role=='lider',ns=lid?String(ME.shop.barbers||'').split(',').map(x=>x.trim()).filter(Boolean):[ME.barber],bar=lid?SD.bar:ME.barber;
+  const L=SD.BK.filter(b=>b.day==d&&(!bar||b.barber==bar)).sort((a,b)=>a.slot<b.slot?-1:1),BS=SD.BL.filter(k=>k.day==d&&(!bar||!k.barber||k.barber==bar)),av=L.filter(b=>b.status!='cancelado');
+  const P=proDay(ME.shop,ME.barber,new Date(d+'T12:00:00').getDay()),hs=[];const o=P?P.o:(ME.shop.open||8)*60,c=P?P.c:(ME.shop.close||20)*60;for(let m=o;m<=c;m+=30)hs.push(hm(m));
+  let h=`<div class="card sthd"><div class="stme"><span class="eqav stmeav">${(()=>{const ph=(ME.shop.barber_photos||{})[ME.barber];return ph?`<img src="${esc(ph)}" alt="">`:esc(ME.barber.charAt(0).toUpperCase())})()}</span><div><small>${esc(ME.shop.name)}</small><b>Olá, ${esc(ME.barber.split(' ')[0])}</b><span>${lid?'Líder · vê a agenda de todos':'Sua agenda'}</span></div><button class="btn ghost stout" data-sout>Sair</button></div></div>`;
+  if(lid&&ns.length>1)h+=`<div class="card stsw"><div class="hd"><h3>Agenda de</h3><span>Toque para trocar</span></div><div class="stavs">${avS('',!SD.bar,'Todos')}${ns.map(n=>avS(n,SD.bar===n)).join('')}</div></div>`;
+  h+=`<div class="card"><div class="row"><b style="font-size:16px">${lab(new Date(d+'T12:00:00'))}</b><span style="margin-left:auto"><button class="stnv" data-sn="-1" aria-label="Dia anterior">‹</button><button class="stnv" data-sn="0">Hoje</button><button class="stnv" data-sn="1" aria-label="Próximo dia">›</button></span></div>
+    <p style="margin:6px 0 0">${av.length} agendamento(s)${av.length?', '+brl(av.reduce((a,b)=>a+Number(b.price),0)):''}</p></div>`;
+  h+=`<div class="card">${BS.map(k=>`<div class="bk"><div><b>${blkFull(k)?'Dia inteiro bloqueado':k.from_slot+' a '+k.to_slot+' bloqueado'}</b><br><small>${esc(k.barber||'Todos os profissionais')}${k.reason?', '+esc(k.reason):''}</small></div>${k.barber&&(lid||k.barber==ME.barber)?`<button data-sbd="${k.id}" aria-label="Remover bloqueio">×</button>`:''}</div>`).join('')}${L.map(sRow).join('')||(BS.length?'':'<p>Nada marcado neste dia.</p>')}</div>`;
+  if(d>=today())h+=`<details class="card stblk"><summary><b>Bloquear um horário</b><span>almoço, compromisso, folga</span></summary><div class="row" style="margin-top:10px"><label style="flex:1"><small>De</small><select class="fi" id="sbf">${hs.map(t=>`<option>${t}</option>`).join('')}</select></label><label style="flex:1"><small>Até</small><select class="fi" id="sbt">${hs.map((t,i)=>`<option ${i==Math.min(2,hs.length-1)?'selected':''}>${t}</option>`).join('')}</select></label></div>
+    <input class="fi" id="sbr" maxlength="80" placeholder="Motivo (opcional)" style="margin-top:8px"><p class="eqerr" id="sbe"></p><button class="btn" data-sbk>Bloquear ${lab(new Date(d+'T12:00:00')).toLowerCase()}${lid&&SD.bar?' para '+esc(SD.bar):''}</button></details>`;
+  h+=sComm();v.innerHTML=h}
+async function sClick(e){const t=e.target.closest('button,a');if(!t)return;
+  if(t.dataset.sout!=null){await sb.auth.signOut();location.replace('/?admin');return}
+  if(t.dataset.stbar!=null){SD.bar=t.dataset.stbar;return sDraw()}
+  if(t.dataset.sn!=null){const n=+t.dataset.sn;SD.d=n?addD(SD.d,n):today();SD.sel=null;SD.cx='';return sLoad()}
+  const row=t.closest('[data-id]'),id=row&&row.dataset.id,b=id&&SD.BK.find(x=>x.id==id);
+  if(t.dataset.sc!=null){SD.sel=id;SD.cx='';return sDraw()}
+  if(t.dataset.sx!=null){SD.sel=null;return sDraw()}
+  if(t.dataset.sa=='cancelado'&&SD.cx!=id){SD.cx=id;return sDraw()}
+  if(t.dataset.sa||t.dataset.sp){const st=t.dataset.sp?'concluido':t.dataset.sa;t.disabled=true;
+    const {error}=await sb.rpc('staff_update_booking',{p_id:id,p_status:st,p_pay:t.dataset.sp||null,p_paid:null});
+    if(error){t.disabled=false;alert(error.message.includes('permissão')?'Você não tem permissão para mexer em dias que já passaram. Peça ao dono.':'Não foi possível salvar. Tente de novo.');return}
+    Object.assign(b,{status:st,pay_method:st=='concluido'?t.dataset.sp:null});SD.sel=null;SD.cx='';tst(STT2[st][0]);return sLoad()}
+  if(t.dataset.sbd){const {error}=await sb.rpc('staff_del_block',{p_id:t.dataset.sbd});if(error){alert('Não foi possível remover o bloqueio.');return}return sLoad()}
+  if(t.dataset.sbk!=null){const f=$('#sbf').value,to=$('#sbt').value,e2=$('#sbe');e2.textContent='';if(to<=f){e2.textContent='O fim precisa ser depois do início.';return}
+    t.disabled=true;const {error}=await sb.rpc('staff_add_block',{p_day:SD.d,p_from:f,p_to:to,p_reason:$('#sbr').value,p_barber:ME.role=='lider'&&SD.bar?SD.bar:null});
+    if(error){t.disabled=false;e2.textContent='Não foi possível bloquear.';return}tst('Horário bloqueado.');return sLoad()}}
+function sChange(){}
 })();
 
 </script>
