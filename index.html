@@ -207,6 +207,207 @@ input[type=color]{width:42px;height:34px;border:1px solid var(--bd);border-radiu
 .ppc{font-size:12px;word-break:break-all;border:1px solid var(--bd);border-radius:10px;padding:10px;color:var(--mu);max-height:70px;overflow:auto;background:var(--bg)}
 .ppw{display:flex;gap:10px;align-items:center;justify-content:center;color:var(--mu);font-size:14px;margin-top:12px}.ppw i{width:10px;height:10px;border-radius:50%;background:var(--ac);animation:ppk 1.2s infinite}@keyframes ppk{50%{opacity:.25}}
 .ppn{font-size:12px;color:var(--mu);text-align:center;margin:12px 0 0}.ppe{color:#c62828;font-size:13px;min-height:1em;margin-top:6px}
+/* ===== REDESIGN etapa 1: base visual, Início e menu de baixo (só no painel do dono) ===== */
+.rd{color-scheme:dark;--bg:#060a14;--sf:#0e1525;--sf2:#121b2f;--tx:#eef2fb;--mu:#8d99b3;--bd:#1b263d;--bot:#121b2f;--ok:#2fd36b;--gold:#e9b44c;
+ --sh:0 1px 0 rgba(255,255,255,.04) inset,0 10px 28px rgba(0,0,0,.35);--glow:0 8px 26px color-mix(in srgb,var(--ac) 38%,transparent)}
+.rd body,.rd .app{background:radial-gradient(130% 55% at 50% -8%,color-mix(in srgb,var(--ac) 22%,#0a1224),var(--bg) 62%)}
+.rd .app{box-shadow:none}
+/* topo */
+.rd .top{background:transparent;padding:16px 16px 10px}
+.rd .top::after{display:none}
+.rd .av{background:color-mix(in srgb,var(--ac) 25%,#0e1525);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 70%,transparent),var(--glow)}
+.rd .top small{color:var(--mu);opacity:1}
+.rd #sw{background:var(--sf2);border-color:var(--bd);color:var(--mu)}
+/* abas antigas escondidas: o menu de baixo aciona elas */
+.rd #v-own>.tabs{display:none}
+.rd .pane{padding:8px 14px 18px}
+/* cartões e elementos comuns */
+.rd .card,.rd .tile{background:linear-gradient(180deg,var(--sf2),var(--sf));border:1px solid var(--bd);box-shadow:var(--sh);border-radius:20px}
+.rd .card h3{letter-spacing:-.01em}
+.rd .card p,.rd small{color:var(--mu)}
+.rd .btn{border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 80%,#fff 20%),var(--ac));box-shadow:var(--glow)}
+.rd .btn.ghost{background:var(--sf2);border:1px solid var(--bd);box-shadow:none;color:var(--tx)}
+.rd .fi{background:#0a1120;border-color:var(--bd);color:var(--tx)}
+.rd .pills button{background:var(--sf2);border-color:var(--bd);color:var(--mu)}
+.rd .pills button.on{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:var(--glow)}
+.rd .bk{border-bottom-color:var(--bd)}
+.rd .bdg{background:#18233a;color:var(--mu)}
+.rd .bdg.ok{background:rgba(47,211,107,.14);color:#4ee38a}
+.rd .bdg.trial{background:color-mix(in srgb,var(--ac) 22%,transparent);color:color-mix(in srgb,var(--ac) 45%,#fff)}
+.rd .bdg.bad{background:rgba(255,92,92,.14);color:#ff7b7b}
+.rd .tile b{font-size:24px}
+
+/* ===== Início ===== */
+.rdh{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:12px;border-radius:22px;border:1px solid var(--bd);
+ background:linear-gradient(120deg,var(--sf2) 40%,color-mix(in srgb,var(--ac) 30%,var(--sf2)));position:relative;overflow:hidden}
+.rdh::after{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 45%,transparent),transparent 70%)}
+.rdh .ph{width:58px;height:58px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:28px;background:#0a1120;overflow:hidden;position:relative;box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 70%,transparent)}
+.rdh .ph img{width:100%;height:100%;object-fit:cover}
+.rdh .ph i{position:absolute;right:3px;bottom:3px;width:12px;height:12px;border-radius:50%;background:var(--ok);border:2px solid var(--sf2)}
+.rdh b{display:block;font:800 21px/1.2 var(--hd)}
+.rdh span{color:var(--mu);font-size:14px}
+.rdg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.rds{border-radius:20px;padding:14px;border:1px solid var(--bd);background:linear-gradient(180deg,var(--sf2),var(--sf));box-shadow:var(--sh);text-align:left;color:var(--tx);cursor:pointer;font:inherit}
+.rds .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;margin-bottom:8px;background:color-mix(in srgb,var(--ac) 22%,transparent);color:color-mix(in srgb,var(--ac) 40%,#fff)}
+.rds.money .ic{background:rgba(47,211,107,.16);color:#4ee38a}
+.rds.money{background:linear-gradient(180deg,#0f2a20,#0c1a17);border-color:#1d4532}
+.rds .ic svg{width:20px;height:20px}
+.rds b{display:block;font:800 25px/1.1 var(--hd);letter-spacing:-.02em}
+.rds span{display:block;color:var(--mu);font-size:13px;margin-top:3px}
+.rds em{display:block;font-style:normal;font-size:12.5px;font-weight:700;margin-top:6px;color:var(--mu)}
+.rds em.up{color:#4ee38a}.rds em.dn{color:#ff7b7b}
+.rds em.go{color:color-mix(in srgb,var(--ac) 45%,#fff)}
+.rdc{border-radius:20px;padding:16px;margin-bottom:12px;border:1px solid var(--bd);background:linear-gradient(180deg,var(--sf2),var(--sf));box-shadow:var(--sh)}
+.rdc .hd{display:flex;align-items:center;gap:8px}
+.rdc .hd .hi{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 22%,transparent);color:color-mix(in srgb,var(--ac) 40%,#fff)}
+.rdc .hd .hi svg{width:18px;height:18px}
+.rdc .hd h3{margin:0;font-size:16px}
+.rdc .hd select{margin-left:auto;background:#0a1120;border:1px solid var(--bd);border-radius:999px;color:var(--tx);padding:5px 10px;font-size:12.5px}
+.rdc .big{font:800 26px/1.1 var(--hd);margin:10px 0 2px}
+.rdc .dl{font-size:13px;font-weight:700}
+.rdc .dl.up{color:#4ee38a}.rdc .dl.dn{color:#ff7b7b}.rdc .dl.nt{color:var(--mu);font-weight:500}
+.rdc svg.ln{display:block;width:100%;height:120px;margin-top:8px;overflow:visible}
+.rdc .ax{display:flex;justify-content:space-between;color:var(--mu);font-size:11px;margin-top:4px}
+.rdn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;padding:16px;margin-bottom:12px;cursor:pointer;
+ font:800 16px var(--hd);color:#fff;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 75%,#fff 25%),var(--ac));box-shadow:var(--glow)}
+.rdn svg{width:22px;height:22px}
+.rdq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.rdq button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:16px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);cursor:pointer;font:600 12.5px inherit}
+.rdq button svg{width:22px;height:22px;color:color-mix(in srgb,var(--ac) 45%,#fff)}
+.rdq button.gd svg{color:var(--gold)}
+.rdt{font:700 13px inherit;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;margin:18px 2px 8px}
+
+/* ===== menu de baixo ===== */
+.rdb{display:none}
+.rd #v-own .rdb{display:flex;flex:none;justify-content:space-around;border-top:1px solid var(--bd);background:rgba(8,13,24,.94);backdrop-filter:blur(10px);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.rdb button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:var(--mu);font:600 11px inherit;padding:6px 0;cursor:pointer;position:relative}
+.rdb button svg{width:23px;height:23px}
+.rdb button.on{color:color-mix(in srgb,var(--ac) 35%,#fff)}
+.rdb button.on::before{content:"";position:absolute;top:-7px;width:26px;height:3px;border-radius:0 0 3px 3px;background:var(--ac);box-shadow:0 0 12px var(--ac)}
+.rdb button.on svg{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--ac) 70%,transparent))}
+/* folha do "Mais" */
+.rdm{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}
+.rdm.on{display:flex}
+.rdm>div{width:100%;max-width:480px;background:var(--sf2);border:1px solid var(--bd);border-radius:24px 24px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.rdm .gr{width:40px;height:4px;border-radius:2px;background:var(--bd);margin:0 auto 12px}
+.rdm h3{margin:0 0 12px;font:800 17px var(--hd)}
+@media (min-width:900px){.rd .app.wide .rdb{display:none}}
+.rd .fs{background:rgba(47,211,107,.12);color:#5fe597;border:1px solid rgba(47,211,107,.28)}
+.rd .fs.more{background:var(--sf2);color:var(--mu);border-color:var(--bd)}
+/* ===== REDESIGN etapa 2: Agenda com faixa de dias, resumo do dia e cartões de cliente ===== */
+.rda{display:flex;gap:8px;margin-bottom:10px}
+.rda button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:14px;padding:12px 8px;cursor:pointer;font:700 14px var(--hd);border:1px solid var(--bd);background:var(--sf2);color:var(--tx)}
+.rda button.p{border:0;color:#fff;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 75%,#fff 25%),var(--ac));box-shadow:var(--glow)}
+.rda svg{width:19px;height:19px}
+.rdd{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -2px 4px;scrollbar-width:none}
+.rdd::-webkit-scrollbar{display:none}
+.rdd button{flex:none;scroll-snap-align:start;width:58px;padding:9px 0 8px;border-radius:16px;border:1px solid var(--bd);background:var(--sf);color:var(--mu);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;position:relative}
+.rdd button small{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:inherit}
+.rdd button b{font:800 19px/1.1 var(--hd);color:var(--tx)}
+.rdd button i{font-style:normal;font-size:10.5px;font-weight:700;min-width:18px;padding:1px 5px;border-radius:999px;background:#18233a;color:var(--mu)}
+.rdd button i.z{opacity:.0}
+.rdd button.td small{color:color-mix(in srgb,var(--ac) 45%,#fff)}
+.rdd button.off{opacity:.45}
+.rdd button.on{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 85%,#fff 15%),var(--ac));border-color:transparent;color:#fff;box-shadow:var(--glow)}
+.rdd button.on b{color:#fff}.rdd button.on i{background:rgba(255,255,255,.25);color:#fff}
+.rdy{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.rdy div{border-radius:14px;border:1px solid var(--bd);background:var(--sf);padding:9px 4px;text-align:center}
+.rdy b{display:block;font:800 18px/1.1 var(--hd)}
+.rdy span{display:block;font-size:11px;color:var(--mu);margin-top:2px}
+.rdy .ok b{color:#4ee38a}.rdy .ac b{color:color-mix(in srgb,var(--ac) 40%,#fff)}
+/* cartões dos agendamentos */
+.rd .bk.rdk{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--bd);border-radius:16px;padding:12px;margin:8px 0;background:#0b1222;position:relative;overflow:hidden}
+.rd .bk.rdk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ac)}
+.rd .bk.rdk.st-confirmado::before{background:#2fd36b}
+.rd .bk.rdk.st-concluido::before{background:#5a6a86}
+.rd .bk.rdk.st-cancelado,.rd .bk.rdk.st-faltou{opacity:.6}
+.rd .bk.rdk.st-cancelado::before,.rd .bk.rdk.st-faltou::before{background:#ff6b6b}
+.rdk-t{flex:none;width:52px;text-align:center;padding:6px 0;border-radius:12px;background:color-mix(in srgb,var(--ac) 16%,transparent)}
+.rdk-t b{display:block;font:800 16px/1.1 var(--hd)}
+.rdk-t small{display:block;font-size:11px;margin-top:2px}
+.rdk-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rdk-h b{font-size:15.5px}
+.rd .bk.rdk small{display:block;margin-top:3px;line-height:1.45}
+.rd .bk.rdk .sa{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px}
+.rd .bk.rdk .sa button,.rd .bk.rdk .sa a{border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:700;border:1px solid var(--bd);background:var(--sf2);color:var(--tx)}
+.rd .bk.rdk .sa button[data-a="cf"]{background:rgba(47,211,107,.16);border-color:rgba(47,211,107,.35);color:#5fe597}
+.rd .bk.rdk .sa button[data-a="fn"]{background:color-mix(in srgb,var(--ac) 25%,transparent);border-color:color-mix(in srgb,var(--ac) 50%,transparent);color:#fff}
+.rd .bk.rdk .sa button[data-a="cn"]{color:#ff8a8a}
+.rd .bk.rdk .sa a.wa2{color:#5fe597}
+.rd .cal button{background:var(--sf);border-color:var(--bd);color:var(--tx)}
+.rd .cal button.td{border-color:var(--ac);box-shadow:var(--glow)}
+.rd details.card summary{font-weight:700}
+/* ===== REDESIGN etapa 3: Clientes e Clube ===== */
+.rds2{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:0 14px;border-radius:14px;border:1px solid var(--bd);background:#0a1120;color:var(--mu)}
+.rds2 svg{width:19px;height:19px;flex:none}
+.rds2 input{flex:1;min-width:0;border:0;background:none;color:var(--tx);font:inherit;font-size:15px;padding:13px 0;outline:none}
+.rd #t-c details.rdadd:not([open]){display:none}
+.rd #t-c .stats,.rd #t-u .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.rd #t-c .stats{grid-template-columns:repeat(5,1fr);gap:6px}
+.rd #t-c .stats .tile{padding:10px 4px;text-align:center}
+.rd #t-c .stats .tile b{font-size:19px}
+.rd #t-c .stats .tile span,.rd #t-c .stats .tile small{font-size:10.5px}
+.rd .bk.rdrow{display:flex;gap:12px;align-items:flex-start}
+.rd .bk.rdrow>div:not(.rdav){flex:1;min-width:0}
+.rdav{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:800 15px var(--hd);color:#fff;
+ background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 70%,#fff 10%),color-mix(in srgb,var(--ac) 55%,#000));box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 35%,transparent)}
+.rdav.gd{background:linear-gradient(135deg,#f3cf7a,#b8862b);color:#1c1405;box-shadow:0 0 0 2px rgba(233,180,76,.3)}
+.rd .rdlist .bk{padding:12px 0}
+.rd .rdlist .wa2{margin-top:6px}
+/* Clube: dourado só aqui */
+.rdch{display:flex;gap:14px;align-items:center;padding:16px;margin-bottom:12px;border-radius:22px;border:1px solid rgba(233,180,76,.35);
+ background:linear-gradient(120deg,#1c1709 0%,#2a2210 55%,#3a2c0f 100%);box-shadow:0 10px 30px rgba(233,180,76,.12)}
+.rdch .ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#f3cf7a,#b8862b);color:#1c1405;box-shadow:0 6px 18px rgba(233,180,76,.35)}
+.rdch .ic svg{width:28px;height:28px}
+.rdch b{display:block;font:800 19px/1.2 var(--hd);color:#f6dc9a}
+.rdch span{display:block;font-size:13.5px;color:#cdbb8f;margin-top:3px}
+.rd .rdclub .stats .tile{border-color:rgba(233,180,76,.22)}
+.rd .rdclub .stats .tile b{color:#f3cf7a}
+.rd .rdplans{border-color:rgba(233,180,76,.3)}
+.rd .rdplans h3{color:#f6dc9a}
+.rd .bk.rdplan{border:1px solid rgba(233,180,76,.35);border-radius:16px;padding:12px 14px;margin:8px 0;background:linear-gradient(120deg,#17130a,#221b0c)}
+.rd .bk.rdplan b{color:#f6dc9a;font-size:16px}
+.rd .rdclub #uad,.rd .rdclub #uas{background:linear-gradient(135deg,#f3cf7a,#c9962f);color:#1c1405;box-shadow:0 8px 22px rgba(233,180,76,.3)}
+.rd .rdclub .wa2[data-mpay]{border-color:rgba(233,180,76,.5);color:#f3cf7a}
+.rd .bk.rdplan .wa2{border-color:rgba(233,180,76,.5);color:#f3cf7a;background:none}
+.rd #t-c .stats .tile{min-height:0}
+/* ===== REDESIGN etapa 4: Meu perfil e acabamento das outras abas ===== */
+.rdpc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:22px 16px 18px;margin-bottom:12px;border-radius:22px;border:1px solid var(--bd);
+ background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--ac) 30%,var(--sf2)),var(--sf) 70%)}
+.rdpc .ph{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:40px;background:#0a1120;overflow:hidden;margin-bottom:8px;box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 70%,transparent),var(--glow)}
+.rdpc .ph img{width:100%;height:100%;object-fit:cover}
+.rdpc b{font:800 21px/1.2 var(--hd)}
+.rdpc .url{color:var(--mu);font-size:13.5px;word-break:break-all}
+.rdpc .bdg{margin-top:8px}
+.rd .bdg.gd{background:rgba(233,180,76,.16);color:#f3cf7a}
+.rdml{border-radius:20px;border:1px solid var(--bd);background:linear-gradient(180deg,var(--sf2),var(--sf));overflow:hidden;margin-bottom:6px}
+.rdml button{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border:0;border-bottom:1px solid var(--bd);background:none;color:var(--tx);text-align:left;cursor:pointer;font:inherit}
+.rdml button:last-child{border-bottom:0}
+.rdml .ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 18%,transparent);color:color-mix(in srgb,var(--ac) 40%,#fff)}
+.rdml .ic svg{width:20px;height:20px}
+.rdml .tx{flex:1;min-width:0}
+.rdml .tx b{display:block;font-size:15px}
+.rdml .tx small{display:block;color:var(--mu);font-size:12.5px;margin-top:1px}
+.rdml>button>svg{width:18px;height:18px;color:var(--mu);flex:none}
+.rdml button.out .ic{background:rgba(255,92,92,.12);color:#ff7b7b}
+.rdml button.out b{color:#ff8a8a}
+/* acabamento geral das outras abas (Financeiro, Estoque, Marketing, Bônus, Plano) */
+.rd .stats{gap:10px}
+.rd .tile{padding:14px}
+.rd .tile b{color:var(--tx)}
+.rd .card h3{font-size:16.5px}
+.rd table{border-collapse:collapse;width:100%}
+.rd th,.rd td{border-bottom:1px solid var(--bd)}
+.rd .chart i,.rd .chart b{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 80%,#fff 20%),var(--ac))}
+.rd .lk{background:#0a1120;border:1px dashed color-mix(in srgb,var(--ac) 55%,transparent);border-radius:14px;color:color-mix(in srgb,var(--ac) 35%,#fff)}
+.rd details.card>summary{cursor:pointer}
+.rd .err{color:#ff8a8a}
+/* plano vitalício em dourado */
+.rd #pl .card.rdvit{border-color:rgba(233,180,76,.45);background:linear-gradient(140deg,#1c1709,#2a2210 60%,#3a2c0f);box-shadow:0 10px 30px rgba(233,180,76,.12)}
+.rd #pl .card.rdvit h3,.rd #pl .card.rdvit b{color:#f6dc9a}
+.rd #pl .card.rdvit .btn{background:linear-gradient(135deg,#f3cf7a,#c9962f);color:#1c1405;box-shadow:0 8px 22px rgba(233,180,76,.3)}
+.rd #pl .card.rdvit .bdg,.rd #pl .card.rdvit [class*="tag"]{background:rgba(233,180,76,.2);color:#f3cf7a}
+
 </style>
 <!-- Pixel da Meta (Agendachat Divulgação + conjunto da conta de anúncios 999866409577770). Não carrega nas páginas de agendamento dos clientes das barbearias (?s=). -->
 <script>
@@ -1005,5 +1206,222 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p class="ppn">O Pix aparece no nome de José Gustavo Ferreira Silva, responsável pelo AgendaChat. Vale por 30 minutos.</p></div>
  <div id="pp3" hidden style="text-align:center"><h3>Plano ativado! ✅</h3><p class="pps" id="ppok"></p><button class="btn" id="ppdone">Continuar</button></div>
 </div></div>
+<script>
+/* ===== REDESIGN etapa 1: Início novo, menu de baixo e folha "Mais" (só no painel do dono) ===== */
+(()=>{
+const I={
+ home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14l2.5 2.5L16 12"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+ crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+ dots:'<circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/>',
+ money:'<circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.6-1-1.7-1.5-3-1.5-1.8 0-3 .9-3 2.2 0 3.2 6 1.8 6 4.9 0 1.3-1.3 2.3-3 2.3-1.4 0-2.6-.6-3.2-1.6M12 6v1.7M12 16.6V18"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+ plus:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M12 11v6M9 14h6"/>',
+ box:'<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/>',
+ mega:'<path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1zM17 8.5a5 5 0 0 1 0 7"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ gift:'<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-1-3-5-4-5-1.5S12 8 12 8zm0 0c1-3 5-4 5-1.5S12 8 12 8z"/>',
+ card:'<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+const ic=(n,c='')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const MAIN=[['r','Início','home'],['a','Agenda','cal'],['c','Clientes','users'],['u','Clube','crown']];
+const MORE=[['f','Financeiro','money'],['e','Estoque','box'],['m','Marketing','mega'],['p','Meu perfil','user'],['b','Bônus','gift'],['l','Plano','card']];
+const go=t=>{const b=document.querySelector('#v-own>.tabs [data-t="'+t+'"]');if(b)b.click();sheet(false);const p=document.getElementById('t-'+t);if(p)p.scrollTop=0};
+let RG=30;
+
+/* liga o visual novo só quando o painel do dono está na tela */
+const own=document.getElementById('v-own');
+const sync=()=>document.documentElement.classList.toggle('rd',own.classList.contains('on'));
+new MutationObserver(sync).observe(own,{attributes:true,attributeFilter:['class']});sync();
+
+/* menu de baixo + folha "Mais" */
+const nav=document.createElement('nav');nav.className='rdb';nav.setAttribute('aria-label','Menu do painel');
+nav.innerHTML=MAIN.map(([t,l,i])=>`<button data-rt="${t}">${ic(i)}<span>${l}</span></button>`).join('')+`<button data-rt="+">${ic('dots')}<span>Mais</span></button>`;
+own.appendChild(nav);
+const sh=document.createElement('div');sh.className='rdm';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Mais opções');
+sh.innerHTML=`<div><div class="gr"></div><h3>Mais opções</h3><div class="rdq">${MORE.map(([t,l,i])=>`<button data-rt="${t}">${ic(i)}<span>${l}</span></button>`).join('')}</div></div>`;
+document.body.appendChild(sh);
+function sheet(v){sh.classList.toggle('on',v)}
+sh.addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(b)go(b.dataset.rt);else if(e.target===sh)sheet(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')sheet(false)});
+nav.addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(!b)return;b.dataset.rt=='+'?sheet(true):go(b.dataset.rt)});
+const mark=()=>{const on=document.querySelector('#v-own>.tabs button.on'),t=on?on.dataset.t:'';nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.rt==t||(b.dataset.rt=='+'&&!MAIN.some(m=>m[0]==t))))};
+document.querySelectorAll('#v-own>.tabs button').forEach(b=>new MutationObserver(mark).observe(b,{attributes:true,attributeFilter:['class']}));mark();
+
+/* ===== Início ===== */
+const pct=(a,b)=>b?Math.round((a-b)/b*100):null;
+const delta=(a,b,w)=>{const p=pct(a,b);if(p===null)return '';if(p===0)return `<em>= ${w||''}</em>`;return `<em class="${p>0?'up':'dn'}">${p>0?'↑ +':'↓ '}${p}% ${w||''}</em>`};
+const ph=b=>String(b.phone||'').replace(/\D/g,'').slice(-10);
+function line(vals){const W=300,H=110,n=vals.length,mx=Math.max(...vals,1),x=i=>n<2?W/2:i*W/(n-1),y=v=>H-6-(v/mx)*(H-16);
+  const pts=vals.map((v,i)=>[x(i),y(v)]);let d='M'+pts[0].join(',');for(let i=1;i<n;i++){const [a,b]=pts[i-1],[c,e]=pts[i],m=(a+c)/2;d+=` C${m},${b} ${m},${e} ${c},${e}`}
+  const st=Math.max(1,Math.ceil(n/8)),dots=pts.filter((_,i)=>i%st==0||i==n-1).map(([a,b])=>`<circle cx="${a}" cy="${b}" r="3.2" fill="var(--sf)" stroke="var(--ac)" stroke-width="2"/>`).join('');
+  return `<svg class="ln" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Gráfico de faturamento por dia"><defs><linearGradient id="rdgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ac)" stop-opacity=".45"/><stop offset="1" stop-color="var(--ac)" stop-opacity="0"/></linearGradient></defs>
+  ${[.25,.5,.75].map(f=>`<line x1="0" x2="${W}" y1="${H*f}" y2="${H*f}" stroke="var(--bd)" stroke-dasharray="3 5"/>`).join('')}
+  <path d="${d} L${W},${H} L0,${H}Z" fill="url(#rdgr)"/><path d="${d}" fill="none" stroke="var(--ac)" stroke-width="2.6" style="filter:drop-shadow(0 0 6px var(--ac))" vector-effect="non-scaling-stroke"/>${dots}</svg>`}
+function growth(){const td=key(new Date()),days=[];for(let i=RG-1;i>=0;i--)days.push(addD(td,-i));
+  const rv=days.map(d=>BK.filter(b=>b.day==d&&b.status=='concluido').reduce((a,b)=>a+paid(b),0)),tot=rv.reduce((a,b)=>a+b,0),
+    sm=RG>7?rv.map((_,i)=>{const w=rv.slice(Math.max(0,i-6),i+1);return w.reduce((a,b)=>a+b,0)/w.length}):rv,
+    prev=BK.filter(b=>b.status=='concluido'&&b.day>=addD(td,-2*RG+1)&&b.day<=addD(td,-RG)).reduce((a,b)=>a+paid(b),0),p=pct(tot,prev);
+  return `<div class="rdc" id="rdgw"><div class="hd"><span class="hi">${ic('chart')}</span><h3>Seu crescimento</h3><select id="rdrg" aria-label="Período do gráfico">${[[7,'Últimos 7 dias'],[30,'Últimos 30 dias'],[90,'Últimos 90 dias']].map(([v,l])=>`<option value="${v}" ${v==RG?'selected':''}>${l}</option>`).join('')}</select></div>
+  <div class="big">${brl(tot)}</div><div class="dl ${p===null?'nt':p>=0?'up':'dn'}">${p===null?'faturamento recebido no período':(p>=0?'↑ +':'↓ ')+p+'% vs '+RG+' dias anteriores'}</div>
+  ${line(sm)}<div class="ax"><span>${dmy(days[0])}</span><span>${RG>7?'média de 7 dias':'por dia'}</span><span>${dmy(days[days.length-1])}</span></div></div>`}
+function freeToday(bl){const mn=t=>{const q=t.split(':');return +q[0]*60+ +q[1]},nw=new Date(),td=key(nw),nm=nw.getHours()*60+nw.getMinutes(),ds=(shop.days||'1,2,3,4,5,6').split(',').map(Number),lf=shop.lunch_from*60,lt=shop.lunch_to*60;
+  if(!ds.includes(nw.getDay()))return null;let bs=team();if(!bs.length)bs=[''];let n=0;
+  bs.forEach(bar=>{const tk=BK.filter(b=>b.day==td&&b.status!='cancelado'&&(!bar||b.barber==bar)).map(b=>[mn(b.slot),mn(b.slot)+b.dur]).concat(bl.filter(k=>k.day==td&&(!k.barber||k.barber=='*'||!bar||k.barber==bar)).map(k=>[mn(k.from_slot),mn(k.to_slot)]));
+    for(let m=shop.open*60;m<=shop.close*60-30;m+=30){if(m<=nm)continue;if(lt>lf&&m<lt&&m+30>lf)continue;if(tk.some(([a,c])=>a<m+30&&m<c))continue;n++}});return n}
+function hero(){const nw=new Date(),td=key(nw),yd=addD(td,-1),h=nw.getHours(),hi=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite',
+  act=d=>BK.filter(b=>b.day==d&&b.status!='cancelado').length,rec=d=>BK.filter(b=>b.day==d).reduce((a,b)=>a+paid(b),0),
+  cli=(a,z)=>new Set(BK.filter(b=>b.status!='cancelado'&&b.day>=a&&b.day<=z).map(ph)).size,c90=cli(addD(td,-89),td),c90p=cli(addD(td,-179),addD(td,-90));
+  const lg=shop.logo_url?`<img src="${esc(shop.logo_url)}" alt="">`:esc(shop.emoji||'💈');
+  return `<div id="rdx"><div class="rdh"><div class="ph">${lg}<i></i></div><div><b>${hi}!</b><span>Bora fazer sua barbearia crescer hoje?</span></div></div>
+  <div class="rdg"><button class="rds" data-rt="a">${'<div class="ic">'+ic('cal')+'</div>'}<b>${act(td)}</b><span>Agendamentos hoje</span>${delta(act(td),act(yd),'vs ontem')}</button>
+  <button class="rds money" data-rt="f"><div class="ic">${ic('money')}</div><b>${brl(rec(td))}</b><span>Faturamento hoje</span>${delta(rec(td),rec(yd),'vs ontem')}</button>
+  <button class="rds" data-rt="c"><div class="ic">${ic('users')}</div><b>${c90}</b><span>Clientes ativos</span>${delta(c90,c90p,'em 90 dias')}</button>
+  <button class="rds" data-rx="free"><div class="ic">${ic('clock')}</div><b id="rdfr">…</b><span>Horários livres hoje</span><em class="go">Ver horários →</em></button></div>
+  ${growth()}
+  <button class="rdn" id="rdnew">${ic('plus')}Novo agendamento</button>
+  <div class="rdq">${[['a','Agenda','cal'],['c','Clientes','users'],['f','Financeiro','money'],['e','Estoque','box'],['m','Marketing','mega'],['u','Clube','crown',1],['p','Meu perfil','user'],['b','Bônus','gift'],['l','Plano','card']].map(([t,l,i,g])=>`<button data-rt="${t}" class="${g?'gd':''}">${ic(i)}<span>${l}</span></button>`).join('')}</div>
+  <div class="rdt">Detalhes do período</div></div>`}
+async function fillFree(){const e=document.getElementById('rdfr');if(!e)return;let bl=[];try{const td=key(new Date()),{data}=await sb.from('blocks').select('*').eq('shop_id',shop.id).eq('day',td);bl=data||[]}catch(_){}
+  const n=freeToday(bl);e.textContent=n===null?'Fechado':n}
+function wire(el){const x=el.querySelector('#rdx');if(!x||x.dataset.w)return;x.dataset.w=1;
+  x.addEventListener('click',e=>{const b=e.target.closest('[data-rt],[data-rx],#rdnew');if(!b)return;
+    if(b.id=='rdnew')return window.open(link(),'_blank','noopener');
+    if(b.dataset.rx=='free'){const f=document.getElementById('fwx');if(f)f.scrollIntoView({behavior:'smooth',block:'start'});return}
+    go(b.dataset.rt)});
+  x.addEventListener('change',e=>{if(e.target.id=='rdrg'){RG=+e.target.value;document.getElementById('rdgw').outerHTML=growth()}})}
+const base=drawPainel;
+drawPainel=function(){base.apply(this,arguments);if(!document.documentElement.classList.contains('rd'))return;const el=document.getElementById('t-r');
+  const old=el.querySelector('.chart');if(old)old.closest('.card').remove();
+  el.insertAdjacentHTML('afterbegin',hero());wire(el);fillFree()};
+})();
+/* ===== REDESIGN etapa 2: Agenda com faixa de dias (Hoje, Seg, Ter...), resumo do dia e cartões ===== */
+(()=>{
+const on=()=>document.documentElement.classList.contains('rd');
+const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IPLUS=sv('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M12 11v6M9 14h6"/>'),ILOCK=sv('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>');
+const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+
+/* cartão do agendamento: usa o cartão original (mesmos botões e ações) e só reorganiza o visual */
+const baseRow=agRow;
+agRow=function(b){const h=baseRow(b);if(!on())return h;
+  const t=document.createElement('template');t.innerHTML=h.trim();const r=t.content.firstElementChild;if(!r)return h;
+  const inner=r.firstElementChild,nm=inner&&inner.querySelector('b'),bd=inner&&inner.querySelector('.bdg');
+  if(!nm||!bd)return h;
+  const head=document.createElement('div');head.className='rdk-h';const n=document.createElement('b');n.textContent=b.name;head.append(n,bd);
+  nm.replaceWith(head);const br=inner.querySelector(':scope>br');if(br)br.remove();
+  const tc=document.createElement('div');tc.className='rdk-t';tc.innerHTML=`<b>${esc(b.slot)}</b><small>${Number(b.dur)||30} min</small>`;
+  r.prepend(tc);r.classList.add('rdk','st-'+String(b.status).replace(/[^a-z]/g,''));inner.style.minWidth='0';
+  return r.outerHTML};
+
+function strip(){const td=key(new Date()),sel=A.d||td,ds=(shop.days||'1,2,3,4,5,6').split(',').map(Number);
+  let st=td;if(sel<td||sel>addD(td,20))st=addD(sel,-3);
+  const days=Array.from({length:21},(_,i)=>addD(st,i));
+  return `<div class="rdd" id="rdd" role="tablist" aria-label="Escolher o dia">${days.map(d=>{const dt=new Date(d+'T12:00:00'),c=BK.filter(b=>b.day==d&&b.status!='cancelado'&&(!A.bar||b.barber==A.bar)).length,isOn=A.v=='dia'&&d==sel;
+    return `<button role="tab" aria-selected="${isOn}" data-rdd="${d}" class="${isOn?'on':''}${d==td?' td':''}${ds.includes(dt.getDay())?'':' off'}"><small>${d==td?'Hoje':WD[dt.getDay()]}</small><b>${dt.getDate()}</b><i class="${c?'':'z'}">${c}</i></button>`}).join('')}</div>`}
+function summary(){const d=A.d,L=BK.filter(b=>b.day==d&&(!A.bar||b.barber==A.bar)),act=L.filter(b=>b.status!='cancelado');
+  const cf=L.filter(b=>b.status=='confirmado').length,dn=L.filter(b=>b.status=='concluido').length,rv=act.filter(b=>b.status!='faltou').reduce((a,b)=>a+Number(b.price||0),0);
+  return `<div class="rdy" aria-label="Resumo do dia"><div><b>${act.length}</b><span>Agendados</span></div><div class="ok"><b>${cf}</b><span>Confirmados</span></div><div><b>${dn}</b><span>Concluídos</span></div><div class="ac"><b>${brl(rv).replace(/,00$/,'')}</b><span>Previsto</span></div></div>`}
+
+const baseDraw=drawAg;
+drawAg=function(){baseDraw.apply(this,arguments);if(!on())return;const el=$('#t-a');if(!el)return;
+  const top=el.querySelector('.card');if(!top)return;
+  top.insertAdjacentHTML('beforebegin',`<div class="rda"><button class="p" data-rda="new">${IPLUS}Novo agendamento</button><button data-rda="blk">${ILOCK}Bloquear horário</button></div>`);
+  if(A.v=='dia'&&!(A.q||'').trim()){const nv=top.querySelector('[data-an]');if(nv&&nv.parentElement)nv.parentElement.style.display='none';const tt=top.querySelector(':scope>p:last-child');if(tt)tt.style.display='none'}
+  if(!(A.q||'').trim()&&A.v!='mes'){top.insertAdjacentHTML('afterend',strip()+(A.v=='dia'?summary():''));
+    const s=el.querySelector('.rdd .on')||el.querySelector('.rdd .td');if(s)s.scrollIntoView({block:'nearest',inline:'center'})}
+  if(!el.dataset.rdw){el.dataset.rdw=1;el.addEventListener('click',e=>{
+    const d=e.target.closest('[data-rdd]');if(d){A.d=d.dataset.rdd;A.v='dia';drawAg();return}
+    const a=e.target.closest('[data-rda]');if(!a)return;
+    if(a.dataset.rda=='new')return window.open(link(),'_blank','noopener');
+    const k=$('#kbx');if(k){k.open=true;A.bo=true;k.scrollIntoView({behavior:'smooth',block:'start'})}})}};
+})();
+/* ===== REDESIGN etapa 3: Clientes (busca, novo cliente, avatares) e Clube (visual dourado) ===== */
+(()=>{
+const on=()=>document.documentElement.classList.contains('rd');
+const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IUSR=sv('<circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/>'),ISRC=sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),
+  ICRW=sv('<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>');
+const ini=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function avatars(scope,cls){scope.querySelectorAll('.bk').forEach(r=>{if(r.querySelector('.rdav'))return;const b=r.querySelector('b');if(!b)return;
+  const a=document.createElement('div');a.className='rdav '+(cls||'');a.textContent=ini(b.textContent);a.setAttribute('aria-hidden','true');r.prepend(a);r.classList.add('rdrow')})}
+
+/* ---------- Clientes ---------- */
+let CQ='';
+function filt(el){const q=norm(CQ).trim(),qd=q.replace(/\D/g,'');let n=0;
+  el.querySelectorAll('.rdlist .bk').forEach(r=>{const t=norm(r.textContent),ok=!q||t.includes(q)||(qd&&t.replace(/\D/g,'').includes(qd));r.style.display=ok?'':'none';if(ok)n++});
+  const e=el.querySelector('#rdcq0');if(e)e.hidden=n>0}
+const baseCli=drawCli;
+drawCli=function(){baseCli.apply(this,arguments);if(!on())return;const el=$('#t-c');if(!el)return;
+  const add=el.querySelector(':scope>details.card');if(add)add.classList.add('rdadd');
+  if(!add)return; /* sem clientes ainda: fica a tela original de boas-vindas */
+  const list=[...el.querySelectorAll(':scope>.card')].pop();
+  if(list&&list.querySelector('h3')){list.classList.add('rdlist');avatars(list);
+    if(list.querySelector('.bk'))list.insertAdjacentHTML('beforeend','<p id="rdcq0" hidden>Nenhum cliente com esse nome ou telefone.</p>')}
+  el.insertAdjacentHTML('afterbegin',`<div class="rda"><button class="p" data-rdc="new">${IUSR}Novo cliente</button></div><label class="rds2">${ISRC}<input id="rdcq" type="search" placeholder="Buscar cliente por nome ou telefone" value="${esc(CQ)}" aria-label="Buscar cliente"></label>`);
+  const q=el.querySelector('#rdcq');q.oninput=()=>{CQ=q.value;filt(el)};filt(el);
+  el.querySelector('[data-rdc="new"]').onclick=()=>{if(!add)return;add.open=true;add.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{const n=$('#cn');if(n)n.focus()},350)}};
+
+/* ---------- Clube ---------- */
+const baseClu=drawClu;
+drawClu=function(){baseClu.apply(this,arguments);if(!on())return;const el=$('#t-u');if(!el)return;el.classList.add('rdclub');
+  const cards=[...el.querySelectorAll(':scope>.card')];
+  cards.forEach(c=>{const h=c.querySelector('h3');if(!h)return;const t=h.textContent;
+    if(t.startsWith('Planos do clube'))c.classList.add('rdplans');else if(t.startsWith('Assinantes'))c.classList.add('rdsubs');else if(t.startsWith('Adicionar assinante'))c.classList.add('rdaddsub')});
+  const pc=el.querySelector('.rdplans');if(pc)pc.querySelectorAll('.bk').forEach(r=>r.classList.add('rdplan'));
+  const sc=el.querySelector('.rdsubs');if(sc)avatars(sc,'gd');
+  const act=MB.filter(m=>m.status=='ativo').length;
+  el.insertAdjacentHTML('afterbegin',`<div class="rdch"><div class="ic">${ICRW}</div><div><b>Clube de assinatura</b><span>Planos que você cria para seus clientes pagarem por mês. ${act?act+' assinante'+(act>1?'s':'')+' ativo'+(act>1?'s':''):'Comece criando o primeiro plano.'}</span></div></div>`)};
+})();
+/* ===== REDESIGN etapa 4: Meu perfil (cabeçalho + menu) e acabamento das outras abas ===== */
+(()=>{
+const on=()=>document.documentElement.classList.contains('rd');
+const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC={cfg:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+ money:'<circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.6-1-1.7-1.5-3-1.5-1.8 0-3 .9-3 2.2 0 3.2 6 1.8 6 4.9 0 1.3-1.3 2.3-3 2.3-1.4 0-2.6-.6-3.2-1.6M12 6v1.7M12 16.6V18"/>',
+ box:'<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/>',
+ mega:'<path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1zM17 8.5a5 5 0 0 1 0 7"/>',
+ gift:'<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-1-3-5-4-5-1.5S12 8 12 8zm0 0c1-3 5-4 5-1.5S12 8 12 8z"/>',
+ card:'<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/>',
+ help:'<path d="M21 12a9 9 0 1 1-4-7.5L21 3l-1 4.5A9 9 0 0 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.5V14M12 17h.01"/>',
+ out:'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/>',
+ chev:'<path d="M9 6l6 6-6 6"/>'};
+const ic=n=>sv(IC[n]);
+const go=t=>{const b=document.querySelector('#v-own>.tabs [data-t="'+t+'"]');if(b)b.click();const p=document.getElementById('t-'+t);if(p)p.scrollTop=0};
+function planTxt(){const p=shop.plan,now=Date.now();
+  if(p=='vitalicio')return['Plano vitalício','gold'];
+  if(p=='mensal'){const d=shop.plan_until?Math.ceil((Date.parse(shop.plan_until)-now)/864e5):0;return[d>0?`Plano mensal · ${d} dia${d>1?'s':''}`:'Plano mensal vencido',d>0?'ok':'bad']}
+  const d=Math.ceil((Date.parse(shop.created_at)+14*864e5-now)/864e5);return[d>0?`Teste grátis · ${d} dia${d>1?'s':''}`:'Teste encerrado',d>0?'trial':'bad']}
+function profile(){const el=document.getElementById('t-p');if(!el||!on()||!shop)return;
+  const old=el.querySelector('#rdpf');if(old)old.remove();
+  const cards=[...el.querySelectorAll(':scope>.card,:scope>details.card')];
+  const cfg=cards.find(c=>{const h=c.querySelector('h3');return h&&/Sua marca/.test(h.textContent)});
+  if(cfg&&!el.querySelector('#rdcfgt'))cfg.insertAdjacentHTML('beforebegin','<div class="rdt" id="rdcfgt">Configurações da barbearia</div>');
+  if(cards[0]&&!el.querySelector('#rdlkt'))cards[0].insertAdjacentHTML('beforebegin','<div class="rdt" id="rdlkt">Seu link e avisos</div>');
+  const [pt,pc]=planTxt(),lg=shop.logo_url?`<img src="${esc(shop.logo_url)}" alt="">`:esc(shop.emoji||'💈'),url=link().replace(/^https?:\/\//,'');
+  const items=[['cfg','Configurações da barbearia','Horários, serviços, equipe e marca','#cfg'],['link','Meu link e QR Code','Copiar link, abrir o chat, notificações','#lnk'],
+    ['money','Financeiro','Faturamento, despesas e comissões','f'],['box','Estoque','Produtos e movimentações','e'],['mega','Marketing','Campanhas pelo WhatsApp','m'],
+    ['gift','Bônus','Kit de marketing da barbearia','b'],['card','Meu plano',pt,'l'],['help','Suporte','Falar com o AgendaChat no WhatsApp','#sup'],['out','Sair da conta','','#out']];
+  el.insertAdjacentHTML('afterbegin',`<div id="rdpf"><div class="rdpc"><div class="ph">${lg}</div><b>${esc(shop.name)}</b><span class="url">${esc(url)}</span><span class="bdg ${pc=='gold'?'gd':pc}">${pt}</span></div>
+  <div class="rdml">${items.map(([i,t,s,a])=>`<button data-rpm="${a}" class="${a=='#out'?'out':''}"><span class="ic">${ic(i)}</span><span class="tx"><b>${t}</b>${s?`<small>${esc(s)}</small>`:''}</span>${a=='#out'?'':ic('chev')}</button>`).join('')}</div></div>`);
+  el.querySelector('#rdpf').addEventListener('click',e=>{const b=e.target.closest('[data-rpm]');if(!b)return;const a=b.dataset.rpm;
+    if(a=='#cfg'){const t=document.getElementById('rdcfgt');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
+    if(a=='#lnk'){const t=document.getElementById('rdlkt');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
+    if(a=='#sup'){const w=(CONTATO.wa||'').replace(/\D/g,'');if(w)window.open('https://wa.me/'+w+'?text='+encodeURIComponent('Olá! Preciso de ajuda com o AgendaChat da '+shop.name+'.'),'_blank','noopener');return}
+    if(a=='#out'){const s=document.getElementById('sw');if(s)s.click();return}
+    go(a)})}
+const pb=document.querySelector('#v-own>.tabs [data-t="p"]');
+if(pb)new MutationObserver(()=>{if(pb.classList.contains('on'))profile()}).observe(pb,{attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>{if(on()&&pb&&pb.classList.contains('on'))profile()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+/* Plano: o vitalício ganha o dourado (regra do redesign: dourado só no Clube e no vitalício) */
+const pl=document.getElementById('pl');
+const vit=()=>{if(!pl)return;pl.querySelectorAll('.card').forEach(c=>c.classList.toggle('rdvit',/Vital[ií]cio/.test((c.querySelector('h3,b')||{}).textContent||'')))};
+if(pl)new MutationObserver(vit).observe(pl,{childList:true,subtree:false});vit();
+})();
+
+</script>
 </body>
 </html>
