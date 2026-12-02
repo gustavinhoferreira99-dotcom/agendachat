@@ -443,6 +443,78 @@ input[type=color]{width:42px;height:34px;border:1px solid var(--bd);border-radiu
 .rdsh .op button.nw b{color:color-mix(in srgb,var(--ac) 35%,#fff)}
 .rdsh .btn.ghost{margin-top:4px}
 
+/* ===== PRÉVIA: chat do cliente premium (sempre na cor da barbearia) ===== */
+.cx .top{padding:18px 16px 14px;flex-wrap:wrap;background:linear-gradient(150deg,color-mix(in srgb,var(--ac) 92%,#fff 8%),color-mix(in srgb,var(--ac) 70%,#000 30%));box-shadow:0 8px 24px color-mix(in srgb,var(--ac) 30%,transparent)}
+.cx .top::after{opacity:.0}
+.cx .top .av{width:54px;height:54px;box-shadow:0 0 0 3px rgba(255,255,255,.35),0 6px 16px rgba(0,0,0,.25)}
+.cx .top b{font-size:19px;letter-spacing:-.01em}
+.cx-info{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cx-info span{font-size:12px;font-weight:600;color:var(--on);background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);padding:4px 10px;border-radius:999px}
+.cx #msgs{gap:12px;padding:18px 14px 22px;background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 7%,var(--bg)),var(--bg) 40%)}
+.cx .m{border-radius:20px;padding:12px 15px;line-height:1.45;font-size:15px;max-width:86%;box-shadow:0 2px 10px rgba(16,24,40,.06)}
+.cx .m.b{background:var(--sf);border:1px solid var(--bd);border-bottom-left-radius:6px}
+.cx .m.u{border-bottom-right-radius:6px;box-shadow:0 6px 16px color-mix(in srgb,var(--ac) 30%,transparent)}
+.cx .chips{max-width:100%;align-self:stretch;gap:8px}
+.cx .chip{border-radius:14px;padding:11px 16px;border-width:1.5px;background:var(--sf);box-shadow:0 2px 8px rgba(16,24,40,.05)}
+.cx .chip:hover{background:color-mix(in srgb,var(--ac) 10%,var(--sf))}
+/* serviços */
+.cx .chips.cx-svc{flex-direction:column;flex-wrap:nowrap}
+.cx .cx-svc .chip{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--bd);color:var(--tx);border-radius:18px}
+.cx .cx-svc .chip .l{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cx .cx-svc .chip .l b{font-size:15.5px}
+.cx .cx-svc .chip .l small{display:flex;align-items:center;gap:4px;color:var(--mu);font-weight:500;font-size:12.5px}
+.cx .cx-svc .chip .l small svg{width:14px;height:14px}
+.cx .cx-svc .chip .pr{flex:none;font-weight:800;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent);padding:6px 11px;border-radius:999px;font-size:14px}
+.cx .cx-svc .chip:active{transform:scale(.98)}
+/* dias */
+.cx .chips.cx-day{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.cx .cx-day::-webkit-scrollbar{display:none}
+.cx .cx-day .chip{flex:none;width:68px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 0;border:1px solid var(--bd);color:var(--tx);border-radius:18px}
+.cx .cx-day .chip small{font-size:11.5px;font-weight:700;color:var(--mu);text-transform:capitalize}
+.cx .cx-day .chip small:first-child{color:var(--ac)}
+.cx .cx-day .chip b{font-size:22px;line-height:1.15}
+/* horários */
+.cx .chips.cx-time{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cx .cx-time .chip{padding:11px 0;text-align:center;border:1px solid color-mix(in srgb,var(--ac) 35%,var(--bd));color:var(--tx);font-variant-numeric:tabular-nums}
+.cx .cx-per{grid-column:1/-1;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin:4px 2px 0}
+/* confirmar */
+.cx .cx-act{flex-direction:column;flex-wrap:nowrap}
+.cx .cx-act .chip{width:100%;padding:14px;font-size:15.5px}
+.cx .cx-act .chip:first-child{background:var(--ac);color:var(--on);box-shadow:0 8px 20px color-mix(in srgb,var(--ac) 35%,transparent)}
+/* resumo */
+.cx .m.cx-sum{padding:0;overflow:hidden;max-width:92%;white-space:normal}
+.cx-sum .h{padding:11px 15px;font-weight:800;background:color-mix(in srgb,var(--ac) 10%,var(--sf));border-bottom:1px solid var(--bd)}
+.cx-sum .r{display:flex;justify-content:space-between;gap:12px;padding:9px 15px;border-bottom:1px dashed var(--bd);font-size:14px}
+.cx-sum .r:last-child{border-bottom:0}
+.cx-sum .k{color:var(--mu)}
+.cx-sum .r b{text-align:right}
+/* ingresso */
+.cx .m.cx-tk{padding:0;max-width:94%;overflow:hidden;white-space:normal;border:1px solid color-mix(in srgb,var(--ac) 30%,var(--bd))}
+.cx-tk .t{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 70%,#000));color:var(--on)}
+.cx-tk .ok{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.22)}
+.cx-tk .ok svg{width:18px;height:18px}
+.cx-tk .big{padding:16px 16px 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cx-tk .big b{font-size:34px;line-height:1;letter-spacing:-.02em;color:var(--ac)}
+.cx-tk .big span{font-weight:700;color:var(--tx)}
+.cx-tk .cut{height:0;border-top:2px dashed var(--bd);margin:0 12px;position:relative}
+.cx-tk .det{padding:8px 16px 4px}
+.cx-tk .det .r{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:14px}
+.cx-tk .det .r span{color:var(--mu)}
+.cx-tk .det .r b{text-align:right}
+.cx-tk .tip{margin:4px 16px 10px;color:var(--mu);font-size:13px}
+.cx-tk .cal{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 12px 12px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac);font-weight:800;text-decoration:none}
+.cx-tk .cal svg{width:18px;height:18px}
+.cx .comp{padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 18px rgba(16,24,40,.05)}
+.cx .comp input{padding:13px 16px}
+.cx .comp button{box-shadow:0 6px 16px color-mix(in srgb,var(--ac) 30%,transparent)}
+.cx .cx-svc .chip .l b{color:var(--tx)}
+.cx #msgs>*{flex-shrink:0}
+
+/* cores claras (amarelo, bege...): texto num tom mais escuro da mesma cor, para ler bem */
+.cx .chip{color:var(--ink,var(--ac));border-color:color-mix(in srgb,var(--ac) 70%,var(--ink,var(--ac)))}
+.cx .cx-svc .chip .pr,.cx .cx-day .chip small:first-child,.cx-tk .big b,.cx-tk .cal{color:var(--ink,var(--ac))}
+.cx .cx-act .chip:first-child{color:var(--on)}
+
 </style>
 <!-- Pixel da Meta (Agendachat Divulgação + conjunto da conta de anúncios 999866409577770). Não carrega nas páginas de agendamento dos clientes das barbearias (?s=). -->
 <script>
@@ -1519,6 +1591,54 @@ const base=drawAg;
 drawAg=function(){base.apply(this,arguments);if(!on()||A.v!='dia'||(A.q||'').trim())return;const el=$('#t-a');if(!el)return;
   const at=el.querySelector('.rdy')||el.querySelector('.rdd');if(!at)return;at.insertAdjacentHTML('afterend',grid());
   const g=el.querySelector('.rdts');if(g)g.addEventListener('click',e=>{const b=e.target.closest('[data-rts]');if(b&&!b.disabled)open(b.dataset.rts)})};
+})();
+
+</script>
+<script>
+/* ===== PRÉVIA: chat do cliente com visual premium (mesmo fluxo, só aparência) ===== */
+(()=>{
+const vc=document.getElementById('v-chat');if(!vc)return;
+const info=()=>{try{const top=document.querySelector('.top');if(!top||typeof cfg=='undefined'||!cfg||top.querySelector('.cx-info'))return;
+  const i=document.createElement('div');i.className='cx-info';const add2=t=>{const x=document.createElement('span');x.textContent=t;i.append(x)};
+  if(cfg.address)add2('📍 '+cfg.address);const hf=h=>{const m=Math.round(Number(h)*60);return String(Math.floor(m/60)).padStart(2,'0')+'h'+(m%60?String(m%60).padStart(2,'0'):'')};if(cfg.open!=null&&cfg.close!=null)add2('🕒 '+hf(cfg.open)+' às '+hf(cfg.close));top.append(i)}catch(_){}};
+const ink=()=>{try{const r=document.documentElement,on=getComputedStyle(r).getPropertyValue('--on').trim().toLowerCase();r.style.setProperty('--ink',on&&on!='#fff'&&on!='#ffffff'?'color-mix(in srgb,var(--ac) 50%,#000)':'var(--ac)')}catch(_){}};
+const sync=()=>{const o=vc.classList.contains('on');document.documentElement.classList.toggle('cx',o);if(o){info();ink()}};
+new MutationObserver(sync).observe(vc,{attributes:true,attributeFilter:['class']});sync();
+const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],MO=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICLK=sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),IOK=sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),ICAL=sv('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>');
+const tx=(el,t)=>{el.textContent=t;return el};
+const mk=(tag,cls,t)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(t!=null)e.textContent=t;return e};
+
+/* opções: serviço vira cartão, dia vira calendário, horário vira grade por período */
+const baseAsk=ask;
+ask=function(opts,fn){baseAsk(opts,fn);const w=cur&&cur.w;if(!w)return;const bs=[...w.querySelectorAll('button.chip')];
+  const isSvc=opts.length&&opts.every(o=>o.v&&typeof o.v=='object'&&'n' in o.v&&'p' in o.v),isDay=opts.length&&opts.every(o=>o.v instanceof Date),
+    isTime=opts.length&&opts.every(o=>typeof o.v=='string'&&/^\d\d:\d\d$/.test(o.v));
+  if(isSvc){w.classList.add('cx-svc');bs.forEach((b,i)=>{const s=opts[i].v;b.textContent='';
+    const l=mk('span','l');l.append(mk('b',null,s.n));if(s.t&&s.d){const d=mk('small');d.innerHTML=ICLK;d.append(' '+s.d+' min');l.append(d)}
+    b.append(l,mk('span','pr',brl(s.p)))})}
+  else if(isDay){w.classList.add('cx-day');const td=key(new Date()),tm=key(new Date(Date.now()+864e5));bs.forEach((b,i)=>{const d=opts[i].v,k=key(d);b.textContent='';
+    b.append(mk('small',null,k==td?'Hoje':k==tm?'Amanhã':WD[d.getDay()]),mk('b',null,String(d.getDate())),mk('small',null,MO[d.getMonth()]))})}
+  else if(isTime){w.classList.add('cx-time');const per=t=>{const h=+t.slice(0,2);return h<12?'Manhã':h<18?'Tarde':'Noite'};let last='';
+    bs.forEach((b,i)=>{const p=per(opts[i].v);if(p!=last){last=p;w.insertBefore(mk('div','cx-per',p),b)}})}
+  else if(opts.length==2&&/Confirmar/.test(opts[0].t)){w.classList.add('cx-act')}
+  scroll()};
+
+/* resumo e confirmação viram cartões */
+const baseAdd=add;
+add=function(t,cls){const d=baseAdd(t,cls);if(cls!='b'||typeof t!='string')return d;
+  if(t.startsWith('Confira seu agendamento')){const L=t.split('\n').slice(1);d.textContent='';d.classList.add('cx-sum');d.append(mk('div','h','Confira seu agendamento'));
+    L.forEach((x,i)=>{const r=mk('div','r');const m=x.match(/^([^:]+):\s*(.*)$/);if(i==0||!m){r.append(mk('span','k','Serviço'),mk('b',null,x))}else r.append(mk('span','k',m[1]),mk('b',null,m[2]));d.append(r)})}
+  else if(t.startsWith('Agendado,')){d.textContent='';d.classList.add('cx-tk');
+    const top=mk('div','t');const ic=mk('div','ok');ic.innerHTML=IOK;top.append(ic,mk('b',null,'Horário confirmado'));
+    const big=mk('div','big');big.append(mk('b',null,S.time),mk('span',null,lab(S.day)));
+    const det=mk('div','det');[['Serviço',S.svc.n],['Profissional',S.barber],['Valor',brl(S.svc.p)],['Local',cfg.address||cfg.name]].forEach(([k,v])=>{if(!v)return;const r=mk('div','r');r.append(mk('span',null,k),mk('b',null,v));det.append(r)});
+    const st=new Date(key(S.day)+'T'+S.time+':00'),en=new Date(st.getTime()+(S.svc.d||30)*6e4),f=x=>x.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+    const cal=mk('a','cal');cal.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(S.svc.n+' - '+cfg.name)+'&dates='+f(st)+'/'+f(en)+'&location='+encodeURIComponent(cfg.address||'');cal.target='_blank';cal.rel='noopener';cal.innerHTML=ICAL;cal.append(' Adicionar à minha agenda');
+    d.append(top,big,mk('div','cut'),det,mk('p','tip','Chegue 5 minutos antes.'),cal)}
+  return d};
+
 })();
 
 </script>
