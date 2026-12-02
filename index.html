@@ -649,6 +649,42 @@ html.cmon body{overflow:hidden}
   html.cmprint .cmrc{border-radius:0;padding:0;font-size:12pt}
 }
 
+/* ===== Versão para computador: painel do dono com menu lateral (só em telas largas; o celular continua igual) ===== */
+.rdb .dk{display:none}
+@media (min-width:1024px){
+  .rd .app:has(#v-own.on){max-width:none;padding-left:256px}
+  .rd .app:has(#v-own.on) .top{padding:22px 36px 8px}
+  .rd #v-own.on .rdb{position:fixed;left:0;top:0;bottom:0;width:256px;z-index:30;flex-direction:column;justify-content:flex-start;gap:2px;padding:18px 12px 18px;border-top:0;border-right:1px solid var(--bd);background:rgba(8,13,24,.97);overflow-y:auto}
+  .rd #v-own.on .rdb .dk{display:flex}
+  .rd #v-own.on .rdb button{flex:none;flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;width:100%;padding:11px 14px;border-radius:12px;font:600 14.5px inherit;color:var(--mu);text-align:left}
+  .rd #v-own.on .rdb button svg{width:20px;height:20px;flex:none}
+  .rd #v-own.on .rdb button:hover{background:rgba(255,255,255,.04);color:var(--tx)}
+  .rd #v-own.on .rdb button.on{background:color-mix(in srgb,var(--ac) 16%,transparent);color:color-mix(in srgb,var(--ac) 30%,#fff)}
+  .rd #v-own.on .rdb button.on::before,.rd #v-own.on .rdb button.on::after{display:none!important}
+  .rd #v-own.on .rdb button[data-rt="+"]{display:none}
+  .rd #v-own.on .rdb .dkh{flex-direction:column;align-items:flex-start;gap:2px;padding:4px 14px 16px;margin-bottom:6px;border-bottom:1px solid var(--bd);cursor:default;pointer-events:none}
+  .rd #v-own.on .rdb .dkh b{font:800 17px var(--hd,inherit);color:var(--tx);line-height:1.2}
+  .rd #v-own.on .rdb .dkh small{color:var(--mu);font-size:12px}
+  .rd #v-own.on .rdb .dks{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);padding:14px 14px 4px;opacity:.8;pointer-events:none}
+  /* conteúdo: duas colunas nos painéis de leitura, uma coluna larga na agenda e nos clientes */
+  .rd #v-own.on .pane{padding:12px max(36px,calc((100% - 1180px)/2)) 40px}
+  .rd #v-own.on #t-r,.rd #v-own.on #t-f,.rd #v-own.on #t-e,.rd #v-own.on #t-m,.rd #v-own.on #t-u,.rd #v-own.on #t-b,.rd #v-own.on #t-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;align-items:start;align-content:start}
+  .rd #v-own.on .pane[hidden]{display:none!important}
+  .rd #v-own.on .pane>*{min-width:0}
+  .rd #v-own.on .pane>#rdx,.rd #v-own.on .pane>.stats,.rd #v-own.on .pane>.rda,.rd #v-own.on .pane>.card:has(>.pills),.rd #v-own.on .pane>p,.rd #v-own.on .pane>h2,.rd #v-own.on .pane>h3,.rd #v-own.on .pane>.rdhd,.rd #v-own.on .pane>.rdprof{grid-column:1/-1}
+  .rd #v-own.on #rdx .rdq{display:none}
+  .rd #v-own.on #t-a,.rd #v-own.on #t-c,.rd #v-own.on #t-p{padding-left:max(36px,calc((100% - 980px)/2));padding-right:max(36px,calc((100% - 980px)/2))}
+  .rd #v-own.on .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .rd #v-own.on .rdg{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .rd #v-own.on .rdts .gr{grid-template-columns:repeat(8,minmax(0,1fr))}
+  /* folhas abrem no centro, como janela */
+  .rd .rdm{align-items:center;padding:24px}
+  .rd .rdm>div{border-radius:22px;max-height:88vh;overflow-y:auto}
+  .rd .rdm .gr{display:none}
+  /* comissões ao lado do menu */
+  .rd .cmx{left:256px}
+}
+
 </style>
 <!-- Pixel da Meta (Agendachat Divulgação + conjunto da conta de anúncios 999866409577770). Não carrega nas páginas de agendamento dos clientes das barbearias (?s=). -->
 <script>
@@ -2036,6 +2072,21 @@ const baseFin=drawFin;drawFin=function(){baseFin.apply(this,arguments);const el=
   if(old)old.outerHTML=h;else el.insertAdjacentHTML('afterbegin',h);if(pc)pc.remove();
   el.querySelectorAll('[data-cmgo]').forEach(b=>b.onclick=()=>openCm(b.dataset.cmgo))};
 window.openComissoes=openCm;
+})();
+
+</script>
+<script>
+/* ===== Versão para computador: completa o menu lateral com todas as áreas do painel ===== */
+(()=>{const nav=document.querySelector('#v-own .rdb');if(!nav)return;
+  const more=[...document.querySelectorAll('.rdq [data-rt]')],icon=t=>{const b=more.find(x=>x.dataset.rt==t);return b?b.querySelector('svg').outerHTML:''};
+  const have=new Set([...nav.querySelectorAll('[data-rt]')].map(b=>b.dataset.rt)),add=[['f','Financeiro'],['e','Estoque'],['m','Marketing'],['p','Perfil e equipe'],['b','Bônus'],['l','Plano']];
+  const hd=document.createElement('div');hd.className='dk dkh';hd.innerHTML='<b></b><small>painel do dono</small>';nav.prepend(hd);
+  const name=()=>{hd.querySelector('b').textContent=(typeof shop!=='undefined'&&shop&&shop.name)||document.querySelector('#nm')?.textContent||'Minha barbearia'};name();setInterval(name,3000);
+  const sec=t=>{const s=document.createElement('div');s.className='dk dks';s.textContent=t;return s};
+  const plus=nav.querySelector('[data-rt="+"]');nav.insertBefore(sec('Gestão'),plus);
+  add.forEach(([t,l])=>{if(have.has(t))return;const b=document.createElement('button');b.type='button';b.className='dk';b.dataset.rt=t;b.innerHTML=icon(t)+'<span>'+l+'</span>';nav.insertBefore(b,plus);
+    if(t=='f'){const c=document.createElement('button');c.type='button';c.className='dk';c.innerHTML=icon('f').replace('<svg','<svg style="opacity:.8"')+'<span>Comissões</span>';c.onclick=()=>{go_f();setTimeout(()=>window.openComissoes&&openComissoes(''),300)};nav.insertBefore(c,plus)}});
+  function go_f(){const b=nav.querySelector('[data-rt="f"]');if(b)b.click()}
 })();
 
 </script>
