@@ -515,6 +515,61 @@ input[type=color]{width:42px;height:34px;border:1px solid var(--bd);border-radiu
 .cx .cx-svc .chip .pr,.cx .cx-day .chip small:first-child,.cx-tk .big b,.cx-tk .cal{color:var(--ink,var(--ac))}
 .cx .cx-act .chip:first-child{color:var(--on)}
 
+/* ===== Equipe: lista e ficha do profissional ===== */
+.eqhide{display:none!important}
+.eqp{margin:6px 0 14px}
+.eqhd{display:flex;justify-content:space-between;align-items:flex-end;margin:4px 0 10px}
+.eqhd b{display:block;font:800 16px var(--hd,inherit)}
+.eqhd span{display:block;color:var(--mu);font-size:12.5px;margin-top:2px}
+.eql{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.eqc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 12px;border-radius:16px;border:1px solid var(--bd);background:var(--sf,transparent);color:var(--tx,inherit);font:inherit;cursor:pointer}
+.eqc:active{transform:scale(.99)}
+.eqt{flex:1;min-width:0}
+.eqt b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eqt small{display:block;color:var(--mu);font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eqgo{font-size:12.5px;font-weight:700;color:color-mix(in srgb,var(--ac) 30%,#fff);padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--ac) 16%,transparent)}
+.eqav{flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;overflow:hidden;font:800 18px var(--hd,inherit);color:#fff;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 75%,#fff 25%),var(--ac))}
+.eqav.big{width:64px;height:64px;border-radius:20px;font-size:26px}
+.eqav img{width:100%;height:100%;object-fit:cover}
+.eqadd{margin:0!important;width:100%}
+.eqf .eqin{max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.eqfh{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.eqfh h3{margin:0 0 4px!important}
+.eqf label{display:block;margin-bottom:10px}
+.eqf label>small{display:block;color:var(--mu);font-size:12px;margin-bottom:4px}
+.eqf .fi{margin:0;width:100%}
+.eq2{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.eqsub{font:800 15px var(--hd,inherit);margin:16px 0 2px!important;color:var(--tx)!important}
+.eqf .fine{margin:0 0 10px!important;font-size:12.5px}
+.lnk{background:none;border:0;padding:0;color:color-mix(in srgb,var(--ac) 35%,#fff);font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lnk:disabled{color:var(--mu);text-decoration:none;cursor:default;font-weight:500}
+.eqds{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.eqd{border:1px solid var(--bd);border-radius:14px;padding:10px 12px;background:var(--sf,transparent)}
+.eqdh{display:flex;justify-content:space-between;align-items:center}
+.eqdh b{font-size:14px}
+.eqdg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.eqdg label{margin:0!important}
+.eqdg .fi{padding:8px 4px;font-size:13.5px;text-align:center}
+.eqd.off .eqdg{display:none}
+.eqd.off b{color:var(--mu)}
+.eqsw{display:inline-flex!important;align-items:center;gap:8px;margin:0!important;cursor:pointer;position:relative}
+.eqsw input{position:absolute;opacity:0;pointer-events:none}
+.eqsw>span:not(.nm){width:40px;height:24px;border-radius:12px;background:var(--bd);position:relative;transition:.2s;flex:0 0 auto}
+.eqsw>span:not(.nm)::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.eqsw input:checked+span{background:#2fd36b}
+.eqsw input:checked+span::after{left:19px}
+.dsw{flex:0 0 auto;white-space:nowrap}
+.dsw em{font-style:normal;font-size:12px;color:var(--mu);white-space:nowrap}
+.eqd:not(.off) .dsw em{color:#5fe597}
+.eqdh{gap:10px}
+.eqsw>span:not(.nm){display:block!important;border:0!important;padding:0!important}
+.eqsw.row{display:flex!important;justify-content:space-between;width:100%;padding:12px 12px;border:1px solid var(--bd);border-radius:14px;background:var(--sf,transparent)}
+.eqsw.row .nm{font-size:14.5px}
+.eqsv{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.eqerr{color:#ff8a8a;font-size:13px;min-height:0;margin:6px 0 8px!important}
+.eqerr:empty{display:none}
+.eqrm{color:#ff8a8a!important;border-color:rgba(255,107,107,.35)!important}
+
 </style>
 <!-- Pixel da Meta (Agendachat Divulgação + conjunto da conta de anúncios 999866409577770). Não carrega nas páginas de agendamento dos clientes das barbearias (?s=). -->
 <script>
@@ -679,7 +734,7 @@ try{if(sb&&localStorage.getItem('ag:kit')==='1')sb.auth.getSession().then(({data
 const q=new URLSearchParams(location.search),slug=q.get('s');
 let cfg={name:'AgendaChat',emoji:'💈',color:'#a4262c'},shop=null,uemail='',S={},cur=null,tm;
 const msgs=$('#msgs'),inp=$('#inp');
-const SCOLS='id,owner,slug,name,emoji,color,wa,open,close,services,barbers,plan,created_at,logo_url,tagline,address,instagram,plan_until,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url,barber_photos,addons';
+const SCOLS='id,owner,slug,name,emoji,color,wa,open,close,services,barbers,plan,created_at,logo_url,tagline,address,instagram,plan_until,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url,barber_photos,addons,staff';
 const brl=n=>'R$ '+(Number(n)||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const show=id=>{document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==id));const a=document.querySelector('.app');a.classList.toggle('wide',id=='v-land');a.classList.toggle('chat',id=='v-chat')};
 const msg=(t,x)=>{$('#mt').textContent=t;$('#mx').textContent=x;show('v-msg')};
@@ -740,7 +795,7 @@ async function chooseSvc(s){S.base=s;const ad=addons();if(!ad.length)return afte
     const c={n:s.n+' + '+g.map(x=>x.n).join(' + '),p:s.p+g.reduce((t,x)=>t+x.p,0),d:s.d+ex,t:s.t||ex>0};
     await say(`Combinado: ${c.n}, total ${brl(c.p)}.`);return afterSvc(c)};
   go.onclick=()=>fin([...sel]);no.onclick=()=>fin([]);w.append(go,no);cur={opts:[],fn:()=>{},w};msgs.appendChild(w);scroll()}
-async function afterSvc(s){S.svc=s;const b=barbers();
+async function afterSvc(s){S.svc=s;const b0=barbers(),bf=b0.filter(n=>proDay&&proDoes(cfg,n,(S.base||s).n)),b=bf.length?bf:b0;
   if(b.length==1){S.barber=b[0];await say(`Ótima escolha.${s.t?` ${s.n} leva cerca de ${s.d} minutos.`:''} Qual dia fica melhor?`);return askDay()}
   await say(`Ótima escolha.${s.t?` ${s.n} leva cerca de ${s.d} minutos.`:''} Com quem você prefere?`);const ph=cfg.barber_photos||{},fn=async x=>{S.barber=x;await say('Perfeito. Qual dia fica melhor?');askDay()};
   if(b.some(x=>ph[x]))return askPro(b,ph,fn);
@@ -750,10 +805,10 @@ function askPro(b,ph,fn){const w=document.createElement('div');w.style.cssText='
   opts.forEach(o=>{const c=document.createElement('button');c.className='pc';const p=document.createElement('div');p.className='ph';if(ph[o.t]){const i=new Image();i.alt=o.t;i.loading='lazy';i.src=ph[o.t];p.appendChild(i)}else p.textContent=o.t.trim().charAt(0).toUpperCase();const n=document.createElement('b');n.textContent=o.t;c.append(p,n);c.onclick=()=>pick(o);r.appendChild(c)});
   if(b.length>2){const h=document.createElement('div');h.className='pl';h.style.textTransform='none';h.textContent='Arraste para o lado para ver mais';w.appendChild(h)}
   msgs.appendChild(w);scroll()}
-function askDay(){const o=[],d=new Date(),ds=(cfg.days||'1,2,3,4,5,6').split(',').map(Number);while(o.length<6){if(ds.includes(d.getDay()))o.push(new Date(d));d.setDate(d.getDate()+1)}ask(o.map(d=>({t:lab(d),v:d})),chooseDay)}
+function askDay(){const o=[],d=new Date();let g=0;while(o.length<6&&g++<70){if(proDay(cfg,S.barber,d.getDay()))o.push(new Date(d));d.setDate(d.getDate()+1)}ask(o.map(d=>({t:lab(d),v:d})),chooseDay)}
 async function slots(d){const k=key(d),now=new Date(),nm=now.getHours()*60+now.getMinutes(),mn=t=>{const p=t.split(':');return +p[0]*60+ +p[1]};
-  const {data}=await sb.rpc('taken_slots',{p_shop:cfg.id,p_day:k});S.closed=(data||[]).some(r=>(r.barber==S.barber||r.barber=='*')&&mn(r.slot)<=cfg.open*60&&mn(r.slot)+r.dur>=cfg.close*60);const tk=(data||[]).filter(r=>r.barber==S.barber||r.barber=='*').map(r=>[mn(r.slot),mn(r.slot)+r.dur]),o=[],dd=S.svc.d,lf=cfg.lunch_from*60,lt=cfg.lunch_to*60;
-  for(let m=cfg.open*60;m<=cfg.close*60-dd;m+=30){if(k==key(now)&&m<=nm+30)continue;if(lt>lf&&m<lt&&m+dd>lf)continue;if(tk.some(([a,b])=>a<m+dd&&m<b))continue;
+  const {data}=await sb.rpc('taken_slots',{p_shop:cfg.id,p_day:k});const P=proDay(cfg,S.barber,d.getDay())||{o:cfg.open*60,c:cfg.close*60,lf:0,lt:0};S.closed=(data||[]).some(r=>(r.barber==S.barber||r.barber=='*')&&mn(r.slot)<=P.o&&mn(r.slot)+r.dur>=P.c);const tk=(data||[]).filter(r=>r.barber==S.barber||r.barber=='*').map(r=>[mn(r.slot),mn(r.slot)+r.dur]),o=[],dd=S.svc.d,lf=P.lf,lt=P.lt;
+  for(let m=P.o;m<=P.c-dd;m+=30){if(k==key(now)&&m<=nm+30)continue;if(lt>lf&&m<lt&&m+dd>lf)continue;if(tk.some(([a,b])=>a<m+dd&&m<b))continue;
     o.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'))}return o}
 async function chooseDay(d){S.day=d;const sl=await slots(d);
   if(!sl.length&&S.closed){await say('Nesse dia a barbearia não vai atender. Escolha outro dia, por favor.');askDay();return}
@@ -867,8 +922,8 @@ $('#on-go').onclick=async()=>{const name=$('#on-name').value.trim(),s=$('#on-slu
   const w=$('#on-wa').value.trim();const {error:we}=await sb.from('shops').update({wa:w}).eq('id',shop.id);if(!we)shop.wa=w;
   panel()};
 function persist(){cfg=shop;theme();lgUi();$('#st').textContent='Salvando…';clearTimeout(tm);
-  tm=setTimeout(async()=>{const {name,emoji,color,wa,open,close,services,addons,barbers,barber_photos,logo_url,tagline,address,instagram,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url}=shop;
-    const {error}=await sb.from('shops').update({name,emoji,color,wa,open,close,services,addons,barbers,barber_photos,logo_url,tagline,address,instagram,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url}).eq('id',shop.id);
+  tm=setTimeout(async()=>{const {name,emoji,color,wa,open,close,services,addons,barbers,barber_photos,staff,logo_url,tagline,address,instagram,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url}=shop;
+    const {error}=await sb.from('shops').update({name,emoji,color,wa,open,close,services,addons,barbers,barber_photos,staff,logo_url,tagline,address,instagram,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url}).eq('id',shop.id);
     $('#st').textContent=error?'Erro ao salvar. Confira sua conexão.':'Salvo.'},700)}
 function toJpg(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const W=360,H=450,c=document.createElement('canvas');c.width=W;c.height=H;const k=Math.max(W/i.width,H/i.height),w=i.width*k,h=i.height*k,x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(i,(W-w)/2,(H-h)/2,w,h);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.85)};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u})}
 const bnames=()=>(shop.barbers||'').split(',').map(x=>x.trim()).filter(Boolean);
@@ -984,9 +1039,9 @@ async function painel(){const el=$('#t-r');el.innerHTML='<div class="card"><p>Ca
 async function freeCard(){const mn=t=>{const q=t.split(':');return +q[0]*60+ +q[1]},hh=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),nw=new Date(),td=key(nw),tm_=key(new Date(nw.getTime()+864e5)),nm=nw.getHours()*60+nw.getMinutes(),ds=(shop.days||'1,2,3,4,5,6').split(',').map(Number),lf=shop.lunch_from*60,lt=shop.lunch_to*60;
   let bl=[];try{const {data}=await sb.from('blocks').select('*').eq('shop_id',shop.id).gte('day',td);bl=(data||[]).filter(k=>k.day<=tm_)}catch(_){}
   let bs=(shop.barbers||'').split(',').map(x=>x.trim()).filter(Boolean);if(!bs.length)bs=[...new Set(BK.map(b=>b.barber).filter(Boolean))];if(!bs.length)bs=[''];
-  const calc=(day,bar)=>{const o=[];if(!ds.includes(new Date(day+'T12:00:00').getDay()))return null;
+  const calc=(day,bar)=>{const o=[],P=proDay(shop,bar,new Date(day+'T12:00:00').getDay());if(!P)return null;const lf=P.lf,lt=P.lt;
     const tk=BK.filter(b=>b.day==day&&b.status!='cancelado'&&(!bar||b.barber==bar)).map(b=>[mn(b.slot),mn(b.slot)+b.dur]).concat(bl.filter(k=>k.day==day&&(!k.barber||k.barber=='*'||!bar||k.barber==bar)).map(k=>[mn(k.from_slot),mn(k.to_slot)]));
-    for(let m=shop.open*60;m<=shop.close*60-30;m+=30){if(day==td&&m<=nm)continue;if(lt>lf&&m<lt&&m+30>lf)continue;if(tk.some(([a,c])=>a<m+30&&m<c))continue;o.push(hh(m))}return o};
+    for(let m=P.o;m<=P.c-30;m+=30){if(day==td&&m<=nm)continue;if(lt>lf&&m<lt&&m+30>lf)continue;if(tk.some(([a,c])=>a<m+30&&m<c))continue;o.push(hh(m))}return o};
   const chips=(l,max)=>l.slice(0,max).map(t=>`<span class="fs">${t}</span>`).join('')+(l.length>max?`<span class="fs more">+${l.length-max}</span>`:'');
   const blk=(day,lab)=>`<div style="margin-top:12px"><b>${lab}</b>`+bs.map(bar=>{const l=calc(day,bar);return `<div style="margin-top:8px">${bar?'<small style="color:var(--mu)">'+esc(bar)+'</small> ':''}${l===null?'<span class="bdg">Fechado neste dia</span>':l.length?'<span class="bdg ok">'+l.length+' livre'+(l.length>1?'s':'')+'</span><div class="fsw">'+chips(l,day==td?16:8)+'</div>':'<span class="bdg bad">Sem horários livres</span>'}</div>`}).join('')+'</div>';
   return `<div class="card" style="border:2px solid #1fa855"><h3>Horários livres</h3><p>O que ainda dá para encher na agenda. Horários de 30 em 30 minutos.</p>${blk(td,'Hoje')}${blk(tm_,'Amanhã')}</div>`}
@@ -1541,15 +1596,15 @@ function slots(){const d=A.d,nw=new Date(),td=key(nw),nm=nw.getHours()*60+nw.get
   lf=shop.lunch_from*60,lt=shop.lunch_to*60,o=[];
   const bk=BK.filter(b=>b.day==d&&b.status!='cancelado'),bl=BL.filter(k=>k.day==d);
   for(let m=shop.open*60;m<shop.close*60;m+=30){const t=hm(m),past=d<td||(d==td&&m+30<=nm),lunch=lt>lf&&m<lt&&m+30>lf;
-    const per=bars.map(bar=>{const b=bk.find(x=>(!bar||x.barber==bar)&&mn(x.slot)<m+30&&m<mn(x.slot)+(+x.dur||30));if(b)return{k:'bk',b};
+    const per=bars.map(bar=>{const b=bk.find(x=>(!bar||x.barber==bar)&&mn(x.slot)<m+30&&m<mn(x.slot)+(+x.dur||30));if(b)return{k:'bk',b};const P=bar?proDay(shop,bar,new Date(d+'T12:00:00').getDay()):null;if(bar&&(!P||m<P.o||m+30>P.c||(P.lt>P.lf&&m<P.lt&&m+30>P.lf)))return{k:'off'};
       const k=bl.find(x=>(!x.barber||x.barber=='*'||!bar||x.barber==bar)&&mn(x.from_slot)<m+30&&m<mn(x.to_slot));if(k)return{k:'bl',blk:k};return{k:'ok'}});
     const free=per.filter(x=>x.k=='ok').length,first=per.find(x=>x.k=='bk'),blk=per.find(x=>x.k=='bl');
-    o.push({t,m,past,lunch,free,n:per.length,b:first&&first.b,blk:blk&&blk.blk})}
+    o.push({t,m,past,lunch,free,off:per.filter(x=>x.k=='off').length,n:per.length,b:first&&first.b,blk:blk&&blk.blk})}
   return o}
 function chip(s){let c='s-ok',sub='livre';
   if(s.free==0&&s.blk&&!s.b){c='s-bl';sub='bloqueado'}else if(s.free==0){c='s-bk';sub=s.b?esc(String(s.b.name).split(' ')[0]):'ocupado'}
   else if(s.free<s.n){c='s-pt';sub=s.free+' livre'+(s.free>1?'s':'')}
-  if(s.lunch&&c=='s-ok'){c='s-ln';sub='almoço'}
+  if(s.lunch&&c=='s-ok'){c='s-ln';sub='almoço'}if(s.free==0&&s.off==s.n&&!s.b&&!s.blk){c='s-ln';sub=s.lunch?'almoço':'fechado'}
   return `<button data-rts="${s.t}" class="${c}${s.past?' s-ps':''}" ${s.past?'disabled':''} aria-label="${s.t} ${sub.replace(/<[^>]+>/g,'')}"><b>${s.t}</b><small>${sub}</small></button>`}
 function grid(){const ds=(shop.days||'1,2,3,4,5,6').split(',').map(Number);if(!ds.includes(new Date(A.d+'T12:00:00').getDay()))return '';
   return `<div class="card rdts"><div class="hd"><h3>Horários do dia</h3><span>Toque num horário para bloquear</span></div><div class="gr">${slots().map(chip).join('')}</div>
@@ -1639,6 +1694,127 @@ add=function(t,cls){const d=baseAdd(t,cls);if(cls!='b'||typeof t!='string')retur
     d.append(top,big,mk('div','cut'),det,mk('p','tip','Chegue 5 minutos antes.'),cal)}
   return d};
 
+})();
+
+</script>
+<script>
+/* ===== Equipe: ficha de cada profissional (horário próprio, almoço, serviços, comissão e WhatsApp) =====
+   Dados públicos (o chat do cliente precisa): shops.staff = { "Nome": { h:{ "0".."6": [início, fim, almoçoDe, almoçoAté] em minutos ou null }, s:[serviços] } }
+   Dados só do dono: shop_commissions.commissions (comissão %) e shop_commissions.staff_private ({ "Nome": { wa } }).
+   Sem ficha, o profissional segue o horário geral da barbearia (compatível com o que já existe). */
+function proDay(c,n,w){const f=c&&c.staff&&n?c.staff[n]:null;
+  if(f&&f.h){const d=f.h[w];if(!d)return null;return{o:+d[0],c:+d[1],lf:+d[2]||0,lt:+d[3]||0}}
+  const ds=(c.days||'1,2,3,4,5,6').split(',').map(Number);if(!ds.includes(+w))return null;
+  return{o:c.open*60,c:c.close*60,lf:(c.lunch_from||0)*60,lt:(c.lunch_to||0)*60}}
+function proDoes(c,n,svc){const f=c&&c.staff?c.staff[n]:null;return !f||!f.s||!f.s.length||f.s.includes(svc)}
+
+(()=>{
+const DW=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],DS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],ORD=[1,2,3,4,5,6,0];
+const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const opt=(a,z,v,first)=>{let o=first||'';for(let m=a;m<=z;m+=30)o+=`<option value="${m}"${+m==+v?' selected':''}>${hm(m)}</option>`;return o};
+const svcNames=()=>(shop.services||'').split('\n').map(l=>l.split('|')[0].trim()).filter(Boolean);
+let PRIV={},ED=null,DEL=0;
+
+/* horário geral da barbearia no formato da ficha */
+function baseH(){const h={},ds=(shop.days||'1,2,3,4,5,6').split(',').map(Number);
+  for(let w=0;w<7;w++)h[w]=ds.includes(w)?[shop.open*60,shop.close*60,(shop.lunch_from||0)*60,(shop.lunch_to||0)*60]:null;return h}
+const fichaOf=n=>{const f=(shop.staff||{})[n];return{h:f&&f.h?f.h:baseH(),s:f&&f.s?f.s:[]}};
+
+async function loadPriv(){try{const {data}=await sb.from('shop_commissions').select('*').eq('shop_id',shop.id).maybeSingle();
+  if(data){shop.commissions=data.commissions||{};PRIV=data.staff_private||{}}}catch(_){}}
+function savePriv(){return sb.from('shop_commissions').upsert({shop_id:shop.id,commissions:shop.commissions||{},staff_private:PRIV})}
+
+/* resumo de dias: "Seg a Sáb" ou "Seg, Qua, Sex" */
+function daysTxt(h){const on=ORD.filter(w=>h[w]);if(!on.length)return 'Sem dias de atendimento';if(on.length==7)return 'Todos os dias';
+  const idx=on.map(w=>ORD.indexOf(w)),seq=idx.every((v,i)=>!i||v==idx[i-1]+1);return seq&&on.length>2?DS[on[0]]+' a '+DS[on[on.length-1]]:on.map(w=>DS[w]).join(', ')}
+function hoursTxt(h){const on=ORD.filter(w=>h[w]).map(w=>h[w]);if(!on.length)return '';const a=on[0],same=on.every(d=>d[0]==a[0]&&d[1]==a[1]);
+  return same?hm(a[0])+' às '+hm(a[1]):'horários variados'}
+
+function av(n,big){const ph=(shop.barber_photos||{})[n];return `<span class="eqav${big?' big':''}">${ph?`<img src="${esc(ph)}" alt="">`:esc((n||'?').trim().charAt(0).toUpperCase()||'+')}</span>`}
+
+/* lista na aba Perfil */
+function list(){const el=$('#eqp');if(!el)return;const ns=team(),cm=shop.commissions||{},all=svcNames().length;
+  el.innerHTML=`<div class="eqhd"><div><b>Equipe</b><span>${ns.length?ns.length+' profissiona'+(ns.length>1?'is':'l'):'Nenhum profissional ainda'} · sem limite e sem custo por profissional</span></div></div>
+  <div class="eql">${ns.map(n=>{const f=fichaOf(n),sv=f.s.length?f.s.filter(x=>svcNames().includes(x)).length:all;
+    return `<button type="button" class="eqc" data-eqe="${esc(n)}">${av(n)}<span class="eqt"><b>${esc(n)}</b><small>${daysTxt(f.h)}${hoursTxt(f.h)?' · '+hoursTxt(f.h):''}</small><small>${sv==all?'Todos os serviços':sv+' de '+all+' serviços'}${+cm[n]?' · comissão '+(+cm[n])+'%':''}</small></span><span class="eqgo">Editar</span></button>`}).join('')}</div>
+  <button type="button" class="btn ghost eqadd" data-eqe="">+ Adicionar profissional</button>`}
+
+/* ficha (folha que sobe de baixo) */
+const sh=document.createElement('div');sh.className='rdm rdsh eqf';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Ficha do profissional');document.body.appendChild(sh);
+const close=()=>{sh.classList.remove('on');ED=null;DEL=0};
+sh.addEventListener('click',e=>{if(e.target===sh)close()});
+function dayRow(w,d){const on=!!d,v=d||[shop.open*60,shop.close*60,(shop.lunch_from||0)*60,(shop.lunch_to||0)*60];
+  return `<div class="eqd${on?'':' off'}" data-w="${w}"><div class="eqdh"><b>${DW[w]}</b><label class="eqsw dsw"><em>${on?'Atendendo':'Não atende'}</em><input type="checkbox" data-eqon ${on?'checked':''}><span></span></label></div>
+  <div class="eqdg"><label><small>Início</small><select class="fi" data-k="0">${opt(300,1410,v[0])}</select></label>
+  <label><small>Almoço</small><select class="fi" data-k="2">${opt(300,1410,v[2],`<option value="0"${+v[2]?'':' selected'}>Sem</option>`)}</select></label>
+  <label><small>Até</small><select class="fi" data-k="3">${opt(330,1440,v[3],`<option value="0"${+v[3]?'':' selected'}>–</option>`)}</select></label>
+  <label><small>Fim</small><select class="fi" data-k="1">${opt(330,1440,v[1])}</select></label></div></div>`}
+function open(n){ED={old:n};DEL=0;const f=fichaOf(n),sv=svcNames(),cm=(shop.commissions||{})[n],wa=(PRIV[n]||{}).wa||'',isNew=!n;
+  sh.innerHTML=`<div class="eqin"><div class="gr"></div><div class="eqfh">${av(n,1)}<div><h3>${isNew?'Novo profissional':esc(n)}</h3><button type="button" class="lnk" data-eqph ${isNew?'disabled':''}>${isNew?'Salve para enviar a foto':((shop.barber_photos||{})[n]?'Trocar foto':'Enviar foto')}</button></div></div>
+  <label><small>Nome (aparece no chat e na agenda)</small><input class="fi" id="eqn" maxlength="40" value="${esc(n||'')}" placeholder="Ex.: João"></label>
+  <div class="eq2"><label><small>WhatsApp</small><input class="fi" id="eqw" inputmode="tel" maxlength="20" value="${esc(wa)}" placeholder="(84) 99999-9999"></label>
+  <label><small>Comissão (%)</small><input class="fi" id="eqc" type="number" min="0" max="100" inputmode="numeric" value="${cm!=null?+cm:''}" placeholder="0"></label></div>
+  <p class="eqsub">Horário de atendimento</p><p class="fine">O chat só mostra ao cliente os horários em que este profissional atende.</p>
+  <div class="eqds">${ORD.map(w=>dayRow(w,f.h[w])).join('')}</div>
+  <button type="button" class="lnk" data-eqcp>Copiar o horário de segunda para os outros dias de atendimento</button>
+  <p class="eqsub">Serviços que faz</p><p class="fine">O cliente só vê este profissional nos serviços marcados.</p>
+  <div class="eqsv">${sv.map(s=>`<label class="eqsw row"><span class="nm">${esc(s)}</span><input type="checkbox" data-eqs="${esc(s)}" ${!f.s.length||f.s.includes(s)?'checked':''}><span></span></label>`).join('')||'<p class="fine">Cadastre os serviços acima primeiro.</p>'}</div>
+  <p class="eqerr" id="eqer"></p>
+  <button type="button" class="btn" data-eqsave>${isNew?'Cadastrar profissional':'Salvar alterações'}</button>
+  ${isNew?'':'<button type="button" class="btn ghost eqrm" data-eqdel>Remover profissional</button>'}
+  <button type="button" class="btn ghost" data-eqx>Cancelar</button></div>`;
+  sh.classList.add('on');if(isNew)setTimeout(()=>$('#eqn').focus(),50)}
+
+function readH(){const h={};sh.querySelectorAll('.eqd').forEach(r=>{const w=+r.dataset.w,on=r.querySelector('[data-eqon]').checked,g=k=>+r.querySelector(`[data-k="${k}"]`).value;
+  h[w]=on?[g(0),g(1),g(2),g(3)]:null});return h}
+function err(t){const e=$('#eqer');e.textContent=t;if(t)e.scrollIntoView({block:'center',behavior:'smooth'})}
+
+async function save(){const old=ED.old,name=$('#eqn').value.replace(/[,\n]/g,' ').replace(/\s+/g,' ').trim(),h=readH();
+  if(!name)return err('Digite o nome do profissional.');
+  const ns=team();if(ns.some(x=>x.toLowerCase()==name.toLowerCase()&&x!==old))return err('Já existe um profissional com esse nome.');
+  for(const w of ORD){const d=h[w];if(!d)continue;if(d[1]<=d[0])return err(DW[w]+': o fim precisa ser depois do início.');
+    if((d[2]||d[3])&&!(d[2]&&d[3]&&d[3]>d[2]&&d[2]>=d[0]&&d[3]<=d[1]))return err(DW[w]+': confira o almoço (precisa ficar dentro do horário, com começo e fim).');}
+  if(!ORD.some(w=>h[w]))return err('Marque pelo menos um dia de atendimento.');
+  const all=svcNames(),sel=[...sh.querySelectorAll('[data-eqs]')].filter(x=>x.checked).map(x=>x.dataset.eqs);
+  if(all.length&&!sel.length)return err('Marque pelo menos um serviço.');
+  const cmv=$('#eqc').value===''?null:Math.max(0,Math.min(100,num($('#eqc').value))),wa=$('#eqw').value.trim();
+  const b=sh.querySelector('[data-eqsave]');b.disabled=true;b.textContent='Salvando…';
+  const st={...(shop.staff||{})},ph={...(shop.barber_photos||{})},cm={...(shop.commissions||{})},pv={...PRIV};
+  if(old&&old!==name){delete st[old];if(ph[old]){ph[name]=ph[old];delete ph[old]}delete cm[old];delete pv[old]}
+  st[name]={h,s:sel.length==all.length?[]:sel};if(cmv==null)delete cm[name];else cm[name]=cmv;if(wa)pv[name]={wa};else delete pv[name];
+  shop.barbers=(old?ns.map(x=>x===old?name:x):ns.concat(name)).join(', ');shop.staff=st;shop.barber_photos=ph;shop.commissions=cm;PRIV=pv;
+  const fb=$('#f-barbers');if(fb)fb.value=shop.barbers;
+  if(old&&old!==name){ /* renomeado: os agendamentos e bloqueios passam para o novo nome */
+    try{await sb.from('bookings').update({barber:name}).eq('shop_id',shop.id).eq('barber',old);BK.forEach(x=>{if(x.barber===old)x.barber=name})}catch(_){}
+    try{const {data}=await sb.from('blocks').select('*').eq('shop_id',shop.id).eq('barber',old);for(const k of data||[]){const {id,created_at,...r}=k;await sb.from('blocks').insert({...r,barber:name});await sb.from('blocks').delete().eq('id',id)}}catch(_){}
+    if(A.bar===old)A.bar=name}
+  persist();try{await savePriv()}catch(_){}
+  close();list();try{toast(old?'Ficha de '+name+' salva.':name+' cadastrado na equipe.')}catch(_){}}
+
+async function del(){const n=ED.old;if(!DEL){DEL=1;const fut=BK.filter(b=>b.barber===n&&b.day>=key(new Date())&&b.status!='cancelado').length;
+  const b=sh.querySelector('[data-eqdel]');b.textContent='Toque de novo para remover '+n;err(fut?`${n} tem ${fut} agendamento${fut>1?'s':''} futuro${fut>1?'s':''}. Eles continuam marcados; confira na Agenda.`:'');return}
+  const st={...(shop.staff||{})},ph={...(shop.barber_photos||{})},cm={...(shop.commissions||{})};delete st[n];delete ph[n];delete cm[n];delete PRIV[n];
+  shop.barbers=team().filter(x=>x!==n).join(', ');shop.staff=st;shop.barber_photos=ph;shop.commissions=cm;const fb=$('#f-barbers');if(fb)fb.value=shop.barbers;
+  if(A.bar===n)A.bar='';persist();try{await savePriv()}catch(_){}close();list();try{toast(n+' removido da equipe.')}catch(_){}}
+
+sh.addEventListener('click',e=>{const t=e.target;
+  if(t.closest('[data-eqx]'))return close();
+  if(t.closest('[data-eqsave]'))return save();
+  if(t.closest('[data-eqdel]'))return del();
+  if(t.closest('[data-eqph]')&&ED&&ED.old){bpTarget=ED.old;$('#bpf').click();return}
+  if(t.closest('[data-eqcp]')){const rows=[...sh.querySelectorAll('.eqd')],src=rows.find(r=>r.dataset.w=='1');if(!src)return;
+    const v=k=>src.querySelector(`[data-k="${k}"]`).value;rows.forEach(r=>{if(r===src||!r.querySelector('[data-eqon]').checked)return;[0,1,2,3].forEach(k=>r.querySelector(`[data-k="${k}"]`).value=v(k))});
+    try{toast('Horário de segunda copiado.')}catch(_){}}});
+sh.addEventListener('change',e=>{const c=e.target.closest('[data-eqon]');if(!c)return;const r=c.closest('.eqd');r.classList.toggle('off',!c.checked);r.querySelector('em').textContent=c.checked?'Atendendo':'Não atende'});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-eqe]');if(b&&b.closest('#eqp'))open(b.dataset.eqe)});
+
+/* troca os campos antigos (nomes separados por vírgula + fotos) pela lista da equipe */
+function mount(){if($('#eqp'))return;const lb=document.querySelector('label[for="f-barbers"]');if(!lb)return;
+  const box=document.createElement('div');box.id='eqp';box.className='eqp';lb.parentNode.insertBefore(box,lb);
+  const hide=[lb,$('#f-barbers')];let n=$('#f-barbers').nextElementSibling;while(n&&n.id!=='bpf'){hide.push(n);n=n.nextElementSibling}
+  hide.forEach(x=>{if(x)x.classList.add('eqhide')})}
+bpUi=function(){list();if(ED&&ED.old&&sh.classList.contains('on')){const a=sh.querySelector('.eqfh .eqav');if(a)a.outerHTML=av(ED.old,1);const p=sh.querySelector('[data-eqph]');if(p)p.textContent='Trocar foto'}};
+const basePanel=panel;panel=function(){basePanel.apply(this,arguments);mount();list();loadPriv().then(list)};
 })();
 
 </script>
