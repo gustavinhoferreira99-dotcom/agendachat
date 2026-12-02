@@ -1509,7 +1509,7 @@ async function act(a){const s=SEL;if(!s)return;const er=sh.querySelector('#rdte'
   const [f,to]=a=='day'?FULLB:a=='rest'?[s.t,hm(shop.close*60)]:[s.t,hm(s.m+30)];
   if(BL.some(k=>k.day==A.d&&(k.barber||null)==bar&&k.from_slot==f&&k.to_slot==to)){er.textContent='Esse bloqueio já existe.';return}
   sh.querySelectorAll('button').forEach(b=>b.disabled=true);
-  const {data,error}=await sb.from('blocks').insert([{shop_id:shop.id,day:A.d,barber:bar,from_slot:f,to_slot:to,reason:a=='day'?'Folga':null}]).select();
+  const {data,error}=await sb.from('blocks').insert([{shop_id:shop.id,day:A.d,barber:bar,from_slot:f,to_slot:to,reason:a=='day'?'Folga':a=='rest'?'Fechou mais cedo':'Bloqueado pelo painel'}]).select();
   sh.querySelectorAll('button').forEach(b=>b.disabled=false);
   if(error){er.textContent='Não foi possível bloquear agora.';return}
   BL.push(...(data||[]));close();drawAg()}
