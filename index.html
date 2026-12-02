@@ -570,6 +570,85 @@ input[type=color]{width:42px;height:34px;border:1px solid var(--bd);border-radiu
 .eqerr:empty{display:none}
 .eqrm{color:#ff8a8a!important;border-color:rgba(255,107,107,.35)!important}
 
+.eqsr{display:flex;gap:8px;align-items:stretch}
+.eqsr .eqsw.row{flex:1}
+.eqpc{display:flex!important;align-items:center;gap:4px;margin:0!important;width:84px;flex:0 0 auto}
+.eqpc .fi{text-align:center;padding:10px 4px}
+.eqpc em{font-style:normal;color:var(--mu);font-size:13px}
+
+.eqsw.row .nm{flex:1;min-width:0;padding-right:10px}
+/* ===== Comissões detalhadas ===== */
+.cmx{position:fixed;inset:0;z-index:40;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg,#070d1a)}
+.cmx.on{display:block}
+html.cmon body{overflow:hidden}
+.cmin{max-width:760px;margin:0 auto;padding:12px 14px calc(30px + env(safe-area-inset-bottom,0px))}
+.cmtop{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+.cmtop h2{margin:0;font:800 22px var(--hd,inherit);color:var(--tx)}
+.cmtop small{color:var(--mu);font-size:12.5px}
+.cmtop>div{flex:1}
+.cmbk,.cmgear{border:1px solid var(--bd);background:var(--sf,transparent);color:var(--tx);border-radius:12px;font:inherit;cursor:pointer}
+.cmbk{width:42px;height:42px;font-size:20px}
+.cmgear{padding:9px 14px;font-size:13.5px;font-weight:700}
+.cmseg{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.cmseg button{flex:1;min-width:0;padding:9px 6px;border-radius:12px;border:1px solid var(--bd);background:var(--sf,transparent);color:var(--mu);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.cmseg button.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 80%,#fff 20%),var(--ac))}
+.cmf .row{gap:8px;margin-bottom:8px}
+.cmf .row .fi{flex:1;margin:0}
+.cmf .fine{margin:2px 0 0!important}
+.cmsum{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;margin-bottom:12px;border-radius:16px;background:color-mix(in srgb,var(--ac) 14%,transparent);border:1px solid color-mix(in srgb,var(--ac) 40%,transparent)}
+.cmsum span{color:var(--tx);font-weight:700}
+.cmsum b{font:800 20px var(--hd,inherit);color:var(--tx)}
+.cmhd{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.cmhd b{display:block;font-size:16px}
+.cmhd small{color:var(--mu);font-size:12.5px}
+.cmls{display:flex;flex-direction:column;gap:2px;margin-bottom:12px}
+.cml{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--bd);font-size:14px}
+.cml span{color:var(--mu)}
+.cml b{color:var(--tx);white-space:nowrap}
+.cml.up b{color:#5fe597}.cml.dn b{color:#ff8a8a}.cml.mu b{color:var(--mu);font-weight:500}
+.cml.tot{border-bottom:0;padding-top:10px}
+.cml.tot span{color:var(--tx);font-weight:800}
+.cml.tot b{font:800 20px var(--hd,inherit)}
+.cmbt{display:flex;flex-wrap:wrap;gap:8px}
+.cmbt .btn{flex:1 1 auto;margin:0!important;min-width:140px;width:auto}
+.cmbt .btn:disabled{opacity:.45}
+.cmd{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}
+.cmth,.cmtr{display:grid;grid-template-columns:52px 1fr 78px 86px;gap:8px;align-items:center}
+.cmth{font-size:11.5px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;padding:4px 0}
+.cmth span:nth-child(n+3),.cmtr span:nth-child(n+3){text-align:right}
+.cmtr{padding:9px 0;border-bottom:1px solid var(--bd);font-size:13.5px}
+.cmtr small{display:block;color:var(--mu);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmtr b{font-weight:700}
+.cmtr span{min-width:0}
+.cmtr.pg{opacity:.55}
+.cmtr.aj-bonus span:last-child b{color:#5fe597}.cmtr.aj-vale span:last-child b,.cmtr.aj-desconto span:last-child b{color:#ff8a8a}
+.cmsub{font:800 14px var(--hd,inherit);color:var(--tx)!important;margin:14px 0 4px!important}
+.cmfin .btn{margin-top:10px}
+.cmsh .op button:first-child{border-color:var(--bd)}
+.cmsh .op button.on{border-color:color-mix(in srgb,var(--ac) 60%,transparent);background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.cmsh .op button.on b{color:color-mix(in srgb,var(--ac) 30%,#fff)}
+.cmsh>div{max-height:92vh;overflow-y:auto}
+.cmsh .cmseg{margin-bottom:12px}
+.cmrc{background:#fff;color:#111;border-radius:14px;padding:20px 18px;margin-bottom:12px;font-size:13.5px;line-height:1.5}
+.cmrc h4{margin:0 0 12px;text-align:center;font:800 15px var(--hd,inherit);letter-spacing:.03em;color:#111}
+.cmrc p{color:#222!important;margin:0 0 10px}
+.cmrc table{width:100%;border-collapse:collapse;margin:8px 0 12px}
+.cmrc td{padding:6px 0;border-bottom:1px solid #e5e7eb}
+.cmrc td:last-child{text-align:right;white-space:nowrap}
+.cmrc tr.t td{font-weight:800;border-bottom:0;padding-top:9px;font-size:14.5px}
+.cmrc .dt{text-align:right;margin-top:14px}
+.cmrc .sg{display:flex;gap:18px;margin-top:34px}
+.cmrc .sg div{flex:1;text-align:center;font-size:12px;color:#444}
+.cmrc .sg i{display:block;border-top:1px solid #333;margin-bottom:4px}
+@media (min-width:900px){.cmin{max-width:980px}.cmc .cmls{max-width:520px}}
+@media print{
+  html.cmprint body>*{display:none!important}
+  html.cmprint body>.cmsh{display:block!important;position:static!important;background:none!important}
+  html.cmprint .cmsh>div{max-height:none!important;border:0!important;background:none!important;padding:0!important}
+  html.cmprint .cmsh .gr,html.cmprint .cmsh .btn{display:none!important}
+  html.cmprint .cmrc{border-radius:0;padding:0;font-size:12pt}
+}
+
 </style>
 <!-- Pixel da Meta (Agendachat Divulgação + conjunto da conta de anúncios 999866409577770). Não carrega nas páginas de agendamento dos clientes das barbearias (?s=). -->
 <script>
@@ -1720,9 +1799,11 @@ function baseH(){const h={},ds=(shop.days||'1,2,3,4,5,6').split(',').map(Number)
   for(let w=0;w<7;w++)h[w]=ds.includes(w)?[shop.open*60,shop.close*60,(shop.lunch_from||0)*60,(shop.lunch_to||0)*60]:null;return h}
 const fichaOf=n=>{const f=(shop.staff||{})[n];return{h:f&&f.h?f.h:baseH(),s:f&&f.s?f.s:[]}};
 
+let SET={};
 async function loadPriv(){try{const {data}=await sb.from('shop_commissions').select('*').eq('shop_id',shop.id).maybeSingle();
-  if(data){shop.commissions=data.commissions||{};PRIV=data.staff_private||{}}}catch(_){}}
-function savePriv(){return sb.from('shop_commissions').upsert({shop_id:shop.id,commissions:shop.commissions||{},staff_private:PRIV})}
+  if(data){shop.commissions=data.commissions||{};PRIV=data.staff_private||{};SET=data.settings||{}}}catch(_){}}
+function savePriv(){return sb.from('shop_commissions').upsert({shop_id:shop.id,commissions:shop.commissions||{},staff_private:PRIV,settings:SET})}
+window.EQ={priv:()=>PRIV,set:()=>SET,setSet:v=>{SET=v;return savePriv()},load:loadPriv};
 
 /* resumo de dias: "Seg a Sáb" ou "Seg, Qua, Sex" */
 function daysTxt(h){const on=ORD.filter(w=>h[w]);if(!on.length)return 'Sem dias de atendimento';if(on.length==7)return 'Todos os dias';
@@ -1758,7 +1839,8 @@ function open(n){ED={old:n};DEL=0;const f=fichaOf(n),sv=svcNames(),cm=(shop.comm
   <div class="eqds">${ORD.map(w=>dayRow(w,f.h[w])).join('')}</div>
   <button type="button" class="lnk" data-eqcp>Copiar o horário de segunda para os outros dias de atendimento</button>
   <p class="eqsub">Serviços que faz</p><p class="fine">O cliente só vê este profissional nos serviços marcados.</p>
-  <div class="eqsv">${sv.map(s=>`<label class="eqsw row"><span class="nm">${esc(s)}</span><input type="checkbox" data-eqs="${esc(s)}" ${!f.s.length||f.s.includes(s)?'checked':''}><span></span></label>`).join('')||'<p class="fine">Cadastre os serviços acima primeiro.</p>'}</div>
+  <div class="eqsv">${sv.map(s=>{const pc=((PRIV[n]||{}).svc||{})[s];return `<div class="eqsr"><label class="eqsw row"><span class="nm">${esc(s)}</span><input type="checkbox" data-eqs="${esc(s)}" ${!f.s.length||f.s.includes(s)?'checked':''}><span></span></label><label class="eqpc"><input class="fi" type="number" min="0" max="100" inputmode="numeric" data-eqp="${esc(s)}" value="${pc!=null&&pc!==''?+pc:''}" placeholder="geral"><em>%</em></label></div>`}).join('')||'<p class="fine">Cadastre os serviços acima primeiro.</p>'}</div>
+  <p class="fine">A porcentagem ao lado de cada serviço é a comissão dele nesse serviço. Em branco, vale a comissão geral acima.</p>
   <p class="eqerr" id="eqer"></p>
   <button type="button" class="btn" data-eqsave>${isNew?'Cadastrar profissional':'Salvar alterações'}</button>
   ${isNew?'':'<button type="button" class="btn ghost eqrm" data-eqdel>Remover profissional</button>'}
@@ -1781,7 +1863,7 @@ async function save(){const old=ED.old,name=$('#eqn').value.replace(/[,\n]/g,' '
   const b=sh.querySelector('[data-eqsave]');b.disabled=true;b.textContent='Salvando…';
   const st={...(shop.staff||{})},ph={...(shop.barber_photos||{})},cm={...(shop.commissions||{})},pv={...PRIV};
   if(old&&old!==name){delete st[old];if(ph[old]){ph[name]=ph[old];delete ph[old]}delete cm[old];delete pv[old]}
-  st[name]={h,s:sel.length==all.length?[]:sel};if(cmv==null)delete cm[name];else cm[name]=cmv;if(wa)pv[name]={wa};else delete pv[name];
+  st[name]={h,s:sel.length==all.length?[]:sel};if(cmv==null)delete cm[name];else cm[name]=cmv;const spc={};sh.querySelectorAll('[data-eqp]').forEach(i=>{if(i.value!=='')spc[i.dataset.eqp]=Math.max(0,Math.min(100,num(i.value)))});if(wa||Object.keys(spc).length)pv[name]={...(wa?{wa}:{}),...(Object.keys(spc).length?{svc:spc}:{})};else delete pv[name];
   shop.barbers=(old?ns.map(x=>x===old?name:x):ns.concat(name)).join(', ');shop.staff=st;shop.barber_photos=ph;shop.commissions=cm;PRIV=pv;
   const fb=$('#f-barbers');if(fb)fb.value=shop.barbers;
   if(old&&old!==name){ /* renomeado: os agendamentos e bloqueios passam para o novo nome */
@@ -1815,6 +1897,145 @@ function mount(){if($('#eqp'))return;const lb=document.querySelector('label[for=
   hide.forEach(x=>{if(x)x.classList.add('eqhide')})}
 bpUi=function(){list();if(ED&&ED.old&&sh.classList.contains('on')){const a=sh.querySelector('.eqfh .eqav');if(a)a.outerHTML=av(ED.old,1);const p=sh.querySelector('[data-eqph]');if(p)p.textContent='Trocar foto'}};
 const basePanel=panel;panel=function(){basePanel.apply(this,arguments);mount();list();loadPriv().then(list)};
+})();
+
+</script>
+<script>
+/* ===== Comissões detalhadas: período, o que cada profissional fez, vales e bônus, pagamento, recibo e extrato =====
+   Tudo aqui é só do dono (tabelas com acesso restrito ao dono da barbearia).
+   Comissão: % do serviço na ficha do profissional (ou a geral dele) sobre o valor recebido; taxa do cartão conforme a regra escolhida.
+   Um atendimento conta como pago quando a data dele cai num pagamento já registrado para aquele profissional. */
+(()=>{
+const dmy=k=>String(k||'').split('-').reverse().join('/');
+let AJ=[],F={per:'mes',a:'',b:'',bar:'',show:'aberto',open:''};
+const td=()=>key(new Date());
+const mon=o=>{const t=new Date(),d=new Date(t.getFullYear(),t.getMonth()+o,1),e=new Date(t.getFullYear(),t.getMonth()+o+1,0);return[key(d),key(e)]};
+const R=()=>F.per=='passado'?mon(-1):F.per=='custom'&&F.a&&F.b&&F.a<=F.b?[F.a,F.b]:mon(0);
+const ST=()=>(window.EQ&&EQ.set())||{},PV=()=>(window.EQ&&EQ.priv())||{};
+const KM={nao:0,dividir:.5,descontar:1},KT={nao:'Taxa do cartão não é descontada',dividir:'Taxa do cartão dividida meio a meio',descontar:'Taxa do cartão descontada do profissional'};
+const AK={vale:'Vale / adiantamento',bonus:'Bonificação',desconto:'Desconto'};
+const paidBy=(n,d)=>CP.find(p=>p.barber===n&&p.period_from<=d&&d<=p.period_to);
+const sum=(L,f)=>r2(L.reduce((a,x)=>a+f(x),0));
+function calc(n,r,show){const st=ST(),k=KM[st.fee_mode]||0,fc=+st.fee_card||0,pv=(PV()[n]||{}).svc||{},g=+((shop.commissions||{})[n])||0;
+  const inR=d=>d>=r[0]&&d<=r[1],ok=d=>show=='todas'||(show=='pagas'?!!paidBy(n,d):!paidBy(n,d));
+  const it=BK.filter(b=>b.barber===n&&b.status=='concluido'&&inR(b.day)&&ok(b.day)).map(b=>{const v=paid(b),pct=pv[b.svc]!=null?+pv[b.svc]:g,fee=b.pay_method=='cartao'?v*fc/100*k:0;
+    return{b,v,pct,fee:r2(fee*pct/100),com:r2((v-fee)*pct/100),pago:!!paidBy(n,b.day)}});
+  const pr=st.products?SM.filter(x=>x.kind=='venda'&&x.barber===n&&inR(x.day)&&ok(x.day)).map(x=>{const v=r2(x.qty*Number(x.unit_price));return{x,v,com:r2(v*(+st.prod_pct||0)/100)}}):[];
+  const aj=AJ.filter(x=>x.barber===n&&inR(x.day)&&ok(x.day)),ak=t=>sum(aj.filter(x=>x.kind==t),x=>+x.amount);
+  const t={it,pr,aj,n:it.length,fat:sum(it,x=>x.v),svc:sum(it,x=>x.com),prod:sum(pr,x=>x.com),pfat:sum(pr,x=>x.v),bonus:ak('bonus'),vale:ak('vale'),desc:ak('desconto'),taxas:sum(it,x=>x.fee)};
+  t.total=r2(t.svc+t.prod+t.bonus-t.vale-t.desc);return t}
+async function loadAJ(){try{const {data}=await sb.from('commission_adjustments').select('*').eq('shop_id',shop.id).order('day',{ascending:false}).limit(2000);AJ=data||[]}catch(_){AJ=[]}}
+
+/* tela cheia */
+const wr=document.createElement('div');wr.className='cmx';wr.setAttribute('role','dialog');wr.setAttribute('aria-label','Comissões');document.body.appendChild(wr);
+const sh=document.createElement('div');sh.className='rdm rdsh cmsh';sh.setAttribute('role','dialog');document.body.appendChild(sh);
+const closeSh=()=>sh.classList.remove('on');sh.addEventListener('click',e=>{if(e.target===sh)closeSh()});
+const av=n=>{const ph=(shop.barber_photos||{})[n];return `<span class="eqav">${ph?`<img src="${esc(ph)}" alt="">`:esc(n.charAt(0).toUpperCase())}</span>`};
+const ln=(l,v,c)=>`<div class="cml${c?' '+c:''}"><span>${l}</span><b>${v}</b></div>`;
+
+function card(n,r){const t=calc(n,r,F.show=='aberto'?'nao':F.show),open=F.open===n,st=ST(),showRec=F.show!='pagas';
+  const lst=open?`<div class="cmd">${t.it.length?`<div class="cmth"><span>Data</span><span>Cliente / serviço</span><span>Valor</span><span>Comissão</span></div>`+t.it.map(x=>`<div class="cmtr${x.pago?' pg':''}"><span>${dmy(x.b.day).slice(0,5)}<small>${x.b.slot}</small></span><span><b>${esc(x.b.name)}</b><small>${esc(x.b.svc)} · ${PM[x.b.pay_method]||''}</small></span><span>${brl(x.v)}</span><span><b>${brl(x.com)}</b><small>${x.pct}%${x.pago?' · pago':''}</small></span></div>`).join(''):'<p class="fine">Nenhum atendimento concluído nesse filtro.</p>'}
+    ${t.pr.length?`<p class="cmsub">Produtos vendidos</p>`+t.pr.map(x=>`<div class="cmtr"><span>${dmy(x.x.day).slice(0,5)}</span><span><b>${esc((PR.find(p=>p.id==x.x.product_id)||{}).name||'Produto')}</b><small>${x.x.qty} un.</small></span><span>${brl(x.v)}</span><span><b>${brl(x.com)}</b></span></div>`).join(''):''}
+    ${t.aj.length?`<p class="cmsub">Vales, bonificações e descontos</p>`+t.aj.map(x=>`<div class="cmtr aj-${x.kind}"><span>${dmy(x.day).slice(0,5)}</span><span><b>${AK[x.kind]}</b><small>${esc(x.note||'')}</small></span><span></span><span><b>${x.kind=='bonus'?'+':'−'} ${brl(x.amount)}</b>${paidBy(n,x.day)?'<small>pago</small>':`<button type="button" class="lnk" data-cmdel="${x.id}">remover</button>`}</span></div>`).join(''):''}</div>`:'';
+  return `<div class="card cmc"><div class="cmhd">${av(n)}<div><b>${esc(n)}</b><small>${t.n} atendimento${t.n==1?'':'s'} · faturou ${brl(t.fat)}</small></div></div>
+  <div class="cmls">${ln('Comissão sobre serviços',brl(t.svc))}${st.products?ln('Comissão sobre produtos'+(t.pfat?' ('+brl(t.pfat)+' vendidos)':''),brl(t.prod)):''}${t.bonus?ln('Bonificações','+ '+brl(t.bonus),'up'):''}${t.vale?ln('Vales / adiantamentos','− '+brl(t.vale),'dn'):''}${t.desc?ln('Descontos','− '+brl(t.desc),'dn'):''}${t.taxas?ln('Taxa do cartão já descontada',brl(t.taxas),'mu'):''}
+  ${ln(F.show=='pagas'?'Total já pago no período':F.show=='todas'?'Total do período':'A receber',t.total<0?'− '+brl(-t.total):brl(t.total),'tot')}${t.total<0&&F.show!='pagas'?'<p class="fine">Os vales e descontos passaram da comissão neste período. Eles continuam em aberto até entrarem num pagamento.</p>':''}</div>
+  <div class="cmbt"><button type="button" class="btn ghost" data-cmop="${esc(n)}">${open?'Esconder detalhes':'Ver detalhes'}</button><button type="button" class="btn ghost" data-cmaj="${esc(n)}">+ Vale, bônus ou desconto</button>${showRec?`<button type="button" class="btn" data-cmpay="${esc(n)}" ${calc(n,[r[0],r[1]<td()?r[1]:td()],'nao').total>0?'':'disabled'}>Pagar e gerar recibo</button>`:''}</div>${lst}</div>`}
+
+function draw(){const r=R(),ns=team(),sel=F.bar&&ns.includes(F.bar)?[F.bar]:ns,st=ST(),hist=CP.filter(p=>!F.bar||p.barber===F.bar).slice(0,30);
+  const tot=sel.reduce((a,n)=>a+calc(n,r,F.show=='aberto'?'nao':F.show).total,0);
+  wr.innerHTML=`<div class="cmin"><div class="cmtop"><button type="button" class="cmbk" data-cmx aria-label="Voltar">←</button><div><h2>Comissões</h2><small>${dmy(r[0])} a ${dmy(r[1])}</small></div><button type="button" class="cmgear" data-cmcfg>Regras</button></div>
+  <div class="card cmf"><div class="cmseg">${[['mes','Este mês'],['passado','Mês passado'],['custom','Período']].map(([k,l])=>`<button type="button" data-cmper="${k}" class="${F.per==k?'on':''}">${l}</button>`).join('')}</div>
+  ${F.per=='custom'?`<div class="row"><input type="date" class="fi" id="cma" value="${F.a||r[0]}"><input type="date" class="fi" id="cmb" value="${F.b||r[1]}"></div>`:''}
+  <div class="row"><select class="fi" id="cmbar"><option value="">Todos os profissionais</option>${ns.map(n=>`<option ${F.bar===n?'selected':''}>${esc(n)}</option>`).join('')}</select>
+  <select class="fi" id="cmsh">${[['aberto','Em aberto'],['pagas','Pagas'],['todas','Todas']].map(([k,l])=>`<option value="${k}" ${F.show==k?'selected':''}>${l}</option>`).join('')}</select></div>
+  <p class="fine">${KT[st.fee_mode||'nao']}${+st.fee_card?' ('+String(st.fee_card).replace('.',',')+'% da maquininha)':''} · ${st.products?'produtos entram na comissão ('+(+st.prod_pct||0)+'%)':'comissão só sobre serviços'}</p></div>
+  ${sel.length>1?`<div class="cmsum"><span>${F.show=='pagas'?'Total pago':'Total a pagar para a equipe'}</span><b>${brl(tot)}</b></div>`:''}
+  ${sel.map(n=>card(n,r)).join('')||'<div class="card"><p>Cadastre os profissionais no Perfil, em Equipe.</p></div>'}
+  <div class="card"><h3>Extrato de pagamentos</h3>${hist.length?hist.map(p=>`<div class="bk"><div><b>${esc(p.barber)}</b> ${brl(p.amount)}<br><small>${dmy(p.period_from)} a ${dmy(p.period_to)} · pago em ${new Date(p.paid_at||Date.now()).toLocaleDateString('pt-BR')}${p.method?' · '+esc(p.method):''}</small></div><button type="button" class="lnk" data-cmrc="${p.id}">Recibo</button></div>`).join(''):'<p class="fine">Nenhum pagamento registrado ainda.</p>'}</div></div>`;
+  wr.classList.add('on');document.documentElement.classList.add('cmon')}
+
+async function openCm(n){await Promise.all([loadAJ(),window.EQ?EQ.load():0]);if(n)F.bar=n;draw();wr.scrollTop=0}
+const closeCm=()=>{wr.classList.remove('on');document.documentElement.classList.remove('cmon');try{drawFin()}catch(_){}};
+
+/* lançamento de vale, bônus ou desconto */
+function ajSheet(n){sh.innerHTML=`<div><div class="gr"></div><h3>Lançar para ${esc(n)}</h3>
+  <div class="cmseg" id="cmk">${Object.entries(AK).map(([k,l],i)=>`<button type="button" data-k="${k}" class="${i?'':'on'}">${l.split(' /')[0]}</button>`).join('')}</div>
+  <label class="who"><small>Valor (R$)</small><input class="fi" id="cmv" inputmode="decimal" placeholder="0,00"></label>
+  <label class="who"><small>Descrição</small><input class="fi" id="cmn" maxlength="80" placeholder="Ex.: adiantamento do dia 10"></label>
+  <label class="who"><small>Data</small><input class="fi" type="date" id="cmd" value="${td()}"></label>
+  <p class="eqerr" id="cme"></p><button type="button" class="btn" data-cmajs="${esc(n)}">Lançar</button><button type="button" class="btn ghost" data-cmc>Cancelar</button></div>`;sh.classList.add('on')}
+async function ajSave(n){const k=(sh.querySelector('#cmk .on')||{}).dataset.k||'vale',v=r2(num(sh.querySelector('#cmv').value)),d=sh.querySelector('#cmd').value,e=sh.querySelector('#cme');
+  if(!(v>0))return e.textContent='Digite o valor.';if(!d)return e.textContent='Escolha a data.';if(paidBy(n,d))return e.textContent='Essa data já está num pagamento fechado. Use uma data depois do último pagamento.';
+  const {data,error}=await sb.from('commission_adjustments').insert({shop_id:shop.id,barber:n,kind:k,amount:v,note:sh.querySelector('#cmn').value.trim().slice(0,80),day:d}).select().single();
+  if(error)return e.textContent='Não foi possível lançar agora.';AJ.unshift(data||{id:'x'+Date.now(),barber:n,kind:k,amount:v,day:d,note:''});closeSh();F.open=n;draw()}
+
+/* pagamento */
+function paySheet(n){const r=R(),r2b=r[1]<td()?r[1]:td(),t=calc(n,[r[0],r2b],'nao');
+  sh.innerHTML=`<div><div class="gr"></div><h3>Pagar ${esc(n)}</h3><p>Período ${dmy(r[0])} a ${dmy(r2b)} · ${t.n} atendimento${t.n==1?'':'s'}</p>
+  <div class="cmls">${ln('Comissão sobre serviços',brl(t.svc))}${t.prod?ln('Comissão sobre produtos',brl(t.prod)):''}${t.bonus?ln('Bonificações','+ '+brl(t.bonus),'up'):''}${t.vale?ln('Vales / adiantamentos','− '+brl(t.vale),'dn'):''}${t.desc?ln('Descontos','− '+brl(t.desc),'dn'):''}${ln('Total a pagar',brl(t.total),'tot')}</div>
+  <label class="who"><small>Forma de pagamento</small><select class="fi" id="cmm"><option>Pix</option><option>Dinheiro</option><option>Transferência</option><option>Outro</option></select></label>
+  <label class="who"><small>Observação (opcional)</small><input class="fi" id="cmo" maxlength="120"></label>
+  <p class="fine">O pagamento fica registrado e não pode ser apagado. Os atendimentos desse período passam a contar como pagos.</p>
+  <p class="eqerr" id="cme"></p><button type="button" class="btn" data-cmpays="${esc(n)}">Registrar pagamento de ${brl(t.total)}</button><button type="button" class="btn ghost" data-cmc>Cancelar</button></div>`;sh.classList.add('on')}
+async function paySave(n,b){const r=R(),to=r[1]<td()?r[1]:td(),t=calc(n,[r[0],to],'nao'),st=ST();if(!(t.total>0))return;b.disabled=true;b.textContent='Registrando…';
+  const det={n:t.n,fat:t.fat,svc:t.svc,prod:t.prod,pfat:t.pfat,bonus:t.bonus,vale:t.vale,desc:t.desc,taxas:t.taxas,fee_mode:st.fee_mode||'nao',note:sh.querySelector('#cmo').value.trim().slice(0,120)};
+  const {data,error}=await sb.from('commission_payouts').insert({shop_id:shop.id,barber:n,period_from:r[0],period_to:to,amount:t.total,method:sh.querySelector('#cmm').value,details:det,note:det.note||null}).select().single();
+  if(error){sh.querySelector('#cme').textContent='Não foi possível registrar agora.';b.disabled=false;b.textContent='Tentar de novo';return}
+  closeSh();try{await loadX()}catch(_){}if(data&&!CP.some(p=>p.id==data.id))CP.unshift(data);draw();receipt((data&&data.id)||CP[0].id)}
+
+/* recibo */
+function receipt(id){const p=CP.find(x=>x.id==id);if(!p)return;const d=p.details||{},n=p.barber,ex=[];
+  if(+d.vale)ex.push(brl(d.vale)+' de vales/adiantamentos');if(+d.desc)ex.push(brl(d.desc)+' de descontos');if(+d.taxas)ex.push(brl(d.taxas)+' de taxas de cartão');
+  const pd=new Date(p.paid_at||Date.now());
+  const rows=p.details?[['Atendimentos realizados',String(d.n||0)],['Faturamento dos atendimentos',brl(d.fat)],['Comissão sobre serviços','+ '+brl(d.svc)],...(+d.prod?[['Comissão sobre produtos','+ '+brl(d.prod)]]:[]),...(+d.bonus?[['Bonificações','+ '+brl(d.bonus)]]:[]),...(+d.vale?[['Vales / adiantamentos','− '+brl(d.vale)]]:[]),...(+d.desc?[['Descontos','− '+brl(d.desc)]]:[]),...(+d.taxas?[['Taxas de cartão (já descontadas acima)',brl(d.taxas)]]:[])]:[];
+  sh.innerHTML=`<div class="cmrcw"><div class="gr"></div><div id="cmrc" class="cmrc"><h4>RECIBO DE PAGAMENTO DE COMISSÕES</h4>
+  <p>Eu, <b>${esc(n)}</b>, declaro que recebi de <b>${esc(shop.name)}</b> o valor líquido de <b>${brl(p.amount)}</b>, referente às comissões do período de ${dmy(p.period_from)} a ${dmy(p.period_to)}${ex.length?', já descontados '+(ex.length>1?ex.slice(0,-1).join('; ')+' e '+ex[ex.length-1]:ex[0]):''}.</p>
+  ${rows.length?`<table>${rows.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}<tr class="t"><td>Total recebido</td><td>${brl(p.amount)}</td></tr></table>`:''}
+  <p>Forma de pagamento: ${esc(p.method||'não informada')}${d.note?'<br>Obs.: '+esc(d.note):''}</p>
+  <p class="dt">${pd.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'})}</p>
+  <div class="sg"><div><i></i>${esc(n)}</div><div><i></i>${esc(shop.name)}</div></div></div>
+  <button type="button" class="btn" data-cmpr>Imprimir ou salvar em PDF</button><button type="button" class="btn ghost" data-cmwa="${p.id}">Enviar pelo WhatsApp</button><button type="button" class="btn ghost" data-cmc>Fechar</button></div>`;sh.classList.add('on')}
+function waRec(id){const p=CP.find(x=>x.id==id);if(!p)return;const d=p.details||{},wa=String((PV()[p.barber]||{}).wa||'').replace(/\D/g,'');
+  const t=`*Recibo de comissões - ${shop.name}*\n${p.barber}, período ${dmy(p.period_from)} a ${dmy(p.period_to)}\n`+(p.details?`Atendimentos: ${d.n}\nComissão sobre serviços: ${brl(d.svc)}\n`+(+d.prod?`Comissão sobre produtos: ${brl(d.prod)}\n`:'')+(+d.bonus?`Bonificações: + ${brl(d.bonus)}\n`:'')+(+d.vale?`Vales: − ${brl(d.vale)}\n`:'')+(+d.desc?`Descontos: − ${brl(d.desc)}\n`:''):'')+`*Total pago: ${brl(p.amount)}* (${p.method||'pagamento'})\nPago em ${new Date(p.paid_at||Date.now()).toLocaleDateString('pt-BR')}`;
+  window.open('https://wa.me/'+(wa?(wa.length<=11?'55'+wa:wa):'')+'?text='+encodeURIComponent(t),'_blank')}
+
+/* regras */
+function cfgSheet(){const st=ST();sh.innerHTML=`<div><div class="gr"></div><h3>Regras de comissão</h3>
+  <p class="cmsub">Taxa do cartão</p><p class="fine">Quanto a maquininha cobra, em média, e como essa taxa entra na comissão dos atendimentos pagos no cartão.</p>
+  <label class="who"><small>Taxa da maquininha (%)</small><input class="fi" id="cfc" inputmode="decimal" value="${st.fee_card!=null?String(st.fee_card).replace('.',','):''}" placeholder="Ex.: 3,5"></label>
+  <div class="op" id="cfm">${[['nao','Não descontar','O profissional recebe a comissão sobre o valor cheio'],['dividir','Dividir meio a meio','Metade da taxa sai da comissão do profissional'],['descontar','Descontar do profissional','A comissão é calculada sobre o valor já sem a taxa']].map(([k,l,s])=>`<button type="button" data-m="${k}" class="${(st.fee_mode||'nao')==k?'on':''}"><b>${l}</b><small>${s}</small></button>`).join('')}</div>
+  <p class="cmsub">Produtos</p><label class="eqsw row"><span class="nm">Pagar comissão sobre produtos vendidos</span><input type="checkbox" id="cfp" ${st.products?'checked':''}><span></span></label>
+  <label class="who" style="margin-top:8px"><small>Comissão sobre produtos (%)</small><input class="fi" id="cfpp" type="number" min="0" max="100" value="${st.prod_pct!=null?st.prod_pct:''}" placeholder="Ex.: 10"></label>
+  <p class="cmsub">Acesso do profissional</p><label class="eqsw row"><span class="nm">O profissional pode ver quanto ele vai receber</span><input type="checkbox" id="cfo" ${st.show_own?'checked':''}><span></span></label><p class="fine">Vale quando cada profissional tiver o próprio login (próxima etapa).</p>
+  <p class="eqerr" id="cme"></p><button type="button" class="btn" data-cfs>Salvar regras</button><button type="button" class="btn ghost" data-cmc>Cancelar</button></div>`;sh.classList.add('on')}
+async function cfgSave(b){const fc=sh.querySelector('#cfc').value.trim(),v={...ST(),fee_card:fc===''?0:Math.max(0,Math.min(20,num(fc))),fee_mode:(sh.querySelector('#cfm .on')||{}).dataset.m||'nao',products:sh.querySelector('#cfp').checked,prod_pct:Math.max(0,Math.min(100,num(sh.querySelector('#cfpp').value))),show_own:sh.querySelector('#cfo').checked};
+  b.disabled=true;try{const {error}=await EQ.setSet(v);if(error)throw error}catch(_){sh.querySelector('#cme').textContent='Não foi possível salvar agora.';b.disabled=false;return}closeSh();draw()}
+
+/* eventos */
+wr.addEventListener('click',e=>{const t=e.target,g=s=>t.closest(s);let b;
+  if(g('[data-cmx]'))return closeCm();if(g('[data-cmcfg]'))return cfgSheet();
+  if(b=g('[data-cmper]')){F.per=b.dataset.cmper;return draw()}
+  if(b=g('[data-cmop]')){F.open=F.open===b.dataset.cmop?'':b.dataset.cmop;return draw()}
+  if(b=g('[data-cmaj]'))return ajSheet(b.dataset.cmaj);if(b=g('[data-cmpay]'))return paySheet(b.dataset.cmpay);if(b=g('[data-cmrc]'))return receipt(b.dataset.cmrc);
+  if(b=g('[data-cmdel]')){(async()=>{const id=b.dataset.cmdel;const {error}=await sb.from('commission_adjustments').delete().eq('id',id);if(!error){AJ=AJ.filter(x=>x.id!=id);draw()}})();return}});
+wr.addEventListener('change',e=>{const t=e.target;if(t.id=='cmbar'){F.bar=t.value;F.open='';draw()}else if(t.id=='cmsh'){F.show=t.value;draw()}else if(t.id=='cma'){F.a=t.value;draw()}else if(t.id=='cmb'){F.b=t.value;draw()}});
+sh.addEventListener('click',e=>{const t=e.target,g=s=>t.closest(s);let b;
+  if(g('[data-cmc]'))return closeSh();
+  if(b=g('#cmk [data-k]')){sh.querySelectorAll('#cmk button').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(b=g('#cfm [data-m]')){sh.querySelectorAll('#cfm button').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(b=g('[data-cmajs]'))return ajSave(b.dataset.cmajs);if(b=g('[data-cmpays]'))return paySave(b.dataset.cmpays,b);if(b=g('[data-cfs]'))return cfgSave(b);
+  if(g('[data-cmpr]')){document.documentElement.classList.add('cmprint');setTimeout(()=>{window.print();setTimeout(()=>document.documentElement.classList.remove('cmprint'),500)},50);return}
+  if(b=g('[data-cmwa]'))return waRec(b.dataset.cmwa)});
+
+/* no Financeiro: o cartão de comissões vira um resumo com atalho para a tela completa */
+const baseFin=drawFin;drawFin=function(){baseFin.apply(this,arguments);const el=$('#t-f');if(!el)return;
+  const old=[...el.querySelectorAll('.card')].find(c=>{const h=c.querySelector('h3');return h&&/Por profissional e comiss/.test(h.textContent)});const pc=el.querySelector('#cpc');
+  const ns=team(),r=mon(0),rows=ns.map(n=>{const t=calc(n,[r[0],td()],'nao');return `<div class="bk"><div><b>${esc(n)}</b><br><small>${t.n} atendimento${t.n==1?'':'s'} em aberto este mês</small></div><button type="button" class="wa2" style="background:none;cursor:pointer" data-cmgo="${esc(n)}">${brl(t.total)}</button></div>`}).join('');
+  const h=`<div class="card cmfin"><h3>Comissões da equipe</h3><p>O que cada profissional tem a receber, vales, bônus, pagamento e recibo.</p>${rows||'<p>Cadastre os profissionais no Perfil, em Equipe.</p>'}<button type="button" class="btn" data-cmgo="">Abrir comissões detalhadas</button></div>`;
+  if(old)old.outerHTML=h;else el.insertAdjacentHTML('afterbegin',h);if(pc)pc.remove();
+  el.querySelectorAll('[data-cmgo]').forEach(b=>b.onclick=()=>openCm(b.dataset.cmgo))};
+window.openComissoes=openCm;
 })();
 
 </script>
