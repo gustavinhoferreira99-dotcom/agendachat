@@ -408,6 +408,41 @@ input[type=color]{width:42px;height:34px;border:1px solid var(--bd);border-radiu
 .rd #pl .card.rdvit .btn{background:linear-gradient(135deg,#f3cf7a,#c9962f);color:#1c1405;box-shadow:0 8px 22px rgba(233,180,76,.3)}
 .rd #pl .card.rdvit .bdg,.rd #pl .card.rdvit [class*="tag"]{background:rgba(233,180,76,.2);color:#f3cf7a}
 
+/* ===== Agenda: horários do dia (tocar para bloquear) ===== */
+.rd .rdts .hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.rd .rdts .hd h3{margin:0}
+.rd .rdts .hd span{color:var(--mu);font-size:12.5px}
+.rd .rdts .gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.rd .rdts .gr button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 2px;border-radius:13px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);cursor:pointer;font:inherit;min-height:52px}
+.rd .rdts .gr button b{font:800 15px/1.1 var(--hd)}
+.rd .rdts .gr button small{font-size:11px;color:var(--mu);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 3px}
+.rd .rdts .gr button.s-ok{border-color:rgba(47,211,107,.35);background:rgba(47,211,107,.08)}
+.rd .rdts .gr button.s-ok small{color:#5fe597}
+.rd .rdts .gr button.s-pt{border-color:rgba(47,211,107,.25)}
+.rd .rdts .gr button.s-pt small{color:#5fe597}
+.rd .rdts .gr button.s-bk{border-color:color-mix(in srgb,var(--ac) 45%,transparent);background:color-mix(in srgb,var(--ac) 16%,transparent)}
+.rd .rdts .gr button.s-bk small{color:color-mix(in srgb,var(--ac) 35%,#fff)}
+.rd .rdts .gr button.s-bl{border-style:dashed;border-color:rgba(255,107,107,.45);background:repeating-linear-gradient(135deg,rgba(255,107,107,.08) 0 6px,transparent 6px 12px)}
+.rd .rdts .gr button.s-bl small{color:#ff8a8a}
+.rd .rdts .gr button.s-ln small{color:var(--mu)}
+.rd .rdts .gr button.s-ps{opacity:.35;cursor:default}
+.rd .rdts .gr button:not(:disabled):active{transform:scale(.96)}
+.rd .rdts .rdlg{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--mu)}
+.rd .rdts .rdlg .dt{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.rd .rdts .rdlg .dt.d-ok{background:#2fd36b}.rd .rdts .rdlg .dt.d-bk{background:var(--ac)}.rd .rdts .rdlg .dt.d-bl{background:#ff6b6b}
+.rdsh h3{margin:0 0 10px;font:800 18px var(--hd)}
+.rdsh p{color:var(--mu);margin:0 0 12px}
+.rdsh .who{display:block;margin-bottom:10px}
+.rdsh .who small{display:block;color:var(--mu);margin-bottom:4px}
+.rdsh .op{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.rdsh .op button{text-align:left;padding:13px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);cursor:pointer;font:inherit}
+.rdsh .op button b{display:block;font-size:15px}
+.rdsh .op button small{display:block;color:var(--mu);font-size:12.5px;margin-top:2px}
+.rdsh .op button:first-child{border-color:rgba(255,107,107,.4)}
+.rdsh .op button.nw{border-color:color-mix(in srgb,var(--ac) 50%,transparent)}
+.rdsh .op button.nw b{color:color-mix(in srgb,var(--ac) 35%,#fff)}
+.rdsh .btn.ghost{margin-top:4px}
+
 </style>
 <!-- Pixel da Meta (Agendachat Divulgação + conjunto da conta de anúncios 999866409577770). Não carrega nas páginas de agendamento dos clientes das barbearias (?s=). -->
 <script>
@@ -1420,6 +1455,70 @@ new MutationObserver(()=>{if(on()&&pb&&pb.classList.contains('on'))profile()}).o
 const pl=document.getElementById('pl');
 const vit=()=>{if(!pl)return;pl.querySelectorAll('.card').forEach(c=>c.classList.toggle('rdvit',/Vital[ií]cio/.test((c.querySelector('h3,b')||{}).textContent||'')))};
 if(pl)new MutationObserver(vit).observe(pl,{childList:true,subtree:false});vit();
+})();
+
+</script>
+<script>
+/* ===== Agenda: tocar num horário do dia para bloquear (ou desbloquear, ou agendar) ===== */
+(()=>{
+const on=()=>document.documentElement.classList.contains('rd');
+const mn=t=>{const p=String(t).split(':');return +p[0]*60+ +p[1]};
+let SEL=null;
+/* situação de cada horário de 30 min do dia escolhido */
+function slots(){const d=A.d,nw=new Date(),td=key(nw),nm=nw.getHours()*60+nw.getMinutes(),bars=A.bar?[A.bar]:(team().length?team():['']),
+  lf=shop.lunch_from*60,lt=shop.lunch_to*60,o=[];
+  const bk=BK.filter(b=>b.day==d&&b.status!='cancelado'),bl=BL.filter(k=>k.day==d);
+  for(let m=shop.open*60;m<shop.close*60;m+=30){const t=hm(m),past=d<td||(d==td&&m+30<=nm),lunch=lt>lf&&m<lt&&m+30>lf;
+    const per=bars.map(bar=>{const b=bk.find(x=>(!bar||x.barber==bar)&&mn(x.slot)<m+30&&m<mn(x.slot)+(+x.dur||30));if(b)return{k:'bk',b};
+      const k=bl.find(x=>(!x.barber||x.barber=='*'||!bar||x.barber==bar)&&mn(x.from_slot)<m+30&&m<mn(x.to_slot));if(k)return{k:'bl',blk:k};return{k:'ok'}});
+    const free=per.filter(x=>x.k=='ok').length,first=per.find(x=>x.k=='bk'),blk=per.find(x=>x.k=='bl');
+    o.push({t,m,past,lunch,free,n:per.length,b:first&&first.b,blk:blk&&blk.blk})}
+  return o}
+function chip(s){let c='s-ok',sub='livre';
+  if(s.free==0&&s.blk&&!s.b){c='s-bl';sub='bloqueado'}else if(s.free==0){c='s-bk';sub=s.b?esc(String(s.b.name).split(' ')[0]):'ocupado'}
+  else if(s.free<s.n){c='s-pt';sub=s.free+' livre'+(s.free>1?'s':'')}
+  if(s.lunch&&c=='s-ok'){c='s-ln';sub='almoço'}
+  return `<button data-rts="${s.t}" class="${c}${s.past?' s-ps':''}" ${s.past?'disabled':''} aria-label="${s.t} ${sub.replace(/<[^>]+>/g,'')}"><b>${s.t}</b><small>${sub}</small></button>`}
+function grid(){const ds=(shop.days||'1,2,3,4,5,6').split(',').map(Number);if(!ds.includes(new Date(A.d+'T12:00:00').getDay()))return '';
+  return `<div class="card rdts"><div class="hd"><h3>Horários do dia</h3><span>Toque num horário para bloquear</span></div><div class="gr">${slots().map(chip).join('')}</div>
+  <div class="rdlg"><span><span class="dt d-ok"></span>livre</span><span><span class="dt d-bk"></span>agendado</span><span><span class="dt d-bl"></span>bloqueado</span></div></div>`}
+
+/* folha de opções */
+const sh=document.createElement('div');sh.className='rdm rdsh';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Opções do horário');document.body.appendChild(sh);
+const close=()=>{sh.classList.remove('on');SEL=null};
+sh.addEventListener('click',e=>{if(e.target===sh)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sh.classList.contains('on'))close()});
+function open(t){const s=slots().find(x=>x.t==t);if(!s)return;SEL=s;const dl=lab(new Date(A.d+'T12:00:00')),end=hm(s.m+30),cl=hm(shop.close*60),bars=team();
+  const who=bars.length>1?`<label class="who"><small>Para quem</small><select class="fi" id="rdtb"><option value="">Todos os profissionais</option>${bars.map(n=>`<option ${A.bar==n?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`:'';
+  let body;
+  if(s.free==0&&s.blk&&!s.b){const k=s.blk;body=`<p>Este horário está bloqueado${k.reason?' ('+esc(k.reason)+')':''}: ${blkFull(k)?'dia inteiro':k.from_slot+' às '+k.to_slot}${k.barber?', '+esc(k.barber):''}.</p>
+    <button class="btn" data-rto="un">Desbloquear</button>`}
+  else if(s.free==0){body=`<p>Horário ocupado${s.b?' por <b>'+esc(s.b.name)+'</b> ('+esc(s.b.svc)+')':''}.</p><button class="btn ghost" data-rto="see">Ver o agendamento</button>`}
+  else{const later=BK.filter(b=>b.day==A.d&&b.status!='cancelado'&&mn(b.slot)>=s.m).length;
+    body=`${who}<div class="op">
+    <button data-rto="one"><b>Bloquear só este horário</b><small>${s.t} às ${end}</small></button>
+    <button data-rto="rest"><b>Bloquear daqui até o fim do dia</b><small>${s.t} às ${cl}${later?` · ${later} agendamento${later>1?'s':''} depois disso continua${later>1?'m':''} marcado${later>1?'s':''}`:''}</small></button>
+    <button data-rto="day"><b>Bloquear o dia inteiro</b><small>${dl} fica fechado no chat</small></button>
+    <button data-rto="new" class="nw"><b>Agendar um cliente neste horário</b><small>Abre o chat da barbearia</small></button></div>`}
+  sh.innerHTML=`<div><div class="gr"></div><h3>${dl} às ${s.t}</h3>${body}<p class="err" id="rdte"></p><button class="btn ghost" data-rto="x">Fechar</button></div>`;sh.classList.add('on')}
+async function act(a){const s=SEL;if(!s)return;const er=sh.querySelector('#rdte');er.textContent='';
+  if(a=='x')return close();
+  if(a=='new'){close();return window.open(link(),'_blank','noopener')}
+  if(a=='see'){close();const r=s.b&&document.querySelector(`#t-a .bk[data-id="${s.b.id}"]`);if(r)r.scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(a=='un'){const {error}=await sb.from('blocks').delete().eq('id',s.blk.id);if(error){er.textContent='Não foi possível desbloquear agora.';return}BL=BL.filter(k=>k.id!=s.blk.id);close();return drawAg()}
+  const bs=sh.querySelector('#rdtb'),bar=bs?(bs.value||null):(A.bar||null);
+  const [f,to]=a=='day'?FULLB:a=='rest'?[s.t,hm(shop.close*60)]:[s.t,hm(s.m+30)];
+  if(BL.some(k=>k.day==A.d&&(k.barber||null)==bar&&k.from_slot==f&&k.to_slot==to)){er.textContent='Esse bloqueio já existe.';return}
+  sh.querySelectorAll('button').forEach(b=>b.disabled=true);
+  const {data,error}=await sb.from('blocks').insert([{shop_id:shop.id,day:A.d,barber:bar,from_slot:f,to_slot:to,reason:a=='day'?'Folga':null}]).select();
+  sh.querySelectorAll('button').forEach(b=>b.disabled=false);
+  if(error){er.textContent='Não foi possível bloquear agora.';return}
+  BL.push(...(data||[]));close();drawAg()}
+sh.addEventListener('click',e=>{const b=e.target.closest('[data-rto]');if(b)act(b.dataset.rto)});
+
+const base=drawAg;
+drawAg=function(){base.apply(this,arguments);if(!on()||A.v!='dia'||(A.q||'').trim())return;const el=$('#t-a');if(!el)return;
+  const at=el.querySelector('.rdy')||el.querySelector('.rdd');if(!at)return;at.insertAdjacentHTML('afterend',grid());
+  const g=el.querySelector('.rdts');if(g)g.addEventListener('click',e=>{const b=e.target.closest('[data-rts]');if(b&&!b.disabled)open(b.dataset.rts)})};
 })();
 
 </script>
