@@ -732,6 +732,9 @@ html.cmon body{overflow:hidden}
 .stpwr{display:flex;gap:6px;align-items:center}.stpwr .fi{flex:1;font-family:ui-monospace,monospace;letter-spacing:.5px}.stpwr .stnv{margin:0;height:44px}
 .stnp{display:flex;flex-direction:column;gap:8px}.stnp[hidden]{display:none}
 .stbt{display:flex;flex-direction:column;gap:6px}
+.stlink .hd,.sthd2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.stlink .hd h3,.sthd2 h3{margin:0}.stlink .hd span{color:var(--mu);font-size:12.5px}
+.stu{padding:12px 14px;border:1px dashed var(--bd);border-radius:12px;font-weight:600;word-break:break-all;margin-bottom:10px}
+.stlink .st2 .btn{margin:0!important;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}.stlink>.btn{margin-top:8px!important}
 
 </style>
 <!-- Pixel da Meta (Agendachat Divulgação + conjunto da conta de anúncios 999866409577770). Não carrega nas páginas de agendamento dos clientes das barbearias (?s=). -->
@@ -2251,20 +2254,49 @@ function sComm(){const C=SD.CM;if(!C)return '';const st=C.settings||{},k={nao:0,
   const mn=new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{month:'long'});
   return `<div class="card stcm"><div class="hd"><h3>Minha comissão</h3><span>${mn}</span></div><div class="stn"><div><small>Atendimentos</small><b>${its.length}</b></div><div><small>Comissão</small><b>${brl(s(its))}</b></div><div><small>Vales e descontos</small><b>${brl(aj('vale')+aj('desconto'))}</b></div><div><small>Bônus</small><b>${brl(aj('bonus'))}</b></div></div>
   <div class="sttot"><span>Total do mês</span><b>${brl(tot)}</b></div>${pg?`<p class="fine">Já recebido neste mês: ${brl(pg)}</p>`:''}</div>`}
-function sDraw(){const v=$('#v-stf'),d=SD.d,lid=ME.role=='lider',ns=lid?String(ME.shop.barbers||'').split(',').map(x=>x.trim()).filter(Boolean):[ME.barber],bar=lid?SD.bar:ME.barber;
+function sDraw(){const v=$('#v-stf'),d=SD.d,lid=ME.role=='lider',ns=lid?String(ME.shop.barbers||'').split(/\n|,/).map(x=>x.trim()).filter(Boolean):[ME.barber],bar=lid?SD.bar:ME.barber;
   const L=SD.BK.filter(b=>b.day==d&&(!bar||b.barber==bar)).sort((a,b)=>a.slot<b.slot?-1:1),BS=SD.BL.filter(k=>k.day==d&&(!bar||!k.barber||k.barber==bar)),av=L.filter(b=>b.status!='cancelado');
   const P=proDay(ME.shop,ME.barber,new Date(d+'T12:00:00').getDay()),hs=[];const o=P?P.o:(ME.shop.open||8)*60,c=P?P.c:(ME.shop.close||20)*60;for(let m=o;m<=c;m+=30)hs.push(hm(m));
-  let h=`<div class="card sthd"><div class="stme"><span class="eqav stmeav">${(()=>{const ph=(ME.shop.barber_photos||{})[ME.barber];return ph?`<img src="${esc(ph)}" alt="">`:esc(ME.barber.charAt(0).toUpperCase())})()}</span><div><small>${esc(ME.shop.name)}</small><b>Olá, ${esc(ME.barber.split(' ')[0])}</b><span>${lid?'Líder · vê a agenda de todos':'Sua agenda'}</span></div><button class="btn ghost stout" data-sout>Sair</button></div></div>`;
+  let h=`<div class="card sthd"><div class="stme"><span class="eqav stmeav">${(()=>{const ph=(ME.shop.barber_photos||{})[ME.barber];return ph?`<img src="${esc(ph)}" alt="">`:esc(ME.barber.charAt(0).toUpperCase())})()}</span><div><small>${esc(ME.shop.name)}</small><b>Olá, ${esc(ME.barber.split(' ')[0])}</b><span>${lid?'Líder · vê a agenda de todos':'Sua agenda'}</span></div></div></div>`;
   if(lid&&ns.length>1)h+=`<div class="card stsw"><div class="hd"><h3>Agenda de</h3><span>Toque para trocar</span></div><div class="stavs">${avS('',!SD.bar,'Todos')}${ns.map(n=>avS(n,SD.bar===n)).join('')}</div></div>`;
   h+=`<div class="card"><div class="row"><b style="font-size:16px">${lab(new Date(d+'T12:00:00'))}</b><span style="margin-left:auto"><button class="stnv" data-sn="-1" aria-label="Dia anterior">‹</button><button class="stnv" data-sn="0">Hoje</button><button class="stnv" data-sn="1" aria-label="Próximo dia">›</button></span></div>
     <p style="margin:6px 0 0">${av.length} agendamento(s)${av.length?', '+brl(av.reduce((a,b)=>a+Number(b.price),0)):''}</p></div>`;
-  h+=`<div class="card">${BS.map(k=>`<div class="bk"><div><b>${blkFull(k)?'Dia inteiro bloqueado':k.from_slot+' a '+k.to_slot+' bloqueado'}</b><br><small>${esc(k.barber||'Todos os profissionais')}${k.reason?', '+esc(k.reason):''}</small></div>${k.barber&&(lid||k.barber==ME.barber)?`<button data-sbd="${k.id}" aria-label="Remover bloqueio">×</button>`:''}</div>`).join('')}${L.map(sRow).join('')||(BS.length?'':'<p>Nada marcado neste dia.</p>')}</div>`;
-  if(d>=today())h+=`<details class="card stblk"><summary><b>Bloquear um horário</b><span>almoço, compromisso, folga</span></summary><div class="row" style="margin-top:10px"><label style="flex:1"><small>De</small><select class="fi" id="sbf">${hs.map(t=>`<option>${t}</option>`).join('')}</select></label><label style="flex:1"><small>Até</small><select class="fi" id="sbt">${hs.map((t,i)=>`<option ${i==Math.min(2,hs.length-1)?'selected':''}>${t}</option>`).join('')}</select></label></div>
+  h+=sGrid(d,lid?(SD.bar||ME.barber):ME.barber);
+  h+=`<div class="card"><div class="hd sthd2"><h3>Agendamentos</h3></div>${L.map(sRow).join('')||'<p>Nada marcado neste dia.</p>'}</div>`;
+  if(d>=today())h+=`<details class="card stblk"><summary><b>Bloquear vários horários de uma vez</b><span>almoço, compromisso, folga</span></summary><div class="row" style="margin-top:10px"><label style="flex:1"><small>De</small><select class="fi" id="sbf">${hs.map(t=>`<option>${t}</option>`).join('')}</select></label><label style="flex:1"><small>Até</small><select class="fi" id="sbt">${hs.map((t,i)=>`<option ${i==Math.min(2,hs.length-1)?'selected':''}>${t}</option>`).join('')}</select></label></div>
     <input class="fi" id="sbr" maxlength="80" placeholder="Motivo (opcional)" style="margin-top:8px"><p class="eqerr" id="sbe"></p><button class="btn" data-sbk>Bloquear ${lab(new Date(d+'T12:00:00')).toLowerCase()}${lid&&SD.bar?' para '+esc(SD.bar):''}</button></details>`;
-  h+=sComm();v.innerHTML=h}
+  h+=sLink()+sComm();v.innerHTML=h}
+/* horários do dia, igual à tela do dono: tocar num horário livre bloqueia, tocar num bloqueado libera */
+const mn2=t=>{const [a,b]=String(t).split(':');return +a*60+(+b||0)};
+function sSlots(d,gb){const P=proDay(ME.shop,gb,new Date(d+'T12:00:00').getDay());if(!P)return null;const td=today(),now=new Date(),nm=now.getHours()*60+now.getMinutes(),o=[];
+  const bk=SD.BK.filter(b=>b.day==d&&b.barber==gb&&b.status!='cancelado'),bl=SD.BL.filter(k=>k.day==d&&(!k.barber||k.barber=='*'||k.barber==gb));
+  for(let m=P.o;m+30<=P.c;m+=30){const t=hm(m),past=d<td||(d==td&&m+30<=nm),lunch=P.lt>P.lf&&m<P.lt&&m+30>P.lf;
+    const b=bk.find(x=>mn2(x.slot)<m+30&&m<mn2(x.slot)+(+x.dur||30)),k=bl.find(x=>mn2(x.from_slot)<m+30&&m<mn2(x.to_slot));
+    o.push({t,m,past,lunch,b,k})}
+  return o}
+function sGrid(d,gb){const S=sSlots(d,gb),who=gb==ME.barber?'Seus horários':'Horários de '+esc(gb);
+  if(!S)return `<div class="card rdts"><div class="hd"><h3>${who}</h3></div><p>Sem atendimento neste dia.</p></div>`;
+  const ch=s=>{let c='s-ok',sub='livre';if(s.b){c='s-bk';sub=esc(String(s.b.name).split(' ')[0])}else if(s.k){c='s-bl';sub='bloqueado'}else if(s.lunch){c='s-ln';sub='almoço'}
+    return `<button data-sgt="${s.t}" data-sgb="${esc(gb)}" class="${c}${s.past?' s-ps':''}" ${s.past?'disabled':''} aria-label="${s.t} ${sub}"><b>${s.t}</b><small>${sub}</small></button>`};
+  return `<div class="card rdts"><div class="hd"><h3>${who}</h3><span>${d<today()?'Dia que já passou':'Toque num horário para bloquear'}</span></div><div class="gr">${S.map(ch).join('')}</div>
+  <div class="rdlg"><span><span class="dt d-ok"></span>livre</span><span><span class="dt d-bk"></span>agendado</span><span><span class="dt d-bl"></span>bloqueado</span></div></div>`}
+/* link de agendamento da barbearia, para o profissional divulgar */
+const sUrl=()=>location.origin+location.pathname+'?s='+ME.shop.slug;
+function sLink(){const u=sUrl(),txt=`Agende seu horário comigo na ${ME.shop.name}, é rapidinho: ${u}`;
+  return `<div class="card stlink"><div class="hd"><h3>Seu link de agendamento</h3><span>Mande para seus clientes</span></div><div class="stu">${esc(u.replace(/^https?:\/\//,''))}</div>
+  <div class="st2"><button class="btn" data-slc>Copiar link</button><a class="btn ghost" target="_blank" href="https://wa.me/?text=${encodeURIComponent(txt)}">Enviar pelo WhatsApp</a></div>${navigator.share?'<button class="btn ghost" data-sls>Compartilhar</button>':''}</div>`}
 async function sClick(e){const t=e.target.closest('button,a');if(!t)return;
   if(t.dataset.sout!=null){await sb.auth.signOut();location.replace('/?admin');return}
   if(t.dataset.stbar!=null){SD.bar=t.dataset.stbar;return sDraw()}
+  if(t.dataset.slc!=null){const u=sUrl();try{await navigator.clipboard.writeText(u);tst('Link copiado.')}catch(_){prompt('Copie o link:',u)}return}
+  if(t.dataset.sls!=null){try{await navigator.share({title:ME.shop.name,text:'Agende seu horário na '+ME.shop.name,url:sUrl()})}catch(_){}return}
+  if(t.dataset.sgt){const gb=t.dataset.sgb,s=(sSlots(SD.d,gb)||[]).find(x=>x.t==t.dataset.sgt);if(!s||s.past||t.disabled)return;
+    if(s.b){tst(s.t+': '+s.b.name+' ('+s.b.svc+')');return}
+    t.disabled=true;
+    if(s.k){if(!s.k.barber||s.k.barber=='*'||(ME.role!='lider'&&s.k.barber!=ME.barber)){t.disabled=false;tst('Esse bloqueio foi feito pelo dono da barbearia.');return}
+      const {error}=await sb.rpc('staff_del_block',{p_id:s.k.id});if(error){t.disabled=false;tst('Não foi possível liberar.');return}tst(s.t+' liberado.');return sLoad()}
+    const {error}=await sb.rpc('staff_add_block',{p_day:SD.d,p_from:s.t,p_to:hm(s.m+30),p_reason:'',p_barber:gb!=ME.barber?gb:null});
+    if(error){t.disabled=false;tst('Não foi possível bloquear.');return}tst(s.t+' bloqueado.');return sLoad()}
   if(t.dataset.sn!=null){const n=+t.dataset.sn;SD.d=n?addD(SD.d,n):today();SD.sel=null;SD.cx='';return sLoad()}
   const row=t.closest('[data-id]'),id=row&&row.dataset.id,b=id&&SD.BK.find(x=>x.id==id);
   if(t.dataset.sc!=null){SD.sel=id;SD.cx='';return sDraw()}
