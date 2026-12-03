@@ -2445,7 +2445,7 @@ const sw=(id,t,s,on)=>`<label class="eqsw row stg"><span class="nm">${t}${s?`<sm
 function drawReg(){
   if(!REG){wr.innerHTML=`<div class="cmin">${top('Caixa','Fechado')}
     <div class="card cxop"><div class="cxic">💰</div><h3>Abrir o caixa</h3><p>Abra no começo do expediente com o dinheiro do troco. Os atendimentos e comandas finalizados vão entrando sozinhos.</p>
-    <label class="who"><small>Valor inicial em dinheiro (troco)</small><input class="fi" id="cxi" inputmode="decimal" value="${LASTNEXT?String(LASTNEXT).replace('.',','):''}" placeholder="0,00"></label>${LASTNEXT?`<p class="fine">Sugerido: ${brl(LASTNEXT)} separados no último caixa para troco.</p>`:''}
+    <label class="who"><small>Valor inicial em dinheiro (troco)</small><input class="fi" id="cxi" inputmode="decimal" autocomplete="off" placeholder="Digite o valor do troco"></label>${LASTNEXT?`<p class="fine">No último caixa ficaram ${brl(LASTNEXT)} separados para troco. <button type="button" class="lnk" data-cx="usenext">Usar esse valor</button></p>`:''}
     <label class="who"><small>Data do caixa</small><input class="fi" type="date" id="cxd" value="${td()}"></label>
     <label class="who"><small>Observação (opcional)</small><input class="fi" id="cxo" maxlength="200"></label>
     <p class="eqerr" id="cxe"></p><button type="button" class="btn" data-cx="open">Abrir caixa</button></div>
@@ -2645,6 +2645,7 @@ wr.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||
   if(a=='open'){const v=r2(num(wr.querySelector('#cxi').value)),dd=wr.querySelector('#cxd').value,er=wr.querySelector('#cxe');if(!dd)return er.textContent='Escolha a data.';
     b.disabled=true;const {error}=await sb.from('cash_registers').insert({shop_id:shop.id,day:dd,opening_amount:v,note:wr.querySelector('#cxo').value.trim()||null});b.disabled=false;
     if(error)return er.textContent=error.code=='23505'?'Já existe um caixa aberto.':'Não foi possível abrir agora.';tst('Caixa aberto.');await loadReg();return drawReg()}
+  if(a=='usenext'){const i=wr.querySelector('#cxi');if(i){i.value=String(LASTNEXT).replace('.',',');i.focus()}return}
   if(a=='eini'){const v=prompt('Valor inicial do caixa (R$):',String(REG.opening_amount).replace('.',','));if(v==null)return;const {error}=await sb.from('cash_registers').update({opening_amount:r2(num(v))}).eq('id',REG.id);if(!error){REG.opening_amount=r2(num(v));drawReg()}return}
   if(a=='ent'||a=='sai'||a=='vale'){if(!REG)return;if(a=='vale'&&!team().length)return tst('Cadastre os profissionais primeiro.');return moveSheet(a)}
   if(a=='ncmd')return openCmd(null,null);
