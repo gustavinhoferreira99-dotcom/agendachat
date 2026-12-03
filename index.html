@@ -2159,7 +2159,7 @@ async function loadST(){if(!shop)return;try{const {data}=await sb.from('shop_sta
 async function call(body){const {data:{session}}=await sb.auth.getSession();
   const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(session?session.access_token:''),apikey:typeof SUPA_KEY!=='undefined'?SUPA_KEY:''},body:JSON.stringify({shop_id:shop.id,...body})});
   let j={};try{j=await r.json()}catch(_){}if(!r.ok||j.error)throw new Error(j.error||'Não foi possível concluir. Tente de novo.');return j}
-const waNum=n=>{const w=((window.EQ&&EQ.priv()[n])||{}).wa||'';let d=w.replace(/\D/g,'');if(d&&d.length<=11)d='55'+d;return d};
+const waNum=n=>{const f=document.querySelector('.rdm.on #eqw')||document.querySelector('#eqw');const w=(f&&f.value.trim())||((window.EQ&&EQ.priv()[n])||{}).wa||'';let d=w.replace(/\D/g,'');if(d&&d.length<=11)d='55'+d;return d};
 const waMsg=(n,email,pw)=>`Olá, ${n.split(' ')[0]}! 👋\n\nVocê foi cadastrado como profissional na *${shop.name}* no *AgendaChat*.\n\nPara acessar sua agenda:\n🔗 Link: https://agendachat.digital/?admin\n📧 E-mail: ${email}\n🔑 Senha: ${pw}\n\nQualquer dúvida, fale comigo.`;
 const genPw=()=>{const c='abcdefghjkmnpqrstuvwxyz23456789';let o='';const r=crypto.getRandomValues(new Uint32Array(8));r.forEach(x=>o+=c[x%c.length]);return o};
 
