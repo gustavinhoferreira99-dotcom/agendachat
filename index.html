@@ -735,6 +735,7 @@ html.cmon body{overflow:hidden}
 .stlink .hd,.sthd2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.stlink .hd h3,.sthd2 h3{margin:0}.stlink .hd span{color:var(--mu);font-size:12.5px}
 .stu{padding:12px 14px;border:1px dashed var(--bd);border-radius:12px;font-weight:600;word-break:break-all;margin-bottom:10px}
 .stlink .st2 .btn{margin:0!important;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}.stlink>.btn{margin-top:8px!important}
+.stinst .hd2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.stinst .hd2 h3{margin:0}.stinst .hd2 span{color:var(--mu);font-size:12.5px}
 
 /* ===== Caixa e comandas ===== */
 .cxx .hd2,.cxfc .hd2,.cxsh .hd2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.cxx .hd2 h3,.cxfc .hd2 h3{margin:0}.cxx .hd2 span,.cxfc .hd2 span{color:var(--mu);font-size:12.5px}
@@ -2316,7 +2317,7 @@ function sDraw(){const v=$('#v-stf'),d=SD.d,lid=ME.role=='lider',ns=lid?String(M
   h+=`<div class="card"><div class="hd sthd2"><h3>Agendamentos</h3></div>${L.map(sRow).join('')||'<p>Nada marcado neste dia.</p>'}</div>`;
   if(d>=today())h+=`<details class="card stblk"><summary><b>Bloquear vários horários de uma vez</b><span>almoço, compromisso, folga</span></summary><div class="row" style="margin-top:10px"><label style="flex:1"><small>De</small><select class="fi" id="sbf">${hs.map(t=>`<option>${t}</option>`).join('')}</select></label><label style="flex:1"><small>Até</small><select class="fi" id="sbt">${hs.map((t,i)=>`<option ${i==Math.min(2,hs.length-1)?'selected':''}>${t}</option>`).join('')}</select></label></div>
     <input class="fi" id="sbr" maxlength="80" placeholder="Motivo (opcional)" style="margin-top:8px"><p class="eqerr" id="sbe"></p><button class="btn" data-sbk>Bloquear ${lab(new Date(d+'T12:00:00')).toLowerCase()}${lid&&SD.bar?' para '+esc(SD.bar):''}</button></details>`;
-  h+=sLink()+sComm();v.innerHTML=h}
+  h+=sLink()+sInst()+sComm();v.innerHTML=h}
 /* horários do dia, igual à tela do dono: tocar num horário livre bloqueia, tocar num bloqueado libera */
 const mn2=t=>{const [a,b]=String(t).split(':');return +a*60+(+b||0)};
 function sSlots(d,gb){const P=proDay(ME.shop,gb,new Date(d+'T12:00:00').getDay());if(!P)return null;const td=today(),now=new Date(),nm=now.getHours()*60+now.getMinutes(),o=[];
@@ -2336,9 +2337,18 @@ const sUrl=()=>location.origin+location.pathname+'?s='+ME.shop.slug;
 function sLink(){const u=sUrl(),txt=`Agende seu horário comigo na ${ME.shop.name}, é rapidinho: ${u}`;
   return `<div class="card stlink"><div class="hd"><h3>Seu link de agendamento</h3><span>Mande para seus clientes</span></div><div class="stu">${esc(u.replace(/^https?:\/\//,''))}</div>
   <div class="st2"><button class="btn" data-slc>Copiar link</button><a class="btn ghost" target="_blank" href="https://wa.me/?text=${encodeURIComponent(txt)}">Enviar pelo WhatsApp</a></div>${navigator.share?'<button class="btn ghost" data-sls>Compartilhar</button>':''}</div>`}
+/* instalar o app no celular do profissional (abre direto na agenda dele) */
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+function pwaStaff(){if(pwaStaff.done)return;pwaStaff.done=1;const sp=ME.shop,ic=sp.logo_url||'',u=location.origin+location.pathname+'?admin',nm='Agenda '+sp.name,m={id:location.pathname+'?admin',name:nm,short_name:nm.slice(0,12),start_url:u,scope:location.origin+location.pathname,display:'standalone',background_color:'#ffffff',theme_color:sp.color||'#a4262c',icons:ic?[{src:ic,sizes:'256x256',type:'image/png'},{src:ic,sizes:'512x512',type:'image/png'}]:[]};
+  document.querySelectorAll('link[rel=manifest]').forEach(x=>x.remove());const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(l);
+  if(ic){const a=document.createElement('link');a.rel='apple-touch-icon';a.href=ic;document.head.appendChild(a)}
+  [['apple-mobile-web-app-capable','yes'],['apple-mobile-web-app-title',nm.slice(0,14)]].forEach(([n,c])=>{const t=document.createElement('meta');t.name=n;t.content=c;document.head.appendChild(t)})}
+function sInst(){if(standalone())return'';pwaStaff();
+  return `<div class="card stinst"><div class="hd2"><h3>📲 App no seu celular</h3><span>abre direto na sua agenda</span></div><p>Instale e abra a agenda com um toque, como um aplicativo, sem precisar entrar pelo navegador.</p><button type="button" class="btn" data-sin>Instalar o aplicativo</button><p class="fine" id="sinm"></p></div>`}
 async function sClick(e){const t=e.target.closest('button,a');if(!t)return;
   if(t.dataset.sout!=null){await sb.auth.signOut();location.replace('/?admin');return}
   if(t.dataset.stbar!=null){SD.bar=t.dataset.stbar;return sDraw()}
+  if(t.dataset.sin!=null){if(typeof dip!='undefined'&&dip){dip.prompt();try{await dip.userChoice}catch(_){}dip=null;if(standalone())sDraw();return}const ios=/iphone|ipad/i.test(navigator.userAgent),m=$('#sinm');if(m)m.textContent=ios?'No iPhone: toque em Compartilhar (o quadrado com a seta) e depois em Adicionar à Tela de Início.':'Abra o menu do navegador (os três pontinhos) e toque em Instalar aplicativo ou Adicionar à tela inicial.';return}
   if(t.dataset.scx!=null){window.openCaixa&&openCaixa();return}
   if(t.dataset.scc!=null){window.openComanda&&openComanda(null);return}
   if(t.dataset.slc!=null){const u=sUrl();try{await navigator.clipboard.writeText(u);tst('Link copiado.')}catch(_){prompt('Copie o link:',u)}return}
