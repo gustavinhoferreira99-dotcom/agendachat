@@ -782,6 +782,7 @@ html.cxprinting #cxprint.cupom{width:72mm;font:11px/1.35 monospace;padding:4mm}h
 @media print{html.cxprinting #cxprint{display:block}}
 @media (min-width:1024px){.cxbt button{padding:16px}.cxtt{grid-template-columns:1fr 1fr}}
 .cxhd small{color:rgba(255,255,255,.88)!important}
+.cxbt.cxb3{grid-template-columns:repeat(3,1fr)}
 
 </style>
 <!-- Pixel da Meta (Agendachat Divulgação + conjunto da conta de anúncios 999866409577770). Não carrega nas páginas de agendamento dos clientes das barbearias (?s=). -->
@@ -2216,7 +2217,7 @@ const genPw=()=>{const c='abcdefghjkmnpqrstuvwxyz23456789';let o='';const r=cryp
 function accessHtml(n){const r=ST[n],p=(r&&r.perms)||{};
   const tg=(k,t,s,on)=>`<label class="eqsw row stg"><span class="nm">${t}<small>${s}</small></span><input type="checkbox" data-stp="${k}" ${on?'checked':''}><span></span></label>`;
   const role=`<div class="strole"><button type="button" data-strl="colaborador" class="${!r||r.role!='lider'?'on':''}"><b>Colaborador</b><small>Vê só a própria agenda</small></button><button type="button" data-strl="lider" class="${r&&r.role=='lider'?'on':''}"><b>Líder</b><small>Vê a agenda de todos</small></button></div>`;
-  const perms=tg('past','Mexer em dias que já passaram','Marcar como concluído ou faltou depois do dia',p.past)+tg('contacts','Ver o telefone dos clientes','Sem isso, o telefone aparece escondido',p.contacts);
+  const perms=tg('past','Mexer em dias que já passaram','Marcar como concluído ou faltou depois do dia',p.past)+tg('contacts','Ver o telefone dos clientes','Sem isso, o telefone aparece escondido',p.contacts)+tg('caixa','Usar o caixa','Abrir e fechar o caixa, lançar entradas e saídas e fazer comandas',p.caixa);
   const head=`<p class="eqsub">Acesso ao app</p><p class="fine">${esc(n)} entra com o próprio e-mail e senha e vê a agenda. Não vê faturamento, despesas, comissões dos outros nem as configurações da barbearia.</p>`;
   const pwf=`<label><small>Senha do colaborador</small><div class="stpwr"><input class="fi" id="stpw" type="text" autocomplete="off" maxlength="72" value="${genPw()}"><button type="button" class="stnv" data-stgen aria-label="Gerar outra senha">↻</button></div></label>`;
   if(!r)return head+`<div class="stbox"><label><small>E-mail de ${esc(n.split(' ')[0])}</small><input class="fi" id="stem" type="email" inputmode="email" autocomplete="off" maxlength="120" placeholder="email@exemplo.com"></label>${pwf}${role}${perms}
@@ -2287,7 +2288,9 @@ async function sLoad(){const v=$('#v-stf');v.innerHTML='<div class="card"><p>Car
   const d=SD.d,a=addD(d,-1),z=addD(d,1),m0=d.slice(0,8)+'01',m1=key(new Date(+d.slice(0,4),+d.slice(5,7),0));
   const [b,k,c]=await Promise.all([sb.rpc('staff_bookings',{p_from:a,p_to:z}),sb.rpc('staff_blocks',{p_from:a,p_to:z}),sb.rpc('staff_commission',{p_from:m0,p_to:m1})]);
   if(b.error){v.innerHTML='<div class="card"><p>Não foi possível carregar a agenda. Puxe para atualizar ou entre de novo.</p></div>';return}
-  SD.BK=b.data||[];SD.BL=k.data||[];SD.CM=c.data||null;sDraw()}
+  SD.BK=b.data||[];SD.BL=k.data||[];SD.CM=c.data||null;SD.cx2='';
+  if((ME.perms||{}).caixa){shop=ME.shop;window.CXSTAFF={barber:ME.barber,onClose:()=>sLoad()};try{const {data:r}=await sb.from('cash_registers').select('opened_at').eq('shop_id',ME.shop_id).eq('status','aberto').maybeSingle();if(r)SD.cx2=new Date(r.opened_at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}catch(_){}}
+  sDraw()}
 function sRow(b){const [t,c]=STT2[b.status]||['',''],ac=b.status=='agendado'||b.status=='confirmado',past=b.day<today(),can=!past||(ME.perms||{}).past;
   const tel=b.phone?esc(b.phone):'<i>telefone escondido</i>',f=b.name.split(' ')[0],wa=b.phone?'55'+b.phone.replace(/\D/g,'').replace(/^55/,''):'';
   let act='';if(can&&ac){act=SD.sel==b.id?`<div class="stpay"><span>Recebeu como?</span>${Object.entries(PM2).map(([k,l])=>`<button data-sp="${k}">${l}</button>`).join('')}<button data-sx>Voltar</button></div>`
@@ -2308,6 +2311,7 @@ function sDraw(){const v=$('#v-stf'),d=SD.d,lid=ME.role=='lider',ns=lid?String(M
   if(lid&&ns.length>1)h+=`<div class="card stsw"><div class="hd"><h3>Agenda de</h3><span>Toque para trocar</span></div><div class="stavs">${avS('',!SD.bar,'Todos')}${ns.map(n=>avS(n,SD.bar===n)).join('')}</div></div>`;
   h+=`<div class="card"><div class="row"><b style="font-size:16px">${lab(new Date(d+'T12:00:00'))}</b><span style="margin-left:auto"><button class="stnv" data-sn="-1" aria-label="Dia anterior">‹</button><button class="stnv" data-sn="0">Hoje</button><button class="stnv" data-sn="1" aria-label="Próximo dia">›</button></span></div>
     <p style="margin:6px 0 0">${av.length} agendamento(s)${av.length?', '+brl(av.reduce((a,b)=>a+Number(b.price),0)):''}</p></div>`;
+  if((ME.perms||{}).caixa)h+=`<div class="card cxfc stcx"><div class="hd2"><h3>💰 Caixa</h3><span>${SD.cx2?'aberto desde '+SD.cx2:'fechado'}</span></div><div class="cmbt"><button type="button" class="btn" data-scx>${SD.cx2?'Ver caixa':'Abrir caixa'}</button><button type="button" class="btn ghost" data-scc>+ Comanda</button></div></div>`;
   h+=sGrid(d,lid?(SD.bar||ME.barber):ME.barber);
   h+=`<div class="card"><div class="hd sthd2"><h3>Agendamentos</h3></div>${L.map(sRow).join('')||'<p>Nada marcado neste dia.</p>'}</div>`;
   if(d>=today())h+=`<details class="card stblk"><summary><b>Bloquear vários horários de uma vez</b><span>almoço, compromisso, folga</span></summary><div class="row" style="margin-top:10px"><label style="flex:1"><small>De</small><select class="fi" id="sbf">${hs.map(t=>`<option>${t}</option>`).join('')}</select></label><label style="flex:1"><small>Até</small><select class="fi" id="sbt">${hs.map((t,i)=>`<option ${i==Math.min(2,hs.length-1)?'selected':''}>${t}</option>`).join('')}</select></label></div>
@@ -2335,6 +2339,8 @@ function sLink(){const u=sUrl(),txt=`Agende seu horário comigo na ${ME.shop.nam
 async function sClick(e){const t=e.target.closest('button,a');if(!t)return;
   if(t.dataset.sout!=null){await sb.auth.signOut();location.replace('/?admin');return}
   if(t.dataset.stbar!=null){SD.bar=t.dataset.stbar;return sDraw()}
+  if(t.dataset.scx!=null){window.openCaixa&&openCaixa();return}
+  if(t.dataset.scc!=null){window.openComanda&&openComanda(null);return}
   if(t.dataset.slc!=null){const u=sUrl();try{await navigator.clipboard.writeText(u);tst('Link copiado.')}catch(_){prompt('Copie o link:',u)}return}
   if(t.dataset.sls!=null){try{await navigator.share({title:ME.shop.name,text:'Agende seu horário na '+ME.shop.name,url:sUrl()})}catch(_){}return}
   if(t.dataset.sgt){const gb=t.dataset.sgb,s=(sSlots(SD.d,gb)||[]).find(x=>x.t==t.dataset.sgt);if(!s||s.past||t.disabled)return;
@@ -2346,7 +2352,7 @@ async function sClick(e){const t=e.target.closest('button,a');if(!t)return;
     if(error){t.disabled=false;tst('Não foi possível bloquear.');return}tst(s.t+' bloqueado.');return sLoad()}
   if(t.dataset.sn!=null){const n=+t.dataset.sn;SD.d=n?addD(SD.d,n):today();SD.sel=null;SD.cx='';return sLoad()}
   const row=t.closest('[data-id]'),id=row&&row.dataset.id,b=id&&SD.BK.find(x=>x.id==id);
-  if(t.dataset.sc!=null){SD.sel=id;SD.cx='';return sDraw()}
+  if(t.dataset.sc!=null){if((ME.perms||{}).caixa&&window.openComanda){window.openComanda(b);return}SD.sel=id;SD.cx='';return sDraw()}
   if(t.dataset.sx!=null){SD.sel=null;return sDraw()}
   if(t.dataset.sa=='cancelado'&&SD.cx!=id){SD.cx=id;return sDraw()}
   if(t.dataset.sa||t.dataset.sp){const st=t.dataset.sp?'concluido':t.dataset.sa;t.disabled=true;
@@ -2374,6 +2380,7 @@ const r2=n=>Math.round((+n||0)*100)/100,num=v=>parseFloat(String(v==null?'':v).r
 const td=()=>key(new Date()),hhmm=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),dmy=k=>String(k||'').split('-').reverse().join('/');
 const dt=t=>new Date(t).toLocaleDateString('pt-BR')+' '+hhmm(t);
 const isCard=m=>m=='credito'||m=='debito'||m=='cartao';
+const STF=()=>!!window.CXSTAFF;
 let REG=null,MV=[],CMD=[],CIT=[],LASTNEXT=0,HF={per:'mes',a:'',b:''},VIEW=null;
 window.CMB=window.CMB||new Set();window.CMI=window.CMI||[];window.CXF=window.CXF||[];
 
@@ -2421,7 +2428,7 @@ const wr=document.createElement('div');wr.className='cmx cxx';wr.setAttribute('r
 const sh=document.createElement('div');sh.className='rdm rdsh cmsh cxsh';sh.setAttribute('role','dialog');document.body.appendChild(sh);
 const closeSh=()=>sh.classList.remove('on');sh.addEventListener('click',e=>{if(e.target===sh)closeSh()});
 const tst=t=>{let e=document.getElementById('sttoast');if(!e){e=document.createElement('div');e.id='sttoast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
-const top=(t,s,back)=>`<div class="cmtop"><button type="button" class="cmbk" data-cx="${back||'x'}" aria-label="Voltar">←</button><div><h2>${t}</h2>${s?`<small>${s}</small>`:''}</div><button type="button" class="cmgear" data-cx="his">Histórico</button></div>`;
+const top=(t,s,back)=>`<div class="cmtop"><button type="button" class="cmbk" data-cx="${back||'x'}" aria-label="Voltar">←</button><div><h2>${t}</h2>${s?`<small>${s}</small>`:''}</div>${STF()?'':'<button type="button" class="cmgear" data-cx="his">Histórico</button>'}</div>`;
 const mbtn=(sel,on)=>`<div class="cxpm" data-pm="${sel}">${MK.map(k=>`<button type="button" data-m="${k}" class="${on==k?'on':''}">${MT[k]}</button>`).join('')}</div>`;
 const sw=(id,t,s,on)=>`<label class="eqsw row stg"><span class="nm">${t}${s?`<small>${s}</small>`:''}</span><input type="checkbox" id="${id}" ${on?'checked':''}><span></span></label>`;
 
@@ -2436,8 +2443,8 @@ function drawReg(){
     <div class="card"><h3>Comanda sem caixa</h3><p>Também dá para abrir uma comanda agora. Para controlar o dinheiro do dia, abra o caixa primeiro.</p><button type="button" class="btn ghost" data-cx="ncmd">+ Nova comanda</button></div></div>`;return}
   const L=lines(REG,MV,CMD,bkIn(REG)),T=totals(L);
   wr.innerHTML=`<div class="cmin">${top('Caixa','Aberto desde '+dt(REG.opened_at))}
-  <div class="card cxhd"><div><small>Data do caixa</small><b>${dmy(REG.day)}</b></div><div><small>Valor inicial</small><b>${brl(REG.opening_amount)} <button type="button" class="cxed" data-cx="eini" aria-label="Editar valor inicial">✎</button></b></div><div class="cxsal"><small>Saldo do caixa</small><b>${brl(T.saldo)}</b></div></div>
-  <div class="cxbt"><button type="button" class="cx1" data-cx="ent">↑ Entrada</button><button type="button" class="cx2" data-cx="sai">↓ Saída</button><button type="button" class="cx3" data-cx="ncmd">+ Comanda</button><button type="button" class="cx4" data-cx="vale">Vale</button></div>
+  <div class="card cxhd"><div><small>Data do caixa</small><b>${dmy(REG.day)}</b></div><div><small>Valor inicial</small><b>${brl(REG.opening_amount)}${STF()?'':' <button type="button" class="cxed" data-cx="eini" aria-label="Editar valor inicial">✎</button>'}</b></div><div class="cxsal"><small>Saldo do caixa</small><b>${brl(T.saldo)}</b></div></div>
+  <div class="cxbt${STF()?' cxb3':''}"><button type="button" class="cx1" data-cx="ent">↑ Entrada</button><button type="button" class="cx2" data-cx="sai">↓ Saída</button><button type="button" class="cx3" data-cx="ncmd">+ Comanda</button>${STF()?'':'<button type="button" class="cx4" data-cx="vale">Vale</button>'}</div>
   ${cmdOpenCard()}
   <div class="card"><div class="hd2"><h3>Movimentos</h3><span>${L.length-1} lançamento${L.length==2?'':'s'}</span></div>
   ${L.map(l=>`<button type="button" class="cxl ${l.sign>0?'up':'dn'}" data-cxl="${l.kind}:${l.id||''}"><span class="t">${l.kind=='ini'?'':hhmm(l.t)}</span><span class="d">${esc(l.d)}<small>${MT[l.m]||'—'}</small></span><b>${l.sign>0?'':'− '}${brl(l.v)}</b></button>`).join('')}</div>
@@ -2473,7 +2480,7 @@ function drawCmd(){const T=cmTotals(),P=payState(),ns=team(),{k:fk,fc}=feeK();
     <div class="vl">${i.kind=='produto'?`<div class="cxq"><button type="button" data-iq="${n}:-1">−</button><span>${i.qty}</span><button type="button" data-iq="${n}:1">+</button></div>`:''}<input class="fi cxpr" data-ip="${n}" inputmode="decimal" value="${String(i.unit_price).replace('.',',')}" aria-label="Valor"><button type="button" class="cxrm" data-ir="${n}" aria-label="Remover">×</button></div></div>`).join('')||'<p>Adicione o que o cliente fez ou comprou.</p>'}
   <div class="cxadd"><button type="button" class="btn ghost" data-cx="asvc">+ Serviço</button><button type="button" class="btn ghost" data-cx="aprod">+ Produto</button></div></div>
   <div class="card cxtot"><div class="cml"><span>Subtotal</span><b>${brl(T.s)}</b></div><div class="cml"><span>Desconto</span><input class="fi cxpr" id="ccd" inputmode="decimal" value="${T.d?String(T.d).replace('.',','):''}" placeholder="0,00"></div><div class="cml tot"><span>Total</span><b>${brl(T.t)}</b></div></div>
-  ${split.length?`<div class="card cxdiv"><div class="hd2"><h3>Divisão</h3><span>comissão de cada profissional</span></div>${Object.entries(pro).map(([n,v])=>`<div class="cml"><span>${esc(n)} <small>(${split.filter(x=>x.i.barber==n).map(x=>esc(x.i.name)+' '+x.p+'%').join(', ')})</small></span><b>${brl(v)}</b></div>`).join('')}<div class="cml up"><span>Fica para a barbearia</span><b>${brl(r2(T.t-proT))}</b></div><p class="fine">A parte de cada profissional entra no que ele tem a receber nas Comissões.${fc&&fk&&card?' Já desconta a taxa do cartão pela sua regra.':''}</p></div>`:''}
+  ${split.length&&!STF()?`<div class="card cxdiv"><div class="hd2"><h3>Divisão</h3><span>comissão de cada profissional</span></div>${Object.entries(pro).map(([n,v])=>`<div class="cml"><span>${esc(n)} <small>(${split.filter(x=>x.i.barber==n).map(x=>esc(x.i.name)+' '+x.p+'%').join(', ')})</small></span><b>${brl(v)}</b></div>`).join('')}<div class="cml up"><span>Fica para a barbearia</span><b>${brl(r2(T.t-proT))}</b></div><p class="fine">A parte de cada profissional entra no que ele tem a receber nas Comissões.${fc&&fk&&card?' Já desconta a taxa do cartão pela sua regra.':''}</p></div>`:''}
   <div class="card"><div class="hd2"><h3>Forma de pagamento</h3><button type="button" class="lnk" data-cx="split">${CM.split?'Um só pagamento':'Dividir pagamento'}</button></div>
   ${CM.split?CM.pay.map((p,n)=>`<div class="row cxsp">${`<select class="fi" data-spm="${n}">${MK.map(k=>`<option value="${k}" ${p.method==k?'selected':''}>${MT[k]}</option>`).join('')}</select>`}<input class="fi" data-spv="${n}" inputmode="decimal" value="${p.amount?String(p.amount).replace('.',','):''}" placeholder="Valor"><button type="button" class="cxrm" data-spr="${n}" aria-label="Remover">×</button></div>`).join('')+`<button type="button" class="lnk" data-cx="spadd">+ Outra forma</button><p class="fine">${P.rest>0?'Falta '+brl(P.rest):P.rest<0?'Passou '+brl(-P.rest):'Valores batendo com o total.'}</p>`
    :mbtn('one',(CM.pay[0]||{}).method)+(cash?`<div class="row cxtr"><label style="flex:1"><small>Recebi em dinheiro</small><input class="fi" id="ccr" inputmode="decimal" value="${esc(CM.recv)}" placeholder="${String(T.t).replace('.',',')}"></label><div class="cxtroco"><small>Troco</small><b>${brl(troco)}</b></div></div>`:'')}
@@ -2486,7 +2493,7 @@ function readCmd(){const n=wr.querySelector('#ccn');if(n){CM.k.customer=n.value.
   wr.querySelectorAll('[data-ip]').forEach(i=>{CM.items[+i.dataset.ip].unit_price=r2(num(i.value))});
   wr.querySelectorAll('[data-ib]').forEach(i=>{CM.items[+i.dataset.ib].barber=i.value||null});
   wr.querySelectorAll('[data-spm]').forEach(i=>{CM.pay[+i.dataset.spm].method=i.value});wr.querySelectorAll('[data-spv]').forEach(i=>{CM.pay[+i.dataset.spv].amount=r2(num(i.value))})}
-function pickSvc(){const S=svcList(),ns=team(),def=(CM.items.find(i=>i.barber)||{}).barber||(ns.length==1?ns[0]:'');
+function pickSvc(){const S=svcList(),ns=team(),def=(CM.items.find(i=>i.barber)||{}).barber||(STF()?CXSTAFF.barber:'')||(ns.length==1?ns[0]:'');
   sh.innerHTML=`<div><div class="gr"></div><h3>Adicionar serviço</h3><label class="who"><small>Profissional que fez</small><select class="fi" id="psb"><option value="">Sem profissional</option>${ns.map(b=>`<option ${b===def?'selected':''}>${esc(b)}</option>`).join('')}</select></label>
   <div class="cxpick">${S.map((s,n)=>`<button type="button" data-ps="${n}"><b>${esc(s.n)}</b><span>${brl(s.p)}</span></button>`).join('')||'<p>Cadastre os serviços no Perfil.</p>'}</div>
   <details class="cxother"><summary>Outro serviço</summary><div class="row"><input class="fi" id="pon" maxlength="80" placeholder="Nome"><input class="fi" id="pov" inputmode="decimal" placeholder="Valor" style="max-width:110px"></div><button type="button" class="btn ghost" data-ps="o">Adicionar</button></details>
@@ -2496,22 +2503,17 @@ function pickProd(){const L=(PR||[]).filter(p=>p.active!==false);
 async function saveCmd(final){readCmd();const e=wr.querySelector('#cce'),T=cmTotals(),P=payState();e.textContent='';
   if(!CM.items.length){e.textContent='Adicione pelo menos um serviço ou produto.';return false}
   if(final&&!P.ok){e.textContent=CM.split?'A soma das formas de pagamento precisa dar o total.':'Escolha a forma de pagamento.';return false}
-  const row={shop_id:shop.id,customer:CM.k.customer||'Cliente',phone:CM.k.phone,booking_id:CM.k.booking_id||null,day:CM.k.day||td(),discount:T.d,total:T.t,status:final?'fechada':'aberta'};
-  if(final){row.closed_at=new Date().toISOString();row.payments=P.list;row.register_id=REG?REG.id:null}
+  const row={shop_id:shop.id,customer:CM.k.customer||'Cliente',phone:CM.k.phone,booking_id:CM.k.booking_id||null,day:CM.k.day||td(),discount:T.d,total:T.t,status:'aberta'};
   let id=CM.k.id;
   if(id){const {error}=await sb.from('comandas').update(row).eq('id',id);if(error){e.textContent='Não foi possível salvar agora.';return false}}
   else{const {data,error}=await sb.from('comandas').insert(row).select().single();if(error){e.textContent=error.code=='23505'?'Esse agendamento já tem uma comanda.':'Não foi possível salvar agora.';return false}id=data.id;CM.k.id=id}
   if(CM.del.length)await sb.from('comanda_items').delete().in('id',CM.del);
   for(const i of CM.items){const v={shop_id:shop.id,comanda_id:id,kind:i.kind,name:i.name,product_id:i.product_id||null,qty:i.qty,unit_price:i.unit_price,barber:i.barber||null};
     if(i.id){await sb.from('comanda_items').update(v).eq('id',i.id)}else{const {data}=await sb.from('comanda_items').insert(v).select().single();if(data)i.id=data.id}}
-  if(final){
-    // produtos: baixa no estoque como venda (entram em "venda de produtos" e na comissão de produtos, se ligada)
-    for(const i of CM.items.filter(x=>x.kind=='produto'&&x.product_id&&!x.stock_move_id)){const {data}=await sb.from('stock_moves').insert({shop_id:shop.id,product_id:i.product_id,kind:'venda',qty:i.qty,unit_price:r2(i.unit_price*T.f),barber:i.barber||(CM.items.find(x=>x.barber)||{}).barber||null,note:'Comanda '+(CM.k.customer||''),day:row.day}).select().single();
-      if(data)await sb.from('comanda_items').update({stock_move_id:data.id}).eq('id',i.id)}
-    // agendamento: concluído com o valor dos serviços
-    if(row.booking_id){const sv=CM.items.filter(i=>i.kind=='servico'),names=[...new Set(sv.map(i=>i.name))].join(' + ').slice(0,120)||'Atendimento',vs=r2(sv.reduce((a,i)=>a+i.qty*i.unit_price,0)*T.f);
-      const f={status:'concluido',pay_method:pay1({payments:P.list}),paid_amount:vs,paid_at:row.closed_at,svc:names,price:Math.max(vs,0)};await sb.from('bookings').update(f).eq('id',row.booking_id);const b=BK.find(x=>x.id==row.booking_id);if(b)Object.assign(b,f)}
-    try{await loadX()}catch(_){}
+  if(final){const {error}=await sb.from('comandas').update({status:'fechada',closed_at:new Date().toISOString(),payments:P.list,register_id:REG?REG.id:null}).eq('id',id);
+    if(error){e.textContent='Não foi possível finalizar agora.';return false}
+    if(CM.k.booking_id&&typeof BK!='undefined'){const b=BK.find(x=>x.id==CM.k.booking_id);if(b){const sv=CM.items.filter(i=>i.kind=='servico').reduce((a,i)=>a+i.qty*i.unit_price,0);Object.assign(b,{status:'concluido',pay_method:pay1({payments:P.list}),paid_amount:r2(sv*T.f),paid_at:new Date().toISOString()})}}
+    if(!window.CXSTAFF)try{await loadX()}catch(_){}
   }
   return true}
 
@@ -2545,9 +2547,8 @@ async function saveMove(kind){const g=s=>sh.querySelector(s),e=g('#mve'),v=r2(nu
   const row={shop_id:shop.id,register_id:REG.id,kind:kind=='ent'?'entrada':kind=='sai'?'saida':'vale',amount:v,descr:(d||'Vale').slice(0,100),method:m?m.m:'dinheiro'};
   if(kind=='ent'){row.category=g('#mvc').value;row.supply=g('#mvs').checked}
   if(kind=='sai'){row.category=g('#mvc').value;row.next_reg=g('#mvn').checked;row.sangria=g('#mvg').checked;
-    if(!row.next_reg&&!row.sangria){const {data:x,error}=await sb.from('expenses').insert({shop_id:shop.id,day:REG.day,descr:row.descr,category:row.category,amount:v}).select().single();if(error)return e.textContent='Não foi possível lançar agora.';row.expense_id=x.id}}
-  if(kind=='vale'){row.barber=g('#mvb').value;const {data:a,error}=await sb.from('commission_adjustments').insert({shop_id:shop.id,barber:row.barber,kind:'vale',amount:v,note:(d||'Vale lançado no caixa').slice(0,80),day:REG.day}).select().single();
-    if(error)return e.textContent='Não foi possível lançar o vale agora.';row.adjustment_id=a.id}
+}
+  if(kind=='vale')row.barber=g('#mvb').value;
   const {error}=await sb.from('cash_moves').insert(row);if(error)return e.textContent='Não foi possível lançar agora.';
   closeSh();tst(kind=='vale'?'Vale lançado. Já desconta nas comissões.':'Lançado no caixa.');await loadReg();drawReg()}
 function lineSheet(kind,id){
@@ -2555,11 +2556,9 @@ function lineSheet(kind,id){
   const x=MV.find(y=>y.id==id);if(!x)return;
   sh.innerHTML=`<div><div class="gr"></div><h3>${x.kind=='entrada'?'Entrada':x.kind=='saida'?'Saída':'Vale'}: ${brl(x.amount)}</h3><p>${esc(x.descr)}${x.barber?' · '+esc(x.barber):''}<br>${MT[x.method]||''} · ${dt(x.created_at)}</p>
   ${x.expense_id?'<p class="fine">Também está nas despesas do Financeiro. Apagar aqui anula a despesa.</p>':''}${x.adjustment_id?'<p class="fine">Também está nas Comissões. Apagar aqui tira o vale do profissional.</p>':''}
-  <p class="eqerr" id="lse"></p><button type="button" class="btn ghost eqrm" data-cxs="del:${x.id}">Apagar lançamento</button><button type="button" class="btn ghost" data-cxs="x">Fechar</button></div>`;sh.classList.add('on')}
+  <p class="eqerr" id="lse"></p>${STF()?'<p class="fine">Para apagar um lançamento, peça ao dono da barbearia.</p>':`<button type="button" class="btn ghost eqrm" data-cxs="del:${x.id}">Apagar lançamento</button>`}<button type="button" class="btn ghost" data-cxs="x">Fechar</button></div>`;sh.classList.add('on')}
 async function delMove(id,b){const x=MV.find(y=>y.id==id),e=sh.querySelector('#lse');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Toque de novo para apagar';return}
-  if(x.adjustment_id){const {error}=await sb.from('commission_adjustments').delete().eq('id',x.adjustment_id);if(error){e.textContent='Esse vale já entrou num pagamento de comissão fechado e não pode ser apagado.';return}}
-  if(x.expense_id)await sb.from('expenses').update({voided_at:new Date().toISOString(),void_reason:'Saída apagada do caixa'}).eq('id',x.expense_id);
-  const {error}=await sb.from('cash_moves').delete().eq('id',id);if(error){e.textContent='Não foi possível apagar.';return}closeSh();await loadReg();drawReg()}
+  const {error}=await sb.from('cash_moves').delete().eq('id',id);if(error){e.textContent=/comiss/.test(error.message||'')?'Esse vale já entrou num pagamento de comissão fechado e não pode ser apagado.':'Não foi possível apagar.';return}closeSh();await loadReg();drawReg()}
 
 /* ---------- encerrar ---------- */
 function closeSheet(){const T=totals(lines(REG,MV,CMD,bkIn(REG))),hasNext=MV.some(x=>x.next_reg);
@@ -2573,7 +2572,7 @@ function closeSheet(){const T=totals(lines(REG,MV,CMD,bkIn(REG))),hasNext=MV.som
 async function doClose(){const g=s=>sh.querySelector(s),e=g('#cle'),c=g('#clc').value,n=g('#cln')?r2(num(g('#cln').value)):0;
   if(n>0){const {error}=await sb.from('cash_moves').insert({shop_id:shop.id,register_id:REG.id,kind:'saida',amount:n,descr:'Troco para o próximo caixa',method:'dinheiro',next_reg:true});if(error)return e.textContent='Não foi possível separar o troco.'}
   const {error}=await sb.from('cash_registers').update({status:'fechado',closed_at:new Date().toISOString(),counted_cash:c===''?null:r2(num(c)),close_note:g('#clo').value.trim()||null}).eq('id',REG.id);
-  if(error)return e.textContent='Não foi possível encerrar agora.';const id=REG.id;closeSh();tst('Caixa encerrado.');await loadReg();await openHist(id)}
+  if(error)return e.textContent='Não foi possível encerrar agora.';const id=REG.id;closeSh();tst('Caixa encerrado.');await loadReg();if(STF()){VIEW='reg';return drawReg()}await openHist(id)}
 
 /* ---------- histórico ---------- */
 const mon=o=>{const t=new Date(),d=new Date(t.getFullYear(),t.getMonth()+o,1),e=new Date(t.getFullYear(),t.getMonth()+o+1,0);return[key(d),key(e)]};
@@ -2610,9 +2609,9 @@ function printRec(k,l){let p=document.getElementById('cxprint');if(!p){p=documen
   document.documentElement.classList.add('cxprinting');setTimeout(()=>{window.print();setTimeout(()=>document.documentElement.classList.remove('cxprinting'),500)},60)}
 
 /* ---------- abrir / fechar telas ---------- */
-const needX=()=>(!PR||!PR.length)?loadX().catch(()=>{}):0;
+const needX=()=>STF()?sb.from('products').select('*').eq('shop_id',shop.id).eq('active',true).then(r=>{PR=r.data||[]},()=>{}):(!PR||!PR.length)?loadX().catch(()=>{}):0;
 async function openCx(){await Promise.all([loadReg(),window.EQ?EQ.load():0,needX()]);VIEW='reg';drawReg();wr.classList.add('on');document.documentElement.classList.add('cmon');wr.scrollTop=0}
-const closeCx=()=>{wr.classList.remove('on');document.documentElement.classList.remove('cmon');VIEW=null;try{drawFin()}catch(_){};try{drawAg()}catch(_){}};
+const closeCx=()=>{wr.classList.remove('on');document.documentElement.classList.remove('cmon');VIEW=null;if(STF()){try{CXSTAFF.onClose&&CXSTAFF.onClose()}catch(_){}return}try{drawFin()}catch(_){};try{drawAg()}catch(_){}};
 window.openCaixa=openCx;
 window.openComanda=async bk=>{await Promise.all([loadReg(),window.EQ?EQ.load():0,needX()]);const k=bk&&CMD.find(x=>x.booking_id==bk.id&&x.status=='aberta');openCmd(k||null,k?null:bk)};
 
