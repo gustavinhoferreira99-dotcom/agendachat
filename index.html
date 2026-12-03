@@ -1600,8 +1600,8 @@ const I={
  card:'<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/>',
  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
 const ic=(n,c='')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
-const MAIN=[['r','Início','home'],['a','Agenda','cal'],['c','Clientes','users'],['u','Clube','crown']];
-const MORE=[['f','Financeiro','money'],['e','Estoque','box'],['m','Marketing','mega'],['p','Meu perfil','user'],['b','Bônus','gift'],['l','Plano','card']];
+const MAIN=[['r','Início','home'],['a','Agenda','cal'],['cx','Caixa','money'],['c','Clientes','users']];
+const MORE=[['u','Clube','crown'],['f','Financeiro','money'],['e','Estoque','box'],['m','Marketing','mega'],['p','Meu perfil','user'],['b','Bônus','gift'],['l','Plano','card']];
 const go=t=>{const b=document.querySelector('#v-own>.tabs [data-t="'+t+'"]');if(b)b.click();sheet(false);const p=document.getElementById('t-'+t);if(p)p.scrollTop=0};
 let RG=30;
 
@@ -1620,7 +1620,7 @@ document.body.appendChild(sh);
 function sheet(v){sh.classList.toggle('on',v)}
 sh.addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(b)go(b.dataset.rt);else if(e.target===sh)sheet(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')sheet(false)});
-nav.addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(!b)return;b.dataset.rt=='+'?sheet(true):go(b.dataset.rt)});
+nav.addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(!b)return;if(b.dataset.rt=='cx'){window.openCaixa&&openCaixa();return}b.dataset.rt=='+'?sheet(true):go(b.dataset.rt)});
 const mark=()=>{const on=document.querySelector('#v-own>.tabs button.on'),t=on?on.dataset.t:'';nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.rt==t||(b.dataset.rt=='+'&&!MAIN.some(m=>m[0]==t))))};
 document.querySelectorAll('#v-own>.tabs button').forEach(b=>new MutationObserver(mark).observe(b,{attributes:true,attributeFilter:['class']}));mark();
 
@@ -2180,7 +2180,7 @@ window.openComissoes=openCm;
 /* ===== Versão para computador: completa o menu lateral com todas as áreas do painel ===== */
 (()=>{const nav=document.querySelector('#v-own .rdb');if(!nav)return;
   const more=[...document.querySelectorAll('.rdq [data-rt]')],icon=t=>{const b=more.find(x=>x.dataset.rt==t);return b?b.querySelector('svg').outerHTML:''};
-  const have=new Set([...nav.querySelectorAll('[data-rt]')].map(b=>b.dataset.rt)),add=[['f','Financeiro'],['e','Estoque'],['m','Marketing'],['p','Perfil e equipe'],['b','Bônus'],['l','Plano']];
+  const have=new Set([...nav.querySelectorAll('[data-rt]')].map(b=>b.dataset.rt)),add=[['u','Clube'],['f','Financeiro'],['e','Estoque'],['m','Marketing'],['p','Perfil e equipe'],['b','Bônus'],['l','Plano']];
   const hd=document.createElement('div');hd.className='dk dkh';hd.innerHTML='<b></b><small>painel do dono</small>';nav.prepend(hd);
   const name=()=>{hd.querySelector('b').textContent=(typeof shop!=='undefined'&&shop&&shop.name)||document.querySelector('#nm')?.textContent||'Minha barbearia'};name();setInterval(name,3000);
   const sec=t=>{const s=document.createElement('div');s.className='dk dks';s.textContent=t;return s};
@@ -2677,9 +2677,26 @@ const baseFin2=drawFin;drawFin=function(){baseFin2.apply(this,arguments);const e
     h.querySelector('[data-cxgo]').onclick=()=>openCx();h.querySelector('[data-cxnew]').onclick=()=>window.openComanda(null)})};
 })();
 /* menu do computador: atalho do Caixa logo depois de Comissões */
-(()=>{const nav=document.querySelector('#v-own .rdb');if(!nav)return;const c=[...nav.querySelectorAll('.dk')].find(b=>/Comiss/.test(b.textContent));if(!c)return;
+(()=>{const nav=document.querySelector('#v-own .rdb');if(!nav||nav.querySelector('[data-rt="cx"]'))return;const c=[...nav.querySelectorAll('.dk')].find(b=>/Comiss/.test(b.textContent));if(!c)return;
   const b=c.cloneNode(true);b.querySelector('span').textContent='Caixa';b.onclick=()=>{const f=nav.querySelector('[data-rt="f"]');if(f)f.click();setTimeout(()=>window.openCaixa&&openCaixa(),300)};c.after(b)})();
 
+</script>
+<script>
+/* ===== Caixa no Início: status do caixa logo na primeira tela ===== */
+(()=>{const box=()=>document.getElementById('t-r');let busy=0,last=0,REGC=null;
+async function st(){if(typeof shop=='undefined'||!shop||!sb)return null;const {data}=await sb.from('cash_registers').select('id,opened_at,opening_amount').eq('shop_id',shop.id).eq('status','aberto').maybeSingle();return data||null}
+const hm=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+function html(r){return r?`<div class="hd2"><h3>💰 Caixa aberto</h3><span>desde ${hm(r.opened_at)}</span></div><div class="cmbt"><button type="button" class="btn" data-cxh="ver">Ver caixa</button><button type="button" class="btn ghost" data-cxh="cmd">+ Comanda</button></div>`
+  :`<div class="hd2"><h3>💰 Caixa fechado</h3><span>comece o dia por aqui</span></div><p>Abra o caixa com o troco do dia. As comandas finalizadas entram sozinhas.</p><div class="cmbt"><button type="button" class="btn" data-cxh="ver">Abrir caixa</button><button type="button" class="btn ghost" data-cxh="cmd">+ Comanda</button></div>`}
+async function put(force){const el=box();if(!el||busy)return;let c=el.querySelector('.cxhome');if(c&&!force&&Date.now()-last<15000)return;busy=1;
+  try{if((force||Date.now()-last>=15000)&&typeof shop!='undefined'&&shop){REGC=await st();last=Date.now()}}catch(_){}busy=0;c=el.querySelector('.cxhome');
+  if(!c){c=document.createElement('div');c.className='card cxhome cxfc';const tp=el.firstElementChild;if(tp&&tp.children.length>1)tp.insertBefore(c,tp.children[1]);else el.prepend(c)}
+  c.innerHTML=html(REGC)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cxh]');if(!b)return;b.dataset.cxh=='ver'?window.openCaixa&&openCaixa():window.openComanda&&openComanda(null)});
+new MutationObserver(()=>{const el=box();if(el&&!el.querySelector('.cxhome'))put()}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)put(true)});
+const w=document.querySelector('.cxx');if(w)new MutationObserver(()=>{if(!w.classList.contains('on'))put(true)}).observe(w,{attributes:true,attributeFilter:['class']});
+})();
 </script>
 </body>
 </html>
