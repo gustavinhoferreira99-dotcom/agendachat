@@ -736,6 +736,12 @@ html.cmon body{overflow:hidden}
 .stu{padding:12px 14px;border:1px dashed var(--bd);border-radius:12px;font-weight:600;word-break:break-all;margin-bottom:10px}
 .stlink .st2 .btn{margin:0!important;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}.stlink>.btn{margin-top:8px!important}
 .stinst .hd2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.stinst .hd2 h3{margin:0}.stinst .hd2 span{color:var(--mu);font-size:12.5px}
+.stseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px}.stseg button{padding:9px;border-radius:12px;border:1px solid var(--bd);background:transparent;color:var(--tx,inherit);font:600 13.5px inherit;cursor:pointer}.stseg button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 18%,transparent)}
+.strec{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.strec div{padding:10px;border:1px solid var(--bd);border-radius:12px}.strec small{display:block;color:var(--mu);font-size:12px}.strec b{font-size:16px}.strec b.up{color:#22c55e}
+.stdet{margin-top:10px;border-top:1px solid var(--bd);padding-top:8px}.stdet summary{cursor:pointer;font-weight:600;padding:6px 0}
+.stdl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)}.stdl:last-child{border-bottom:0}.stdl small{display:block;color:var(--mu);font-size:12px}.stdl b.up{color:#22c55e}.stdl b.dn{color:#f87171}
+.stpn .hd2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.stpn .hd2 h3{margin:0}.stpn .hd2 span{color:var(--mu);font-size:12.5px}.stpn .st2 .btn{margin:0!important}
+.stcm .hd span{text-transform:none!important}
 
 /* ===== Caixa e comandas ===== */
 .cxx .hd2,.cxfc .hd2,.cxsh .hd2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.cxx .hd2 h3,.cxfc .hd2 h3{margin:0}.cxx .hd2 span,.cxfc .hd2 span{color:var(--mu);font-size:12.5px}
@@ -1066,7 +1072,7 @@ async function pnUi(){const s=$('#pns'),b=$('#pnb'),x=$('#pnx');if(!s)return;b.h
   if(!('serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window)){s.textContent='Este navegador não permite notificações. No Android use o Chrome; no iPhone use o Safari (iOS 16.4 ou mais novo).';return}
   if(Notification.permission==='denied'){s.textContent='As notificações estão bloqueadas neste aparelho. Libere nas configurações do navegador (ou do app instalado) e volte aqui.';return}
   const sub=await pnSub();
-  if(sub&&Notification.permission==='granted'){s.textContent='Notificações ativas neste celular.';const j=sub.toJSON();sb.from('push_subs').upsert({shop_id:shop.id,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ua:navigator.userAgent.slice(0,200)},{onConflict:'endpoint'}).then(()=>{});
+  if(sub&&Notification.permission==='granted'){s.textContent='Notificações ativas neste celular.';const j=sub.toJSON();sb.from('push_subs').upsert({shop_id:shop.id,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ua:navigator.userAgent.slice(0,200),user_id:null,barber:null},{onConflict:'endpoint'}).then(()=>{});
     b.hidden=false;b.textContent='Enviar notificação de teste';b.onclick=async()=>{s.textContent='Enviando teste…';try{const r=await pnPost({action:'test',endpoint:j.endpoint});s.textContent=r.ok?'Teste enviado. Deve chegar em alguns segundos.':'Não foi possível enviar o teste. Desative e ative de novo.'}catch(_){s.textContent='Sem conexão. Tente de novo.'}};
     x.hidden=false;x.textContent='Desativar neste celular';x.onclick=async()=>{try{await sb.from('push_subs').delete().eq('endpoint',j.endpoint);await sub.unsubscribe()}catch(_){}pnUi()};return}
   s.textContent='Desativadas neste celular.';b.hidden=false;b.textContent='Ativar notificações';b.onclick=pnOn}
@@ -1075,7 +1081,7 @@ async function pnOn(){const s=$('#pns');
     s.textContent='Ativando…';const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
     const {key}=await pnPost({action:'key'});let sub=await reg.pushManager.getSubscription();
     if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pnKey(key)});
-    const j=sub.toJSON(),{error}=await sb.from('push_subs').upsert({shop_id:shop.id,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ua:navigator.userAgent.slice(0,200)},{onConflict:'endpoint'});if(error)throw error;
+    const j=sub.toJSON(),{error}=await sb.from('push_subs').upsert({shop_id:shop.id,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ua:navigator.userAgent.slice(0,200),user_id:null,barber:null},{onConflict:'endpoint'});if(error)throw error;
     pnUi()}catch(_){s.textContent='Não foi possível ativar as notificações. Confira a internet e tente de novo.'}}
 function bonus(){const pago=shop.plan=='vitalicio'||(shop.plan=='mensal'&&shop.plan_until&&new Date(shop.plan_until)>new Date()),el=$('#bn');
   const v=shop.plan=='vitalicio';
@@ -2218,7 +2224,7 @@ const genPw=()=>{const c='abcdefghjkmnpqrstuvwxyz23456789';let o='';const r=cryp
 function accessHtml(n){const r=ST[n],p=(r&&r.perms)||{};
   const tg=(k,t,s,on)=>`<label class="eqsw row stg"><span class="nm">${t}<small>${s}</small></span><input type="checkbox" data-stp="${k}" ${on?'checked':''}><span></span></label>`;
   const role=`<div class="strole"><button type="button" data-strl="colaborador" class="${!r||r.role!='lider'?'on':''}"><b>Colaborador</b><small>Vê só a própria agenda</small></button><button type="button" data-strl="lider" class="${r&&r.role=='lider'?'on':''}"><b>Líder</b><small>Vê a agenda de todos</small></button></div>`;
-  const perms=tg('past','Mexer em dias que já passaram','Marcar como concluído ou faltou depois do dia',p.past)+tg('contacts','Ver o telefone dos clientes','Sem isso, o telefone aparece escondido',p.contacts)+tg('caixa','Usar o caixa','Abrir e fechar o caixa, lançar entradas e saídas e fazer comandas',p.caixa);
+  const perms=tg('past','Mexer em dias que já passaram','Marcar como concluído ou faltou depois do dia',p.past)+tg('contacts','Ver o telefone dos clientes','Sem isso, o telefone aparece escondido',p.contacts)+tg('caixa','Usar o caixa','Abrir e fechar o caixa, lançar entradas e saídas e fazer comandas',p.caixa)+tg('comissao','Ver a própria comissão','Quanto vai receber, atendimento por atendimento',p.comissao);
   const head=`<p class="eqsub">Acesso ao app</p><p class="fine">${esc(n)} entra com o próprio e-mail e senha e vê a agenda. Não vê faturamento, despesas, comissões dos outros nem as configurações da barbearia.</p>`;
   const pwf=`<label><small>Senha do colaborador</small><div class="stpwr"><input class="fi" id="stpw" type="text" autocomplete="off" maxlength="72" value="${genPw()}"><button type="button" class="stnv" data-stgen aria-label="Gerar outra senha">↻</button></div></label>`;
   if(!r)return head+`<div class="stbox"><label><small>E-mail de ${esc(n.split(' ')[0])}</small><input class="fi" id="stem" type="email" inputmode="email" autocomplete="off" maxlength="120" placeholder="email@exemplo.com"></label>${pwf}${role}${perms}
@@ -2285,9 +2291,10 @@ function staffPanel(){cfg=ME.shop;try{theme()}catch(_){}
   let v=$('#v-stf');if(!v){v=document.createElement('div');v.className='view';v.id='v-stf';$('#v-own').parentNode.appendChild(v);v.addEventListener('click',sClick);v.addEventListener('change',sChange)}
   rdOn(v)
   const sub=$('#sub');if(sub)sub.textContent='agenda do profissional';SD.d=SD.d||today();show('v-stf');sLoad()}
+const cmR=()=>{const t=new Date(),o=SD.cmo||0,a=new Date(t.getFullYear(),t.getMonth()+o,1),z=new Date(t.getFullYear(),t.getMonth()+o+1,0);return[key(a),key(z)]};
 async function sLoad(){const v=$('#v-stf');v.innerHTML='<div class="card"><p>Carregando…</p></div>';
   const d=SD.d,a=addD(d,-1),z=addD(d,1),m0=d.slice(0,8)+'01',m1=key(new Date(+d.slice(0,4),+d.slice(5,7),0));
-  const [b,k,c]=await Promise.all([sb.rpc('staff_bookings',{p_from:a,p_to:z}),sb.rpc('staff_blocks',{p_from:a,p_to:z}),sb.rpc('staff_commission',{p_from:m0,p_to:m1})]);
+  const [b,k,c]=await Promise.all([sb.rpc('staff_bookings',{p_from:a,p_to:z}),sb.rpc('staff_blocks',{p_from:a,p_to:z}),sb.rpc('staff_commission',{p_from:cmR()[0],p_to:cmR()[1]})]);
   if(b.error){v.innerHTML='<div class="card"><p>Não foi possível carregar a agenda. Puxe para atualizar ou entre de novo.</p></div>';return}
   SD.BK=b.data||[];SD.BL=k.data||[];SD.CM=c.data||null;SD.cx2='';
   if((ME.perms||{}).caixa){shop=ME.shop;window.CXSTAFF={barber:ME.barber,onClose:()=>sLoad()};try{const {data:r}=await sb.from('cash_registers').select('opened_at').eq('shop_id',ME.shop_id).eq('status','aberto').maybeSingle();if(r)SD.cx2=new Date(r.opened_at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}catch(_){}}
@@ -2299,12 +2306,36 @@ function sRow(b){const [t,c]=STT2[b.status]||['',''],ac=b.status=='agendado'||b.
   else if(can&&(b.status=='concluido'||b.status=='faltou'))act='<button data-sa="agendado">Desfazer</button>';
   return `<div class="bk ag" data-id="${b.id}"><div style="flex:1"><b>${b.slot} ${esc(b.name)}</b> <span class="bdg ${c}">${t}</span><br><small>${esc(b.svc)}${ME.role=='lider'?' com '+esc(b.barber):''}, ${brl(b.price)}, ${tel}${b.pay_method?', pago em '+PM2[b.pay_method]:''}</small>${act?`<div class="sa">${act}</div>`:''}</div></div>`}
 function sComm(){const C=SD.CM;if(!C)return '';const st=C.settings||{},k={nao:0,dividir:.5,descontar:1}[st.fee_mode]||0,fc=+st.fee_card||0,g=+C.pct||0,sv=C.svc||{};
-  const r2=x=>Math.round(x*100)/100,its=(C.done||[]).map(b=>{const v=Number(b.paid_amount??b.price)||0,p=sv[b.svc]!=null&&sv[b.svc]!==''?+sv[b.svc]:g,fee=['cartao','credito','debito'].includes(b.pay_method)?v*fc/100*k:0;return r2((v-fee)*p/100)});
-  const s=a=>a.reduce((x,y)=>x+y,0),aj=t=>s((C.adj||[]).filter(x=>x.kind==t).map(x=>+x.amount)),tot=r2(s(its)+aj('bonus')-aj('vale')-aj('desconto'));
-  const d=SD.d,m0=d.slice(0,8)+'01',m1=key(new Date(+d.slice(0,4),+d.slice(5,7),0)),pg=s((C.paid||[]).filter(p=>p.to>=m0&&p.from<=m1).map(p=>+p.amount));
-  const mn=new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{month:'long'});
-  return `<div class="card stcm"><div class="hd"><h3>Minha comissão</h3><span>${mn}</span></div><div class="stn"><div><small>Atendimentos</small><b>${its.length}</b></div><div><small>Comissão</small><b>${brl(s(its))}</b></div><div><small>Vales e descontos</small><b>${brl(aj('vale')+aj('desconto'))}</b></div><div><small>Bônus</small><b>${brl(aj('bonus'))}</b></div></div>
-  <div class="sttot"><span>Total do mês</span><b>${brl(tot)}</b></div>${pg?`<p class="fine">Já recebido neste mês: ${brl(pg)}</p>`:''}</div>`}
+  const r2=x=>Math.round(x*100)/100,PMx={dinheiro:'Dinheiro',pix:'Pix',cartao:'Cartão',credito:'Crédito',debito:'Débito'};
+  const rows=(C.done||[]).map(b=>{const v=Number(b.paid_amount??b.price)||0,p=sv[b.svc]!=null&&sv[b.svc]!==''?+sv[b.svc]:g,fee=['cartao','credito','debito'].includes(b.pay_method)?v*fc/100*k:0;return{b,v,p,c:r2((v-fee)*p/100),fee:r2(fee)}});
+  const s=a=>a.reduce((x,y)=>x+y,0),aj=t=>r2(s((C.adj||[]).filter(x=>x.kind==t).map(x=>+x.amount))),com=r2(s(rows.map(x=>x.c))),tot=r2(com+aj('bonus')-aj('vale')-aj('desconto'));
+  const [m0,m1]=cmR(),pg=r2(s((C.paid||[]).filter(p=>p.to>=m0&&p.from<=m1).map(p=>+p.amount))),rest=r2(tot-pg);
+  const mn=new Date(m0+'T12:00:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase()),dm=d=>String(d).slice(8,10)+'/'+String(d).slice(5,7);
+  const KN={vale:'Vale',bonus:'Bônus',desconto:'Desconto'};
+  return `<div class="card stcm"><div class="hd"><h3>Minha comissão</h3><span>${mn}</span></div>
+  <div class="stseg"><button type="button" data-scm="0" class="${!SD.cmo?'on':''}">Este mês</button><button type="button" data-scm="-1" class="${SD.cmo==-1?'on':''}">Mês passado</button></div>
+  <div class="stn"><div><small>Atendimentos</small><b>${rows.length}</b></div><div><small>Comissão</small><b>${brl(com)}</b></div><div><small>Vales e descontos</small><b>${brl(aj('vale')+aj('desconto'))}</b></div><div><small>Bônus</small><b>${brl(aj('bonus'))}</b></div></div>
+  <div class="sttot"><span>Total do mês</span><b>${brl(tot)}</b></div>
+  <div class="strec"><div><small>Já recebido</small><b>${brl(pg)}</b></div><div><small>${rest>=0?'A receber':'Saldo'}</small><b class="${rest>0?'up':''}">${rest<0?'− ':''}${brl(Math.abs(rest))}</b></div></div>
+  ${rows.length?`<details class="stdet"><summary>Ver atendimento por atendimento</summary>${rows.map(x=>`<div class="stdl"><div><b>${dm(x.b.day)} · ${esc(x.b.svc)}</b><small>${esc(x.b.name||'')} · ${brl(x.v)}${x.b.pay_method?' no '+(PMx[x.b.pay_method]||x.b.pay_method):''} · ${x.p}%${x.fee?' (desconta taxa do cartão)':''}</small></div><b>${brl(x.c)}</b></div>`).join('')}</details>`:'<p class="fine">Nenhum atendimento concluído neste mês ainda.</p>'}
+  ${(C.adj||[]).length?`<details class="stdet"><summary>Vales, bônus e descontos</summary>${C.adj.map(a=>`<div class="stdl"><div><b>${KN[a.kind]||a.kind} · ${dm(a.day)}</b><small>${esc(a.note||'')}</small></div><b class="${a.kind=='bonus'?'up':'dn'}">${a.kind=='bonus'?'':'− '}${brl(a.amount)}</b></div>`).join('')}</details>`:''}
+  <p class="fine">Os valores são calculados pelas regras de comissão da barbearia. O pagamento é feito pelo dono.</p></div>`}
+/* notificações de agendamento no celular do profissional */
+function sPush(){return `<div class="card stpn"><div class="hd2"><h3>🔔 Notificações</h3><span>${ME.role=='lider'?'agendamentos de todos':'seus agendamentos'}</span></div><p id="spns">Verificando…</p><div class="st2"><button type="button" class="btn" id="spnb" hidden></button><button type="button" class="btn ghost" id="spnx" hidden></button></div></div>`}
+async function sPushUi(){const s=$('#spns'),b=$('#spnb'),x=$('#spnx');if(!s)return;b.hidden=x.hidden=true;
+  if(pnIos()&&!pnStd()){s.textContent='No iPhone, as notificações só funcionam com o app instalado na tela inicial. Instale pelo cartão "App no seu celular", abra pelo ícone novo e volte aqui para ativar.';return}
+  if(!('serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window)){s.textContent='Este navegador não permite notificações. No Android use o Chrome; no iPhone use o Safari com o app instalado.';return}
+  if(Notification.permission==='denied'){s.textContent='As notificações estão bloqueadas neste celular. Libere nas configurações do navegador (ou do app instalado) e volte aqui.';return}
+  const sub=await pnSub();let on=false;if(sub&&Notification.permission==='granted'){try{const {data}=await sb.rpc('staff_push_on',{p_endpoint:sub.endpoint});on=!!data}catch(_){}}
+  if(on){const j=sub.toJSON();s.textContent='Ativas neste celular. Você recebe um aviso a cada agendamento novo e cancelamento.';
+    b.hidden=false;b.textContent='Enviar teste';b.onclick=async()=>{s.textContent='Enviando teste…';try{const r=await pnPost({action:'test',endpoint:j.endpoint});s.textContent=r.ok?'Teste enviado. Deve chegar em alguns segundos.':'Não foi possível enviar o teste. Desative e ative de novo.'}catch(_){s.textContent='Sem conexão. Tente de novo.'}};
+    x.hidden=false;x.textContent='Desativar';x.onclick=async()=>{try{await sb.rpc('staff_push_unsub',{p_endpoint:j.endpoint});await sub.unsubscribe()}catch(_){}sPushUi()};return}
+  s.textContent='Desativadas neste celular. Ative para saber na hora quando um cliente marcar ou cancelar.';b.hidden=false;b.textContent='Ativar notificações';
+  b.onclick=async()=>{try{const p=await Notification.requestPermission();if(p!=='granted'){sPushUi();return}s.textContent='Ativando…';
+    const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;const {key:k}=await pnPost({action:'key'});
+    let su=await reg.pushManager.getSubscription();if(!su)su=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pnKey(k)});
+    const j=su.toJSON(),{error}=await sb.rpc('staff_push_sub',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_ua:navigator.userAgent.slice(0,200)});if(error)throw error;sPushUi()}
+    catch(_){s.textContent='Não foi possível ativar agora. Tente de novo.'}}}
 function sDraw(){const v=$('#v-stf'),d=SD.d,lid=ME.role=='lider',ns=lid?String(ME.shop.barbers||'').split(/\n|,/).map(x=>x.trim()).filter(Boolean):[ME.barber],bar=lid?SD.bar:ME.barber;
   const L=SD.BK.filter(b=>b.day==d&&(!bar||b.barber==bar)).sort((a,b)=>a.slot<b.slot?-1:1),BS=SD.BL.filter(k=>k.day==d&&(!bar||!k.barber||k.barber==bar)),av=L.filter(b=>b.status!='cancelado');
   const P=proDay(ME.shop,ME.barber,new Date(d+'T12:00:00').getDay()),hs=[];const o=P?P.o:(ME.shop.open||8)*60,c=P?P.c:(ME.shop.close||20)*60;for(let m=o;m<=c;m+=30)hs.push(hm(m));
@@ -2317,7 +2348,7 @@ function sDraw(){const v=$('#v-stf'),d=SD.d,lid=ME.role=='lider',ns=lid?String(M
   h+=`<div class="card"><div class="hd sthd2"><h3>Agendamentos</h3></div>${L.map(sRow).join('')||'<p>Nada marcado neste dia.</p>'}</div>`;
   if(d>=today())h+=`<details class="card stblk"><summary><b>Bloquear vários horários de uma vez</b><span>almoço, compromisso, folga</span></summary><div class="row" style="margin-top:10px"><label style="flex:1"><small>De</small><select class="fi" id="sbf">${hs.map(t=>`<option>${t}</option>`).join('')}</select></label><label style="flex:1"><small>Até</small><select class="fi" id="sbt">${hs.map((t,i)=>`<option ${i==Math.min(2,hs.length-1)?'selected':''}>${t}</option>`).join('')}</select></label></div>
     <input class="fi" id="sbr" maxlength="80" placeholder="Motivo (opcional)" style="margin-top:8px"><p class="eqerr" id="sbe"></p><button class="btn" data-sbk>Bloquear ${lab(new Date(d+'T12:00:00')).toLowerCase()}${lid&&SD.bar?' para '+esc(SD.bar):''}</button></details>`;
-  h+=sLink()+sInst()+sComm();v.innerHTML=h}
+  h+=sComm()+sPush()+sLink()+sInst();v.innerHTML=h;sPushUi()}
 /* horários do dia, igual à tela do dono: tocar num horário livre bloqueia, tocar num bloqueado libera */
 const mn2=t=>{const [a,b]=String(t).split(':');return +a*60+(+b||0)};
 function sSlots(d,gb){const P=proDay(ME.shop,gb,new Date(d+'T12:00:00').getDay());if(!P)return null;const td=today(),now=new Date(),nm=now.getHours()*60+now.getMinutes(),o=[];
@@ -2348,6 +2379,7 @@ function sInst(){if(standalone())return'';pwaStaff();
 async function sClick(e){const t=e.target.closest('button,a');if(!t)return;
   if(t.dataset.sout!=null){await sb.auth.signOut();location.replace('/?admin');return}
   if(t.dataset.stbar!=null){SD.bar=t.dataset.stbar;return sDraw()}
+  if(t.dataset.scm!=null){SD.cmo=+t.dataset.scm;const r=cmR(),{data}=await sb.rpc('staff_commission',{p_from:r[0],p_to:r[1]});SD.CM=data||null;sDraw();const c=$('.stcm');if(c)c.scrollIntoView({block:'start'});return}
   if(t.dataset.sin!=null){if(typeof dip!='undefined'&&dip){dip.prompt();try{await dip.userChoice}catch(_){}dip=null;if(standalone())sDraw();return}const ios=/iphone|ipad/i.test(navigator.userAgent),m=$('#sinm');if(m)m.textContent=ios?'No iPhone: toque em Compartilhar (o quadrado com a seta) e depois em Adicionar à Tela de Início.':'Abra o menu do navegador (os três pontinhos) e toque em Instalar aplicativo ou Adicionar à tela inicial.';return}
   if(t.dataset.scx!=null){window.openCaixa&&openCaixa();return}
   if(t.dataset.scc!=null){window.openComanda&&openComanda(null);return}
