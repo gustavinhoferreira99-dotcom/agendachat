@@ -2958,5 +2958,16 @@ document.head.appendChild(st);
 })();
 
 </script>
+<script>
+/* ===== Menu lateral/inferior: ao trocar de aba, fecha o caixa, a comanda ou a tela de comissões que estiver aberta por cima ===== */
+(function(){
+document.addEventListener('click',e=>{const b=e.target.closest('#v-own .rdb button,#v-own>.tabs button');if(!b)return;
+  const open=[...document.querySelectorAll('.cmx.on')];if(!open.length)return;
+  open.forEach(w=>w.classList.remove('on'));document.documentElement.classList.remove('cmon');
+  if(window.CXSTAFF&&CXSTAFF.onClose){try{CXSTAFF.onClose()}catch(_){}}},true);
+/* chat: o convite "Instalar o app da barbearia" aparece uma vez só */
+if(typeof instalar=='function'){const i0=instalar;instalar=function(){if(document.querySelector('#msgs .inst'))return;return i0.apply(this,arguments)}}
+})();
+</script>
 </body>
 </html>
