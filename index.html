@@ -2209,7 +2209,7 @@ async function fechSave(b){const f=fechRows(FO),st=ST(),sel=[...sh.querySelector
   sh.innerHTML=`<div><div class="gr"></div><h3>${done.length} pagamento${done.length==1?'':'s'} registrado${done.length==1?'':'s'}</h3><p class="fine">Mande o extrato para cada profissional ou abra o recibo para imprimir.</p>${done.map(p=>`<div class="cfok"><div><b>${esc(p.barber)}</b><small style="display:block;color:var(--mu)">${brl(p.amount)} · ${esc(p.method||'')}</small></div><button type="button" class="btn ghost" data-cmrc="${p.id}">Recibo</button><button type="button" class="btn" data-cmwa="${p.id}">WhatsApp</button></div>`).join('')}<button type="button" class="btn ghost" data-cmc>Concluir</button></div>`;sh.classList.add('on')}
 async function setCyc(k){try{await EQ.setSet({...ST(),pay_cycle:k})}catch(_){}FO=0;draw();fechSheet()}
 
-async function openCm(n){await Promise.all([loadAJ(),window.EQ?EQ.load():0]);if(n)F.bar=n;draw();wr.scrollTop=0}
+async function openCm(n){if(window.agDirty)agDirty();await Promise.all([load().catch(()=>0),loadX().catch(()=>0),loadAJ(),window.EQ?EQ.load():0]);if(n)F.bar=n;draw();wr.scrollTop=0}
 const closeCm=()=>{wr.classList.remove('on');document.documentElement.classList.remove('cmon');try{drawFin()}catch(_){}};
 
 /* lançamento de vale, bônus ou desconto */
@@ -2728,7 +2728,7 @@ function closeSheet(){const T=totals(lines(REG,MV,CMD,bkIn(REG))),hasNext=MV.som
   <p class="eqerr" id="cle"></p><button type="button" class="btn" data-cxs="close">Encerrar caixa</button><button type="button" class="btn ghost" data-cxs="x">Voltar</button></div>`;sh.classList.add('on');sh._cash=T.cash;
   sh.querySelector('#clc').oninput=ev=>{const v=num(ev.target.value),d=r2(v-T.cash),o=sh.querySelector('#cld');o.className='cxdif '+(ev.target.value===''?'':d==0?'ok':d>0?'up':'dn');o.textContent=ev.target.value===''?'':d==0?'Bateu certinho.':d>0?'Sobrou '+brl(d):'Faltou '+brl(-d)}}
 async function doClose(){const g=s=>sh.querySelector(s),e=g('#cle'),c=g('#clc').value,n=g('#cln')?r2(num(g('#cln').value)):0;
-  if(n>0){const {error}=await sb.from('cash_moves').insert({shop_id:shop.id,register_id:REG.id,kind:'saida',amount:n,descr:'Troco para o próximo caixa',method:'dinheiro',next_reg:true});if(error)return e.textContent='Não foi possível separar o troco.'}
+  if(n>0&&!MV.some(x=>x.next_reg&&x.register_id==REG.id)){const {data:tm,error}=await sb.from('cash_moves').insert({shop_id:shop.id,register_id:REG.id,kind:'saida',amount:n,descr:'Troco para o próximo caixa',method:'dinheiro',next_reg:true}).select().single();if(error)return e.textContent='Não foi possível separar o troco.';MV.push(tm||{register_id:REG.id,next_reg:true,amount:n});const fi=g('#cln');if(fi){fi.disabled=true;fi.closest('label').querySelector('small').textContent='Troco separado: '+brl(n)}}
   const {error}=await sb.from('cash_registers').update({status:'fechado',closed_at:new Date().toISOString(),counted_cash:c===''?null:r2(num(c)),close_note:g('#clo').value.trim()||null}).eq('id',REG.id);
   if(error)return e.textContent='Não foi possível encerrar agora.';const id=REG.id;closeSh();tst('Caixa encerrado.');await loadReg();if(STF()){VIEW='reg';return drawReg()}await openHist(id)}
 
@@ -3005,6 +3005,8 @@ sb.from=function(t){const q=f0(t);['insert','update','upsert','delete'].forEach(
 const r0=sb.rpc.bind(sb);sb.rpc=function(){if(!/^(staff_bookings|staff_blocks|staff_commission|staff_push_on|my_staff)$/.test(arguments[0]))dirty();return r0.apply(null,arguments)};
 /* volta para o app depois de um tempo: busca de novo */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')dirty()});
+/* telas de dinheiro (Financeiro) sempre buscam os números atualizados ao entrar */
+document.addEventListener('click',e=>{if(e.target.closest('[data-t="f"],[data-rt="f"]'))dirty()},true);
 if(typeof load=='function'){const L0=load;
   load=function(){if(Date.now()-LT<FRESH&&typeof BK!='undefined'&&BK)return Promise.resolve(true);
     if(LP)return LP;LP=L0.apply(this,arguments).then(ok=>{if(ok)LT=Date.now();LP=null;return ok},e=>{LP=null;throw e});return LP}}
