@@ -2210,7 +2210,7 @@ const tst=t=>{let e=document.getElementById('sttoast');if(!e){e=document.createE
 const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),blkFull=k=>k.from_slot=='00:00'&&k.to_slot=='23:59';
 try{AUTHERR['User is banned']='Seu acesso foi desativado pelo dono da barbearia.'}catch(_){}
 let ST={};               // dono: acessos da equipe {nome: linha de shop_staff}
-let ME=null,SD={d:'',bar:'',BK:[],BL:[],CM:null,sel:null,cx:''}; // profissional
+let ME=null,SD={d:'',bar:undefined,BK:[],BL:[],CM:null,sel:null,cx:''}; // profissional
 
 /* ---------- DONO: acessos ---------- */
 async function loadST(){if(!shop)return;try{const {data}=await sb.from('shop_staff').select('*').eq('shop_id',shop.id);ST={};(data||[]).forEach(r=>ST[r.barber]=r)}catch(_){ST={}}}
@@ -2223,7 +2223,7 @@ const genPw=()=>{const c='abcdefghjkmnpqrstuvwxyz23456789';let o='';const r=cryp
 
 function accessHtml(n){const r=ST[n],p=(r&&r.perms)||{};
   const tg=(k,t,s,on)=>`<label class="eqsw row stg"><span class="nm">${t}<small>${s}</small></span><input type="checkbox" data-stp="${k}" ${on?'checked':''}><span></span></label>`;
-  const role=`<div class="strole"><button type="button" data-strl="colaborador" class="${!r||r.role!='lider'?'on':''}"><b>Colaborador</b><small>Vê só a própria agenda</small></button><button type="button" data-strl="lider" class="${r&&r.role=='lider'?'on':''}"><b>Líder</b><small>Vê a agenda de todos</small></button></div>`;
+  const role=`<div class="strole"><button type="button" data-strl="colaborador" class="${!r||r.role!='lider'?'on':''}"><b>Colaborador</b><small>Vê a agenda de todos, mexe só na sua</small></button><button type="button" data-strl="lider" class="${r&&r.role=='lider'?'on':''}"><b>Líder</b><small>Mexe na agenda de todos</small></button></div>`;
   const perms=tg('past','Mexer em dias que já passaram','Marcar como concluído ou faltou depois do dia',p.past)+tg('contacts','Ver o telefone dos clientes','Sem isso, o telefone aparece escondido',p.contacts)+tg('caixa','Usar o caixa','Abrir e fechar o caixa, lançar entradas e saídas e fazer comandas',p.caixa)+tg('comissao','Ver a própria comissão','Quanto vai receber, atendimento por atendimento',p.comissao);
   const head=`<p class="eqsub">Acesso ao app</p><p class="fine">${esc(n)} entra com o próprio e-mail e senha e vê a agenda. Não vê faturamento, despesas, comissões dos outros nem as configurações da barbearia.</p>`;
   const pwf=`<label><small>Senha do colaborador</small><div class="stpwr"><input class="fi" id="stpw" type="text" autocomplete="off" maxlength="72" value="${genPw()}"><button type="button" class="stnv" data-stgen aria-label="Gerar outra senha">↻</button></div></label>`;
@@ -2299,12 +2299,12 @@ async function sLoad(){const v=$('#v-stf');v.innerHTML='<div class="card"><p>Car
   SD.BK=b.data||[];SD.BL=k.data||[];SD.CM=c.data||null;SD.cx2='';
   if((ME.perms||{}).caixa){shop=ME.shop;window.CXSTAFF={barber:ME.barber,onClose:()=>sLoad()};try{const {data:r}=await sb.from('cash_registers').select('opened_at').eq('shop_id',ME.shop_id).eq('status','aberto').maybeSingle();if(r)SD.cx2=new Date(r.opened_at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}catch(_){}}
   sDraw()}
-function sRow(b){const [t,c]=STT2[b.status]||['',''],ac=b.status=='agendado'||b.status=='confirmado',past=b.day<today(),can=!past||(ME.perms||{}).past;
+function sRow(b){const [t,c]=STT2[b.status]||['',''],ac=b.status=='agendado'||b.status=='confirmado',past=b.day<today(),mine=ME.role=='lider'||b.barber==ME.barber,can=mine&&(!past||(ME.perms||{}).past);
   const tel=b.phone?esc(b.phone):'<i>telefone escondido</i>',f=b.name.split(' ')[0],wa=b.phone?'55'+b.phone.replace(/\D/g,'').replace(/^55/,''):'';
   let act='';if(can&&ac){act=SD.sel==b.id?`<div class="stpay"><span>Recebeu como?</span>${Object.entries(PM2).map(([k,l])=>`<button data-sp="${k}">${l}</button>`).join('')}<button data-sx>Voltar</button></div>`
     :`${b.status=='agendado'?'<button data-sa="confirmado">Confirmar</button>':''}<button data-sc>Concluir</button><button data-sa="faltou">Faltou</button><button data-sa="cancelado" class="${SD.cx==b.id?'sure':''}">${SD.cx==b.id?'Toque de novo para cancelar':'Cancelar'}</button>${wa&&!past?`<a class="wa2" target="_blank" href="https://wa.me/${wa}?text=${encodeURIComponent(`Olá, ${f}! Aqui é da ${ME.shop.name}. Passando para confirmar seu horário às ${b.slot} (${b.svc}). Pode confirmar?`)}">WhatsApp</a>`:''}`}
   else if(can&&(b.status=='concluido'||b.status=='faltou'))act='<button data-sa="agendado">Desfazer</button>';
-  return `<div class="bk ag" data-id="${b.id}"><div style="flex:1"><b>${b.slot} ${esc(b.name)}</b> <span class="bdg ${c}">${t}</span><br><small>${esc(b.svc)}${ME.role=='lider'?' com '+esc(b.barber):''}, ${brl(b.price)}, ${tel}${b.pay_method?', pago em '+PM2[b.pay_method]:''}</small>${act?`<div class="sa">${act}</div>`:''}</div></div>`}
+  return `<div class="bk ag" data-id="${b.id}"><div style="flex:1"><b>${b.slot} ${esc(b.name)}</b> <span class="bdg ${c}">${t}</span><br><small>${esc(b.svc)}${b.barber!=ME.barber||ME.role=='lider'?' com '+esc(b.barber):''}, ${brl(b.price)}, ${tel}${b.pay_method?', pago em '+PM2[b.pay_method]:''}</small>${act?`<div class="sa">${act}</div>`:''}</div></div>`}
 function sComm(){const C=SD.CM;if(!C)return '';const st=C.settings||{},k={nao:0,dividir:.5,descontar:1}[st.fee_mode]||0,fc=+st.fee_card||0,g=+C.pct||0,sv=C.svc||{};
   const r2=x=>Math.round(x*100)/100,PMx={dinheiro:'Dinheiro',pix:'Pix',cartao:'Cartão',credito:'Crédito',debito:'Débito'};
   const rows=(C.done||[]).map(b=>{const v=Number(b.paid_amount??b.price)||0,p=sv[b.svc]!=null&&sv[b.svc]!==''?+sv[b.svc]:g,fee=['cartao','credito','debito'].includes(b.pay_method)?v*fc/100*k:0;return{b,v,p,c:r2((v-fee)*p/100),fee:r2(fee)}});
@@ -2336,17 +2336,17 @@ async function sPushUi(){const s=$('#spns'),b=$('#spnb'),x=$('#spnx');if(!s)retu
     let su=await reg.pushManager.getSubscription();if(!su)su=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pnKey(k)});
     const j=su.toJSON(),{error}=await sb.rpc('staff_push_sub',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_ua:navigator.userAgent.slice(0,200)});if(error)throw error;sPushUi()}
     catch(_){s.textContent='Não foi possível ativar agora. Tente de novo.'}}}
-function sDraw(){const v=$('#v-stf'),d=SD.d,lid=ME.role=='lider',ns=lid?String(ME.shop.barbers||'').split(/\n|,/).map(x=>x.trim()).filter(Boolean):[ME.barber],bar=lid?SD.bar:ME.barber;
+function sDraw(){const v=$('#v-stf'),d=SD.d,lid=ME.role=='lider',ns=String(ME.shop.barbers||'').split(/\n|,/).map(x=>x.trim()).filter(Boolean);if(SD.bar===undefined)SD.bar=lid?'':ME.barber;const bar=SD.bar,own=lid||bar==ME.barber;
   const L=SD.BK.filter(b=>b.day==d&&(!bar||b.barber==bar)).sort((a,b)=>a.slot<b.slot?-1:1),BS=SD.BL.filter(k=>k.day==d&&(!bar||!k.barber||k.barber==bar)),av=L.filter(b=>b.status!='cancelado');
   const P=proDay(ME.shop,ME.barber,new Date(d+'T12:00:00').getDay()),hs=[];const o=P?P.o:(ME.shop.open||8)*60,c=P?P.c:(ME.shop.close||20)*60;for(let m=o;m<=c;m+=30)hs.push(hm(m));
-  let h=`<div class="card sthd"><div class="stme"><span class="eqav stmeav">${(()=>{const ph=(ME.shop.barber_photos||{})[ME.barber];return ph?`<img src="${esc(ph)}" alt="">`:esc(ME.barber.charAt(0).toUpperCase())})()}</span><div><small>${esc(ME.shop.name)}</small><b>Olá, ${esc(ME.barber.split(' ')[0])}</b><span>${lid?'Líder · vê a agenda de todos':'Sua agenda'}</span></div></div></div>`;
-  if(lid&&ns.length>1)h+=`<div class="card stsw"><div class="hd"><h3>Agenda de</h3><span>Toque para trocar</span></div><div class="stavs">${avS('',!SD.bar,'Todos')}${ns.map(n=>avS(n,SD.bar===n)).join('')}</div></div>`;
+  let h=`<div class="card sthd"><div class="stme"><span class="eqav stmeav">${(()=>{const ph=(ME.shop.barber_photos||{})[ME.barber];return ph?`<img src="${esc(ph)}" alt="">`:esc(ME.barber.charAt(0).toUpperCase())})()}</span><div><small>${esc(ME.shop.name)}</small><b>Olá, ${esc(ME.barber.split(' ')[0])}</b><span>${lid?'Líder · mexe na agenda de todos':'Vê a agenda de toda a equipe'}</span></div></div></div>`;
+  if(ns.length>1)h+=`<div class="card stsw"><div class="hd"><h3>Agenda de</h3><span>Toque para ver a de outro profissional</span></div><div class="stavs">${avS('',!SD.bar,'Todos')}${ns.map(n=>avS(n,SD.bar===n,n==ME.barber?'Você':n)).join('')}</div>${own?'':'<p class="fine" style="margin:8px 0 0">Você está vendo a agenda de outro profissional. Para marcar ou bloquear horários dele, fale com o dono ou o líder.</p>'}</div>`;
   h+=`<div class="card"><div class="row"><b style="font-size:16px">${lab(new Date(d+'T12:00:00'))}</b><span style="margin-left:auto"><button class="stnv" data-sn="-1" aria-label="Dia anterior">‹</button><button class="stnv" data-sn="0">Hoje</button><button class="stnv" data-sn="1" aria-label="Próximo dia">›</button></span></div>
     <p style="margin:6px 0 0">${av.length} agendamento(s)${av.length?', '+brl(av.reduce((a,b)=>a+Number(b.price),0)):''}</p></div>`;
   if((ME.perms||{}).caixa)h+=`<div class="card cxfc stcx"><div class="hd2"><h3>💰 Caixa</h3><span>${SD.cx2?'aberto desde '+SD.cx2:'fechado'}</span></div><div class="cmbt"><button type="button" class="btn" data-scx>${SD.cx2?'Ver caixa':'Abrir caixa'}</button><button type="button" class="btn ghost" data-scc>+ Comanda</button></div></div>`;
-  h+=sGrid(d,lid?(SD.bar||ME.barber):ME.barber);
+  h+=sGrid(d,SD.bar||ME.barber);
   h+=`<div class="card"><div class="hd sthd2"><h3>Agendamentos</h3></div>${L.map(sRow).join('')||'<p>Nada marcado neste dia.</p>'}</div>`;
-  if(d>=today())h+=`<details class="card stblk"><summary><b>Bloquear vários horários de uma vez</b><span>almoço, compromisso, folga</span></summary><div class="row" style="margin-top:10px"><label style="flex:1"><small>De</small><select class="fi" id="sbf">${hs.map(t=>`<option>${t}</option>`).join('')}</select></label><label style="flex:1"><small>Até</small><select class="fi" id="sbt">${hs.map((t,i)=>`<option ${i==Math.min(2,hs.length-1)?'selected':''}>${t}</option>`).join('')}</select></label></div>
+  if(d>=today()&&own)h+=`<details class="card stblk"><summary><b>Bloquear vários horários de uma vez</b><span>almoço, compromisso, folga</span></summary><div class="row" style="margin-top:10px"><label style="flex:1"><small>De</small><select class="fi" id="sbf">${hs.map(t=>`<option>${t}</option>`).join('')}</select></label><label style="flex:1"><small>Até</small><select class="fi" id="sbt">${hs.map((t,i)=>`<option ${i==Math.min(2,hs.length-1)?'selected':''}>${t}</option>`).join('')}</select></label></div>
     <input class="fi" id="sbr" maxlength="80" placeholder="Motivo (opcional)" style="margin-top:8px"><p class="eqerr" id="sbe"></p><button class="btn" data-sbk>Bloquear ${lab(new Date(d+'T12:00:00')).toLowerCase()}${lid&&SD.bar?' para '+esc(SD.bar):''}</button></details>`;
   h+=sComm()+sPush()+sLink()+sInst();v.innerHTML=h;sPushUi()}
 /* horários do dia, igual à tela do dono: tocar num horário livre bloqueia, tocar num bloqueado libera */
@@ -2361,7 +2361,7 @@ function sGrid(d,gb){const S=sSlots(d,gb),who=gb==ME.barber?'Seus horários':'Ho
   if(!S)return `<div class="card rdts"><div class="hd"><h3>${who}</h3></div><p>Sem atendimento neste dia.</p></div>`;
   const ch=s=>{let c='s-ok',sub='livre';if(s.b){c='s-bk';sub=esc(String(s.b.name).split(' ')[0])}else if(s.k){c='s-bl';sub='bloqueado'}else if(s.lunch){c='s-ln';sub='almoço'}
     return `<button data-sgt="${s.t}" data-sgb="${esc(gb)}" class="${c}${s.past?' s-ps':''}" ${s.past?'disabled':''} aria-label="${s.t} ${sub}"><b>${s.t}</b><small>${sub}</small></button>`};
-  return `<div class="card rdts"><div class="hd"><h3>${who}</h3><span>${d<today()?'Dia que já passou':'Toque num horário para bloquear'}</span></div><div class="gr">${S.map(ch).join('')}</div>
+  return `<div class="card rdts"><div class="hd"><h3>${who}</h3><span>${d<today()?'Dia que já passou':(ME.role=='lider'||gb==ME.barber)?'Toque num horário para bloquear':'Só para consultar'}</span></div><div class="gr">${S.map(ch).join('')}</div>
   <div class="rdlg"><span><span class="dt d-ok"></span>livre</span><span><span class="dt d-bk"></span>agendado</span><span><span class="dt d-bl"></span>bloqueado</span></div></div>`}
 /* link de agendamento da barbearia, para o profissional divulgar */
 const sUrl=()=>location.origin+location.pathname+'?s='+ME.shop.slug;
@@ -2387,6 +2387,7 @@ async function sClick(e){const t=e.target.closest('button,a');if(!t)return;
   if(t.dataset.sls!=null){try{await navigator.share({title:ME.shop.name,text:'Agende seu horário na '+ME.shop.name,url:sUrl()})}catch(_){}return}
   if(t.dataset.sgt){const gb=t.dataset.sgb,s=(sSlots(SD.d,gb)||[]).find(x=>x.t==t.dataset.sgt);if(!s||s.past||t.disabled)return;
     if(s.b){tst(s.t+': '+s.b.name+' ('+s.b.svc+')');return}
+    if(ME.role!='lider'&&gb!=ME.barber){tst(s.k?s.t+': bloqueado':'Só o dono ou o líder pode bloquear horários de outro profissional.');return}
     t.disabled=true;
     if(s.k){if(!s.k.barber||s.k.barber=='*'||(ME.role!='lider'&&s.k.barber!=ME.barber)){t.disabled=false;tst('Esse bloqueio foi feito pelo dono da barbearia.');return}
       const {error}=await sb.rpc('staff_del_block',{p_id:s.k.id});if(error){t.disabled=false;tst('Não foi possível liberar.');return}tst(s.t+' liberado.');return sLoad()}
