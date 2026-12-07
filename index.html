@@ -1110,7 +1110,7 @@ async function confirmBooking(v){
   ask([{t:'Cancelar este horário',v:2},{t:'Novo agendamento',v:1}],v=>v==2?cancelMine(tk):start())}
 let dip=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(document.querySelector('#v-chat.on')&&!document.querySelector('.inst'))instalar()});
-function pwa(){const u=location.href,ic=cfg.logo_url||'',m={name:cfg.name,short_name:cfg.name.slice(0,12),start_url:u,scope:location.origin+location.pathname,display:'standalone',background_color:'#ffffff',theme_color:cfg.color,icons:ic?[{src:ic,sizes:'256x256',type:'image/png'},{src:ic,sizes:'512x512',type:'image/png'}]:[]};
+function pwa(){const u=location.href,ic=cfg.logo_url||'',m={name:cfg.name,short_name:cfg.name.slice(0,12),start_url:u,scope:location.origin+location.pathname,display:'standalone',background_color:'#ffffff',theme_color:cfg.color,icons:(ic?[{src:ic,sizes:'256x256',type:'image/png'},{src:ic,sizes:'512x512',type:'image/png'}]:[]).concat([{src:location.origin+'/prospeccao/icon-192.png',sizes:'192x192',type:'image/png'},{src:location.origin+'/prospeccao/icon-512.png',sizes:'512x512',type:'image/png'}])};
   const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(l);
   if(ic){const a=document.createElement('link');a.rel='apple-touch-icon';a.href=ic;document.head.appendChild(a)}
   document.title=cfg.name;[['apple-mobile-web-app-capable','yes'],['apple-mobile-web-app-title',cfg.name],['theme-color',cfg.color]].forEach(([n,c])=>{const t=document.createElement('meta');t.name=n;t.content=c;document.head.appendChild(t)})}
@@ -1141,7 +1141,7 @@ function bonus(){const pago=shop.plan=='vitalicio'||(shop.plan=='mensal'&&shop.p
   const li=a=>'<ul style="list-style:none;margin:10px 0 14px;padding:0">'+a.map(x=>`<li style="padding:4px 0 4px 24px;position:relative"><span style="position:absolute;left:0;color:#1fa855;font-weight:700">✓</span>${x}</li>`).join('')+'</ul>';
   if(!pago){el.innerHTML='<h3>🔒 Bônus para assinantes</h3><p>Assine o plano e libere na hora, aqui no painel:</p>'+li(['Artes prontas para o Instagram, com o nome e o logo da sua barbearia','Mensagens de WhatsApp prontas para encher a agenda','Kit do balcão (placa, adesivo e cartão com QR code) e plano de 7 dias de conteúdo','Mais 12 bônus: roteiros de Reels, legendas, guia do Google, cardápio, fidelidade, controle financeiro e muito mais'])+'<button class="btn" id="bnp">Ver planos</button>';$('#bnp').onclick=()=>document.querySelector('.tabs [data-t=l]').click();return}
   el.innerHTML='<h3>🎁 Seus bônus estão liberados</h3><p>Tudo liberado no seu plano.</p>'+li(['20 artes para Instagram com a sua marca','Kit do balcão: placa, adesivo e cartão com QR code','12 mensagens de WhatsApp prontas','Plano de 7 dias de conteúdo','Roteiros de Reels, legendas e hashtags, bio e destaques','Guia do Google Meu Negócio','Cardápio de serviços, combos, fidelidade e script contra faltas','Controle financeiro, calculadora de preço, checklist e calendário do ano'])+'<button class="btn" id="bno">Abrir meus bônus</button>';$('#bno').onclick=()=>{location.href='/bonus/'}}
-function pwaOwner(){if(pwaOwner.done)return;pwaOwner.done=1;const ic=shop.logo_url||'',u=location.origin+location.pathname+'?admin',m={id:location.pathname+'?admin',name:'Painel '+shop.name,short_name:('Painel '+shop.name).slice(0,12),start_url:u,scope:location.origin+location.pathname,display:'standalone',background_color:'#ffffff',theme_color:shop.color||'#a4262c',icons:ic?[{src:ic,sizes:'256x256',type:'image/png'},{src:ic,sizes:'512x512',type:'image/png'}]:[]};
+function pwaOwner(){if(pwaOwner.done)return;pwaOwner.done=1;const ic=shop.logo_url||'',u=location.origin+location.pathname+'?admin',m={id:location.pathname+'?admin',name:'Painel '+shop.name,short_name:('Painel '+shop.name).slice(0,12),start_url:u,scope:location.origin+location.pathname,display:'standalone',background_color:'#ffffff',theme_color:shop.color||'#a4262c',icons:(ic?[{src:ic,sizes:'256x256',type:'image/png'},{src:ic,sizes:'512x512',type:'image/png'}]:[]).concat([{src:location.origin+'/prospeccao/icon-192.png',sizes:'192x192',type:'image/png'},{src:location.origin+'/prospeccao/icon-512.png',sizes:'512x512',type:'image/png'}])};
   document.querySelectorAll('link[rel=manifest]').forEach(x=>x.remove());
   const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(l);
   if(ic){const a=document.createElement('link');a.rel='apple-touch-icon';a.href=ic;document.head.appendChild(a)}
@@ -2424,17 +2424,18 @@ function sLink(){const u=sUrl(),txt=`Agende seu horário comigo na ${ME.shop.nam
   <div class="st2"><button class="btn" data-slc>Copiar link</button><a class="btn ghost" target="_blank" href="https://wa.me/?text=${encodeURIComponent(txt)}">Enviar pelo WhatsApp</a></div>${navigator.share?'<button class="btn ghost" data-sls>Compartilhar</button>':''}</div>`}
 /* instalar o app no celular do profissional (abre direto na agenda dele) */
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-function pwaStaff(){if(pwaStaff.done)return;pwaStaff.done=1;const sp=ME.shop,ic=sp.logo_url||'',u=location.origin+location.pathname+'?admin',nm='Agenda '+sp.name,m={id:location.pathname+'?admin',name:nm,short_name:nm.slice(0,12),start_url:u,scope:location.origin+location.pathname,display:'standalone',background_color:'#ffffff',theme_color:sp.color||'#a4262c',icons:ic?[{src:ic,sizes:'256x256',type:'image/png'},{src:ic,sizes:'512x512',type:'image/png'}]:[]};
+function pwaStaff(){if(pwaStaff.done)return;pwaStaff.done=1;const sp=ME.shop,ic=sp.logo_url||'',u=location.origin+location.pathname+'?admin',nm='Agenda '+sp.name,m={id:location.pathname+'?admin',name:nm,short_name:nm.slice(0,12),start_url:u,scope:location.origin+location.pathname,display:'standalone',background_color:'#ffffff',theme_color:sp.color||'#a4262c',icons:(ic?[{src:ic,sizes:'256x256',type:'image/png'},{src:ic,sizes:'512x512',type:'image/png'}]:[]).concat([{src:location.origin+'/prospeccao/icon-192.png',sizes:'192x192',type:'image/png'},{src:location.origin+'/prospeccao/icon-512.png',sizes:'512x512',type:'image/png'}])};
   document.querySelectorAll('link[rel=manifest]').forEach(x=>x.remove());const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(l);
   if(ic){const a=document.createElement('link');a.rel='apple-touch-icon';a.href=ic;document.head.appendChild(a)}
   [['apple-mobile-web-app-capable','yes'],['apple-mobile-web-app-title',nm.slice(0,14)]].forEach(([n,c])=>{const t=document.createElement('meta');t.name=n;t.content=c;document.head.appendChild(t)})}
 function sInst(){if(standalone())return'';pwaStaff();
-  return `<div class="card stinst"><div class="hd2"><h3>📲 App no seu celular</h3><span>abre direto na sua agenda</span></div><p>Instale e abra a agenda com um toque, como um aplicativo, sem precisar entrar pelo navegador.</p><button type="button" class="btn" data-sin>Instalar o aplicativo</button><p class="fine" id="sinm"></p></div>`}
+  const dk=window.instDesk&&instDesk();
+  return `<div class="card stinst"><div class="hd2"><h3>${dk?'💻 App no seu computador':'📲 App no seu celular'}</h3><span>abre direto na sua agenda</span></div><p>${dk?'Instale a agenda no notebook ou no computador: ela abre numa janela própria, com ícone na área de trabalho, sem precisar abrir o navegador.':'Instale e abra a agenda com um toque, como um aplicativo, sem precisar entrar pelo navegador.'}</p><button type="button" class="btn" data-sin>Instalar o aplicativo</button><p class="fine" id="sinm"></p></div>`}
 async function sClick(e){const t=e.target.closest('button,a');if(!t)return;
   if(t.dataset.sout!=null){await sb.auth.signOut();location.replace('/?admin');return}
   if(t.dataset.stbar!=null){SD.bar=t.dataset.stbar;return sDraw()}
   if(t.dataset.scm!=null){SD.cmo=+t.dataset.scm;const r=cmR(),{data}=await sb.rpc('staff_commission',{p_from:r[0],p_to:r[1]});SD.CM=data||null;sDraw();const c=$('.stcm');if(c)c.scrollIntoView({block:'start'});return}
-  if(t.dataset.sin!=null){if(typeof dip!='undefined'&&dip){dip.prompt();try{await dip.userChoice}catch(_){}dip=null;if(standalone())sDraw();return}const ios=/iphone|ipad/i.test(navigator.userAgent),m=$('#sinm');if(m)m.textContent=ios?'No iPhone: toque em Compartilhar (o quadrado com a seta) e depois em Adicionar à Tela de Início.':'Abra o menu do navegador (os três pontinhos) e toque em Instalar aplicativo ou Adicionar à tela inicial.';return}
+  if(t.dataset.sin!=null){if(typeof dip!='undefined'&&dip){dip.prompt();try{await dip.userChoice}catch(_){}dip=null;if(standalone())sDraw();return}const ios=/iphone|ipad/i.test(navigator.userAgent),m=$('#sinm');if(window.instDesk&&instDesk()){if(m)m.textContent=instDeskHelp();return}if(m)m.textContent=ios?'No iPhone: toque em Compartilhar (o quadrado com a seta) e depois em Adicionar à Tela de Início.':'Abra o menu do navegador (os três pontinhos) e toque em Instalar aplicativo ou Adicionar à tela inicial.';return}
   if(t.dataset.snew!=null){const pb=SD.bar||ME.barber;window.open(sUrl()+'&p='+encodeURIComponent(pb),'_blank','noopener');return}
   if(t.dataset.scx!=null){window.openCaixa&&openCaixa();return}
   if(t.dataset.scc!=null){window.openComanda&&openComanda(null);return}
@@ -2901,6 +2902,35 @@ window.upSv=async function(e){const f=e.target.files[0],er=document.getElementBy
     const {error}=await sb.storage.from('logos').upload(path,blob,{upsert:true,contentType:'image/jpeg',cacheControl:'3600'});if(error)throw error;
     shop.svc_photos={...(shop.svc_photos||{}),[n]:sb.storage.from('logos').getPublicUrl(path).data.publicUrl+'?v='+Date.now()};er.textContent='';svUi();persist()}
   catch(_){er.style.color='#c92a2a';er.textContent='Não foi possível enviar a foto. Tente outra imagem.'}};
+})();
+
+</script>
+<script>
+/* ===== Instalar no computador (Chrome, Edge e Safari do Mac) ===== */
+(function(){
+const desk=()=>!/android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent)&&matchMedia('(pointer:fine)').matches;
+const solo=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+window.instDesk=desk;
+window.instDeskHelp=()=>{const ua=navigator.userAgent;
+  if(/Edg\//.test(ua))return 'No Edge: clique no ícone de instalar na barra de endereço (lado direito) ou abra o menu ⋯ > Aplicativos > Instalar este site como aplicativo.';
+  if(/OPR\//.test(ua))return 'No Opera: abra o menu e procure a opção Instalar. Se não aparecer, use o Google Chrome ou o Microsoft Edge.';
+  if(/Chrome\//.test(ua))return 'No Chrome: clique no ícone de instalar na barra de endereço (um monitor com uma seta, do lado direito) ou abra o menu ⋮ > Transmitir, salvar e compartilhar > Instalar página como app.';
+  if(/Safari\//.test(ua)&&/Macintosh/.test(ua))return 'No Safari do Mac: abra o menu Arquivo > Adicionar ao Dock.';
+  return 'Para instalar no computador, abra o painel no Google Chrome ou no Microsoft Edge e use a opção Instalar na barra de endereço.'};
+window.instDeskGo=async(msg)=>{if(typeof dip!='undefined'&&dip){dip.prompt();try{await dip.userChoice}catch(_){}dip=null;return true}if(msg)msg.textContent=instDeskHelp();return false};
+/* cartão do painel do dono: no computador vira "Painel no seu computador" */
+if(typeof instOwner=='function'){const base=instOwner;
+  instOwner=function(){base();if(!desk()||solo())return;const c=document.getElementById('ic');if(!c)return;
+    c.querySelector('h3').textContent='Painel no seu computador';
+    c.querySelector('p').textContent='Instale o painel como aplicativo no notebook ou no computador. Ele abre numa janela própria, com ícone na área de trabalho e na barra de tarefas, sem precisar abrir o navegador.';
+    const b=document.getElementById('ib'),m=document.getElementById('im');b.textContent='Instalar no computador';b.onclick=()=>instDeskGo(m);deskNav()}}
+/* atalho no menu lateral do computador */
+function deskNav(){if(!desk()||solo())return;const nav=document.querySelector('#v-own .rdb');if(!nav||nav.querySelector('[data-instpc]'))return;
+  const b=document.createElement('button');b.type='button';b.className='dk';b.dataset.instpc='1';b.style.marginTop='auto';
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M12 7v5M9.5 9.5 12 12l2.5-2.5"/></svg><span>Instalar no computador</span>';
+  b.onclick=async()=>{const ok=await instDeskGo(null);if(!ok)tip(instDeskHelp())};nav.appendChild(b)}
+function tip(t){let e=document.getElementById('instpctip');if(!e){e=document.createElement('div');e.id='instpctip';e.style.cssText='position:fixed;left:270px;bottom:24px;max-width:420px;background:#111827;color:#fff;padding:14px 16px;border-radius:14px;font:500 14px/1.45 inherit;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.35)';document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,9000)}
+addEventListener('appinstalled',()=>{document.querySelectorAll('[data-instpc]').forEach(x=>x.remove());const c=document.getElementById('ic');if(c)c.style.display='none'});
 })();
 
 </script>
