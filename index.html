@@ -743,6 +743,8 @@ html.cmon body{overflow:hidden}
 .stpn .hd2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.stpn .hd2 h3{margin:0}.stpn .hd2 span{color:var(--mu);font-size:12.5px}.stpn .st2 .btn{margin:0!important}
 .stcm .hd span{text-transform:none!important}
 
+.stnew{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 12px;padding:14px;font-size:15px}
+
 /* ===== Caixa e comandas ===== */
 .cxx .hd2,.cxfc .hd2,.cxsh .hd2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.cxx .hd2 h3,.cxfc .hd2 h3{margin:0}.cxx .hd2 span,.cxfc .hd2 span{color:var(--mu);font-size:12.5px}
 .cxop{text-align:left}.cxic{font-size:34px;margin-bottom:4px}
@@ -1068,7 +1070,7 @@ async function chooseSvc(s){S.base=s;const ad=addons();if(!ad.length)return afte
     await say(`Combinado: ${c.n}, total ${brl(c.p)}.`);return afterSvc(c)};
   go.onclick=()=>fin([...sel]);no.onclick=()=>fin([]);w.append(go,no);cur={opts:[],fn:()=>{},w};msgs.appendChild(w);scroll()}
 async function afterSvc(s){S.svc=s;const b0=barbers(),bf=b0.filter(n=>proDay&&proDoes(cfg,n,(S.base||s).n)),b=bf.length?bf:b0;
-  if(b.length==1){S.barber=b[0];await say(`Ótima escolha.${s.t?` ${s.n} leva cerca de ${s.d} minutos.`:''} Qual dia fica melhor?`);return askDay()}
+  const pp=q.get('p');if(b.length==1||(pp&&b.includes(pp))){S.barber=b.length==1?b[0]:pp;await say(`Ótima escolha.${s.t?` ${s.n} leva cerca de ${s.d} minutos.`:''} Qual dia fica melhor?`);return askDay()}
   await say(`Ótima escolha.${s.t?` ${s.n} leva cerca de ${s.d} minutos.`:''} Com quem você prefere?`);const ph=cfg.barber_photos||{},fn=async x=>{S.barber=x;await say('Perfeito. Qual dia fica melhor?');askDay()};
   if(b.some(x=>ph[x]))return askPro(b,ph,fn);
   ask(b.map(x=>({t:x,v:x})),fn)}
@@ -2392,6 +2394,7 @@ function sDraw(){const v=$('#v-stf'),d=SD.d,lid=ME.role=='lider',ns=String(ME.sh
   const P=proDay(ME.shop,ME.barber,new Date(d+'T12:00:00').getDay()),hs=[];const o=P?P.o:(ME.shop.open||8)*60,c=P?P.c:(ME.shop.close||20)*60;for(let m=o;m<=c;m+=30)hs.push(hm(m));
   let h=`<div class="card sthd"><div class="stme"><span class="eqav stmeav">${(()=>{const ph=(ME.shop.barber_photos||{})[ME.barber];return ph?`<img src="${esc(ph)}" alt="">`:esc(ME.barber.charAt(0).toUpperCase())})()}</span><div><small>${esc(ME.shop.name)}</small><b>Olá, ${esc(ME.barber.split(' ')[0])}</b><span>${lid?'Líder · mexe na agenda de todos':'Vê a agenda de toda a equipe'}</span></div></div></div>`;
   if(ns.length>1)h+=`<div class="card stsw"><div class="hd"><h3>Agenda de</h3><span>Toque para ver a de outro profissional</span></div><div class="stavs">${avS('',!SD.bar,'Todos')}${ns.map(n=>avS(n,SD.bar===n,n==ME.barber?'Você':n)).join('')}</div>${own?'':'<p class="fine" style="margin:8px 0 0">Você está vendo a agenda de outro profissional. Para marcar ou bloquear horários dele, fale com o dono ou o líder.</p>'}</div>`;
+  h+=`<button type="button" class="btn stnew" data-snew><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Novo agendamento${bar&&bar!=ME.barber?' para '+esc(bar.split(' ')[0]):''}</button>`;
   h+=`<div class="card"><div class="row"><b style="font-size:16px">${lab(new Date(d+'T12:00:00'))}</b><span style="margin-left:auto"><button class="stnv" data-sn="-1" aria-label="Dia anterior">‹</button><button class="stnv" data-sn="0">Hoje</button><button class="stnv" data-sn="1" aria-label="Próximo dia">›</button></span></div>
     <p style="margin:6px 0 0">${av.length} agendamento(s)${av.length?', '+brl(av.reduce((a,b)=>a+Number(b.price),0)):''}</p></div>`;
   if((ME.perms||{}).caixa)h+=`<div class="card cxfc stcx"><div class="hd2"><h3>💰 Caixa</h3><span>${SD.cx2?'aberto desde '+SD.cx2:'fechado'}</span></div><div class="cmbt"><button type="button" class="btn" data-scx>${SD.cx2?'Ver caixa':'Abrir caixa'}</button><button type="button" class="btn ghost" data-scc>+ Comanda</button></div></div>`;
@@ -2432,6 +2435,7 @@ async function sClick(e){const t=e.target.closest('button,a');if(!t)return;
   if(t.dataset.stbar!=null){SD.bar=t.dataset.stbar;return sDraw()}
   if(t.dataset.scm!=null){SD.cmo=+t.dataset.scm;const r=cmR(),{data}=await sb.rpc('staff_commission',{p_from:r[0],p_to:r[1]});SD.CM=data||null;sDraw();const c=$('.stcm');if(c)c.scrollIntoView({block:'start'});return}
   if(t.dataset.sin!=null){if(typeof dip!='undefined'&&dip){dip.prompt();try{await dip.userChoice}catch(_){}dip=null;if(standalone())sDraw();return}const ios=/iphone|ipad/i.test(navigator.userAgent),m=$('#sinm');if(m)m.textContent=ios?'No iPhone: toque em Compartilhar (o quadrado com a seta) e depois em Adicionar à Tela de Início.':'Abra o menu do navegador (os três pontinhos) e toque em Instalar aplicativo ou Adicionar à tela inicial.';return}
+  if(t.dataset.snew!=null){const pb=SD.bar||ME.barber;window.open(sUrl()+'&p='+encodeURIComponent(pb),'_blank','noopener');return}
   if(t.dataset.scx!=null){window.openCaixa&&openCaixa();return}
   if(t.dataset.scc!=null){window.openComanda&&openComanda(null);return}
   if(t.dataset.slc!=null){const u=sUrl();try{await navigator.clipboard.writeText(u);tst('Link copiado.')}catch(_){prompt('Copie o link:',u)}return}
