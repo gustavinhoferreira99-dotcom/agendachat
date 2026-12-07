@@ -791,6 +791,56 @@ html.cxprinting #cxprint.cupom{width:72mm;font:11px/1.35 monospace;padding:4mm}h
 .cxhd small{color:rgba(255,255,255,.88)!important}
 .cxbt.cxb3{grid-template-columns:repeat(3,1fr)}
 
+/* ===== Serviços com foto ===== */
+.svlbl{align-self:stretch;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:2px 2px -2px}
+.cx .chips.cx-svc.svc-car,.chips.cx-svc.svc-car{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;align-self:stretch;max-width:none;gap:10px;padding:2px 2px 6px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.svc-car::-webkit-scrollbar{display:none}
+.cx .cx-svc.svc-car .chip.svk,.svc-car .chip.svk{flex:0 0 148px;width:148px;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border-radius:18px;overflow:hidden;scroll-snap-align:start;text-align:left;border:1.5px solid var(--bd);background:var(--sf);box-shadow:0 4px 14px rgba(16,24,40,.08);transition:transform .12s,border-color .15s}
+.svc-car .chip.svk:hover{border-color:var(--ac)}
+.svc-car .chip.svk:active{transform:scale(.97);border-color:var(--ac)}
+.svf{display:block;position:relative;width:100%;aspect-ratio:1/1;background:#e9ebef;overflow:hidden}
+.svf img{width:100%;height:100%;object-fit:cover;display:block}
+.svf::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(to top,rgba(0,0,0,.18),transparent);pointer-events:none}
+.svf0{display:grid;place-items:center;color:var(--ac);background:radial-gradient(120% 90% at 30% 20%,color-mix(in srgb,var(--ac) 22%,var(--sf)),color-mix(in srgb,var(--ac) 8%,var(--sf)))}
+.svf0 svg{width:46%;height:46%}
+.svf0::after{display:none}
+.svt{display:flex;flex-direction:column;gap:6px;padding:10px 11px 11px}
+.svt b{font-size:14px;line-height:1.25;color:var(--tx);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.svm{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.svm em{font-style:normal;font-weight:800;font-size:13.5px;color:var(--ink,var(--ac))}
+.svm small{font-size:11.5px;color:var(--mu);font-weight:600}
+.svhint{align-self:stretch;display:flex;align-items:center;gap:8px;justify-content:flex-end;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mu);margin-top:-4px}
+.svhint span{flex:0 0 46px;height:2px;border-radius:2px;background:color-mix(in srgb,var(--mu) 60%,transparent);position:relative}
+.svhint span::after{content:"";position:absolute;right:-1px;top:-3px;border:4px solid transparent;border-left:6px solid color-mix(in srgb,var(--mu) 60%,transparent);border-right:0}
+/* painel: fotos dos serviços */
+.svr .svav{border-radius:12px;overflow:hidden}
+.svr .svav img{width:100%;height:100%;object-fit:cover}
+.svr .svav.svf0 svg{width:58%;height:58%}
+.svr .nm{display:flex;flex-direction:column;gap:1px;min-width:0}
+.svr .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.svr .nm small{font-size:11.5px;color:var(--mu);font-weight:500}
+.svr{flex-wrap:wrap;row-gap:8px}
+.svr .nm{flex:1 1 120px}
+.svr .svav,.svr .svav img{border-radius:12px!important}
+.svr .rm{order:5}
+.svform{border:1.5px solid var(--ac);border-radius:16px;padding:14px;margin:8px 0;background:color-mix(in srgb,var(--ac) 4%,var(--sf))}
+.svfr{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.svfr .svav{width:64px;height:64px;flex:0 0 64px;border-radius:14px;overflow:hidden;background:var(--bg);display:grid;place-items:center;color:var(--ac)}
+.svfr .svav img{width:100%;height:100%;object-fit:cover}
+.svfr .svav.svf0 svg{width:56%;height:56%}
+.svfp{display:flex;flex-direction:column;gap:2px;min-width:0}
+.svfp small{color:var(--mu);font-size:12px}
+.svfb{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.svfb button{border:1.5px solid var(--ac);background:var(--sf);color:var(--ac);border-radius:10px;padding:6px 10px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.svfb button.rm{border-color:var(--bd);color:var(--mu)}
+.svrow{gap:10px}.svrow label{flex:1;display:flex;flex-direction:column}
+.svact{display:flex;gap:8px;margin-top:4px}.svact .btn{flex:1}
+.svdel{display:block;margin:10px auto 0;background:none;border:0;color:#c92a2a;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.svdel.sure{background:#c92a2a;color:#fff;border-radius:10px;padding:8px 14px}
+.svadd{width:100%;margin-top:10px}
+#sttoast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;transition:.2s;z-index:9999;pointer-events:none}
+#sttoast.on{opacity:1;transform:translateX(-50%)}
+
 </style>
 <!-- Pixel da Meta (Agendachat Divulgação + conjunto da conta de anúncios 999866409577770). Não carrega nas páginas de agendamento dos clientes das barbearias (?s=). -->
 <script>
@@ -919,8 +969,9 @@ fbq('init','4891114447783632');fbq('init','975005328694572');fbq('track','PageVi
         <label for="f-instagram">Instagram (sem @)</label><input class="fi" id="f-instagram" maxlength="30" autocapitalize="none" placeholder="suabarbearia">
       </div>
       <div class="card">
-        <h3>Serviços e equipe</h3><p>Um serviço por linha: nome | preço | minutos. Os minutos são opcionais: se deixar em branco, o agendamento ocupa 30 minutos e o cliente não vê tempo estimado. Se um atendimento demorar mais, bloqueie o horário seguinte na Agenda.</p>
-        <textarea class="fi" id="f-services"></textarea>
+        <h3>Serviços e equipe</h3><p>Os serviços aparecem para o cliente com foto, preço e tempo. Já vêm com fotos prontas; troque pela sua se quiser.</p>
+        <textarea class="fi" id="f-services" hidden></textarea>
+        <div id="svph"></div><p class="fine" id="svpe" style="color:#c92a2a"></p><input type="file" id="svpf" accept="image/*" hidden>
         <label for="f-addons">Adicionais sugeridos (opcional)</label><p class="fine" style="margin:0 0 6px">Depois que o cliente escolhe o serviço, o chat oferece estes extras para somar no mesmo horário. Um por linha: nome | preço | minutos (minutos opcional). Ex.: Sobrancelha | 15 | 10</p><textarea class="fi" id="f-addons" maxlength="1000" placeholder="Sobrancelha | 15&#10;Pezinho | 10&#10;Hidratação | 25 | 15"></textarea>
         <label for="f-barbers">Profissionais (separados por vírgula)</label><input class="fi" id="f-barbers">
         <label>Fotos dos profissionais (opcional)</label><p class="fine" style="margin:0 0 6px">O cliente vê a foto e o nome na hora de escolher com quem agendar.</p><div id="bph"></div><p class="fine" id="bpe" style="color:#c92a2a"></p><input type="file" id="bpf" accept="image/*" hidden>
@@ -955,11 +1006,11 @@ try{if(sb&&localStorage.getItem('ag:kit')==='1')sb.auth.getSession().then(({data
 const q=new URLSearchParams(location.search),slug=q.get('s');
 let cfg={name:'AgendaChat',emoji:'💈',color:'#a4262c'},shop=null,uemail='',S={},cur=null,tm;
 const msgs=$('#msgs'),inp=$('#inp');
-const SCOLS='id,owner,slug,name,emoji,color,wa,open,close,services,barbers,plan,created_at,logo_url,tagline,address,instagram,plan_until,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url,barber_photos,addons,staff';
+const SCOLS='id,owner,slug,name,emoji,color,wa,open,close,services,barbers,plan,created_at,logo_url,tagline,address,instagram,plan_until,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url,barber_photos,addons,staff,svc_photos';
 const brl=n=>'R$ '+(Number(n)||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const show=id=>{document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==id));const a=document.querySelector('.app');a.classList.toggle('wide',id=='v-land');a.classList.toggle('chat',id=='v-chat')};
 const msg=(t,x)=>{$('#mt').textContent=t;$('#mx').textContent=x;show('v-msg')};
-const svcs=()=>cfg.services.split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(a=>a[0]).map(a=>({n:a[0],p:parseFloat((a[1]||'0').replace(',','.'))||0,d:parseInt(a[2])||30,t:!!parseInt(a[2])}));
+const svcs=()=>cfg.services.split('\n').map(l=>{const a=l.split('|').map(s=>s.trim());if(a.length==1&&a[0]){const m=a[0].match(/^(.*?)\s*(?:R\$\s*)?(\d+(?:[.,]\d{1,2})?)\s*$/i);if(m&&m[1]&&(/R\$|[.,]/.test(a[0])||+m[2]>=5))return[m[1].replace(/[-–:]+$/,'').trim(),m[2]]}return a}).filter(a=>a[0]).map(a=>({n:a[0],p:parseFloat((a[1]||'0').replace(',','.'))||0,d:parseInt(a[2])||30,t:!!parseInt(a[2])}));
 const barbers=()=>{const b=cfg.barbers.split(',').map(s=>s.trim()).filter(Boolean);return b.length?b:['Equipe']};
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const lab=d=>{const t=new Date(),n=new Date();n.setDate(t.getDate()+1);return key(d)==key(t)?'Hoje':key(d)==key(n)?'Amanhã':d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})};
@@ -1143,8 +1194,8 @@ $('#on-go').onclick=async()=>{const name=$('#on-name').value.trim(),s=$('#on-slu
   const w=$('#on-wa').value.trim();const {error:we}=await sb.from('shops').update({wa:w}).eq('id',shop.id);if(!we)shop.wa=w;
   panel()};
 function persist(){cfg=shop;theme();lgUi();$('#st').textContent='Salvando…';clearTimeout(tm);
-  tm=setTimeout(async()=>{const {name,emoji,color,wa,open,close,services,addons,barbers,barber_photos,staff,logo_url,tagline,address,instagram,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url}=shop;
-    const {error}=await sb.from('shops').update({name,emoji,color,wa,open,close,services,addons,barbers,barber_photos,staff,logo_url,tagline,address,instagram,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url}).eq('id',shop.id);
+  tm=setTimeout(async()=>{const {svc_photos,name,emoji,color,wa,open,close,services,addons,barbers,barber_photos,staff,logo_url,tagline,address,instagram,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url}=shop;
+    const {error}=await sb.from('shops').update({svc_photos,name,emoji,color,wa,open,close,services,addons,barbers,barber_photos,staff,logo_url,tagline,address,instagram,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url}).eq('id',shop.id);
     $('#st').textContent=error?'Erro ao salvar. Confira sua conexão.':'Salvo.'},700)}
 function toJpg(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const W=360,H=450,c=document.createElement('canvas');c.width=W;c.height=H;const k=Math.max(W/i.width,H/i.height),w=i.width*k,h=i.height*k,x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(i,(W-w)/2,(H-h)/2,w,h);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.85)};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u})}
 const bnames=()=>(shop.barbers||'').split(',').map(x=>x.trim()).filter(Boolean);
@@ -1206,14 +1257,14 @@ async function admin(){cfg={name:'AgendaChat',emoji:'💈',color:'#a4262c',logo_
 let pixk='',ptm,bound=false;
 function panel(){cfg=shop;theme();lgUi();pwaOwner();instOwner();pnUi();$('#sub').textContent='painel do dono';show('v-own');
   $('#lk').textContent=link();
-  ['name','emoji','wa','color','services','addons','barbers','tagline','address','instagram'].forEach(k=>{const e=$('#f-'+k);e.value=shop[k]||''});shop.barber_photos=shop.barber_photos||{};bpUi();$('#bpf').onchange=upBp;
+  ['name','emoji','wa','color','services','addons','barbers','tagline','address','instagram'].forEach(k=>{const e=$('#f-'+k);e.value=shop[k]||''});shop.barber_photos=shop.barber_photos||{};bpUi();$('#bpf').onchange=upBp;shop.svc_photos=shop.svc_photos||{};window.svUi&&svUi();$('#svpf').onchange=e=>window.upSv(e);
   ['open','close'].forEach(k=>{const s=$('#f-'+k);if(!s.options.length)for(let h=k=='open'?5:6;h<=(k=='open'?23:24);h++)s.add(new Option(String(h).padStart(2,'0')+':00',h));s.value=shop[k]});
   dwUi();$('#f-ln').value=shop.loyalty_n||'';$('#f-lr').value=shop.loyalty_reward||'';$('#f-rv').value=shop.review_url||'';$('#f-dep').value=shop.deposit>0?String(shop.deposit).replace('.',','):'';sb.from('shop_pix').select('pix_key').eq('shop_id',shop.id).maybeSingle().then(({data})=>{pixk=data?data.pix_key:'';$('#f-pix').value=pixk});[['lf','lunch_from',5,23],['lt','lunch_to',6,24]].forEach(([i,k,a,z])=>{const e=$('#f-'+i);if(!e.options.length){e.add(new Option('Sem intervalo',0));for(let h=a;h<=z;h++)e.add(new Option(String(h).padStart(2,'0')+':00',h))}e.value=shop[k]||0});
   const t=shop.plan=='vitalicio'?'Plano vitalício ativo. Obrigado!':shop.plan=='mensal'?(shop.plan_until&&new Date(shop.plan_until)>new Date()?'Plano mensal ativo até '+new Date(shop.plan_until).toLocaleDateString('pt-BR')+'.':'Seu plano mensal venceu. Renove para o chat voltar a aceitar agendamentos.'):(()=>{const d=Math.ceil((new Date(shop.created_at).getTime()+14*864e5-Date.now())/864e5);return d>0?`Teste grátis: ${d} dia${d>1?'s':''} restante${d>1?'s':''}.`:'Seu teste terminou. Assine para o chat voltar a aceitar agendamentos.'})();
   $('#pt').textContent=t;$('#pe').textContent='Ao pagar, use o e-mail da sua conta ('+uemail+'). Assim o plano é liberado na hora, sozinho.';plans($('#pl'));if(!panel.done){panel.done=1;let pl=null;try{pl=localStorage.getItem('ag:plano');localStorage.removeItem('ag:plano')}catch(_){}
   if(pl)setTimeout(()=>document.querySelector('.tabs [data-t=l]').click(),0);else sb.from('bookings').select('id',{count:'exact',head:true}).eq('shop_id',shop.id).then(r=>{if(r.count>0)document.querySelector('.tabs [data-t=r]').click()})}
   if(bound)return;bound=true;
-  ['name','emoji','wa','color','services','addons','barbers','tagline','address','instagram'].forEach(k=>{$('#f-'+k).oninput=e=>{shop[k]=e.target.value=k=='instagram'?e.target.value.replace(/[^A-Za-z0-9._]/g,''):e.target.value;if(k=='barbers')bpUi();persist()}});
+  ['name','emoji','wa','color','services','addons','barbers','tagline','address','instagram'].forEach(k=>{$('#f-'+k).oninput=e=>{shop[k]=e.target.value=k=='instagram'?e.target.value.replace(/[^A-Za-z0-9._]/g,''):e.target.value;if(k=='barbers')bpUi();if(k=='services'&&window.svUi)svUi();persist()}});
   $('#lgb').onclick=()=>$('#lgf').click();
   $('#lgf').onchange=upLogo;
   $('#lgx').onclick=async()=>{const {data:{session}}=await sb.auth.getSession();await sb.storage.from('logos').remove([session.user.id+'/logo.png']);shop.logo_url='';persist()};
@@ -2740,6 +2791,114 @@ new MutationObserver(()=>{const el=box();if(el&&!el.querySelector('.cxhome'))put
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)put(true)});
 const w=document.querySelector('.cxx');if(w)new MutationObserver(()=>{if(!w.classList.contains('on'))put(true)}).observe(w,{attributes:true,attributeFilter:['class']});
 })();
+</script>
+<script>
+/* ===== Serviços com foto: carrossel no chat do cliente + fotos dos serviços no painel ===== */
+(function(){
+const SVDIR='/bonus/cortes/';
+const nrm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+/* foto padrão (gerada por IA) pelo nome do serviço; null = sem foto pronta ainda */
+const SVR='https://cdejbtrdfogzerqwjplz.supabase.co/storage/v1/object/public/logos/b4523149-a290-4559-8765-3b9e8d9e92d0/svc-default/';
+function svAuto(n){const s=nrm(n),has=(...w)=>w.some(x=>s.includes(x));
+  const corte=has('corte','cabelo','degrad','disfarc','fade','social','navalh','tesoura','maquina','militar','topete','crop','franja','moica','cache','crespo','afro','infantil','crianca','kids');
+  if(has('barba')&&(corte||has('combo')))return SVR+'corte_barba.jpg';
+  if(has('pigment'))return SVR+'pigmentacao.jpg';
+  if(has('barba'))return SVR+'barba.jpg';
+  if(has('nasal','nariz'))return SVR+'limpeza_nasal.jpg';
+  if(has('limpeza de pele','pele','facial','mascara','skincare'))return SVR+'limpeza_pele.jpg';
+  if(has('quimica','luzes','platin','nevou','descolor','progressiva','relax','alisa','selagem','botox','coloracao','tintura','reflexo'))return SVR+'quimica.jpg';
+  if(has('hidrat','cronograma','reconstru'))return SVR+'hidratacao.jpg';
+  if(has('sobrancelha'))return SVR+'sobrancelha.jpg';
+  if(has('pezinho','acabamento','contorno'))return SVR+'pezinho.jpg';
+  if(has('plano','pacote','assinatura','depila'))return null;
+  return corte?svCut(s):null}
+function svCut(s){const has=(...w)=>w.some(x=>s.includes(x));
+  if(has('infantil','crianca','kids','kid '))return SVDIR+'kid.jpg';
+  if(has('navalh','zero','skin','careca'))return SVDIR+'skin.jpg';
+  if(has('risco','risquinho'))return SVDIR+'part.jpg';
+  if(has('topete','pompadour'))return SVDIR+'pomp.jpg';
+  if(has('crop','franja'))return SVDIR+'crop.jpg';
+  if(has('maquina','militar','raspado'))return SVDIR+'buzz.jpg';
+  if(has('moica'))return SVDIR+'moh.jpg';
+  if(has('cache','crespo','afro','ondul'))return SVDIR+'curly.jpg';
+  if(has('tesoura','medio','longo'))return SVDIR+'medium.jpg';
+  if(has('social','classico'))return SVDIR+'social.jpg';
+  if(has('baixo','low'))return SVDIR+'low.jpg';
+  return SVDIR+'mid.jpg'}
+/* ícone para o serviço que ainda não tem foto */
+const ICO={barba:'<path d="M4 15.5 15.2 4.3a2 2 0 0 1 2.8 0l1.7 1.7a2 2 0 0 1 0 2.8L13 15.5z"/><path d="M13 15.5l-3.2 3.2a2.3 2.3 0 0 1-3.2 0l-1.3-1.3a2.3 2.3 0 0 1 0-3.2L7 12.5"/><path d="M15.5 7.5l1 1"/>',
+  olho:'<path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/><path d="M5 6.5c2-1.3 4.4-2 7-2"/>',
+  gota:'<path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/>',
+  brilho:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 .3.3 2 .7-2 .7-.3.3-.7 2-.7-2-.3-.3-2-.7 2-.7.3-.3z"/>'};
+const svIco=n=>{const s=nrm(n);return s.includes('barba')?ICO.barba:/sobrancelha|cilio/.test(s)?ICO.olho:/hidrat|quimica|luzes|platin|pigment|progressiva|relax/.test(s)?ICO.gota:ICO.brilho};
+window.svPhoto=(n,map)=>{const m=map||{};return m[n]||svAuto(n)};
+window.svIcoSvg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${svIco(n)}</svg>`;
+
+/* --- chat do cliente: os serviços viram um carrossel com foto, nome, preço e tempo --- */
+if(typeof ask=='function'){const prev=ask;
+  ask=function(opts,fn){prev(opts,fn);const w=cur&&cur.w;if(!w||!w.classList.contains('cx-svc')||typeof cfg=='undefined')return;
+    const ph=cfg.svc_photos||{},bs=[...w.querySelectorAll('button.chip')];w.classList.add('svc-car');
+    bs.forEach((b,i)=>{const s=opts[i]&&opts[i].v;if(!s)return;b.textContent='';b.classList.add('svk');
+      const f=document.createElement('span');f.className='svf';const u=window.svPhoto(s.n,ph);
+      if(u){const im=new Image();im.alt='';im.loading='lazy';im.decoding='async';im.src=u;im.onerror=()=>{im.remove();f.classList.add('svf0');f.innerHTML=window.svIcoSvg(s.n)};f.appendChild(im)}else{f.classList.add('svf0');f.innerHTML=window.svIcoSvg(s.n)}
+      const t=document.createElement('span');t.className='svt';const nm=document.createElement('b');nm.textContent=s.n;
+      const mt=document.createElement('span');mt.className='svm';const pr=document.createElement('em');pr.textContent=brl(s.p);mt.appendChild(pr);
+      if(s.t&&s.d){const d=document.createElement('small');d.textContent=s.d+' min';mt.appendChild(d)}
+      t.append(nm,mt);b.append(f,t)});
+    if(bs.length>2){const h=document.createElement('div');h.className='svhint';h.innerHTML='<span></span>Arraste para o lado para ver mais';w.after(h);
+      const rm=()=>h.remove(),o=new MutationObserver(()=>{if(!w.isConnected){rm();o.disconnect()}});o.observe(w.parentNode,{childList:true})}
+    const l=document.createElement('div');l.className='svlbl';l.textContent='Selecione o serviço';w.before(l);
+    const o2=new MutationObserver(()=>{if(!w.isConnected){l.remove();o2.disconnect()}});o2.observe(w.parentNode,{childList:true})}}
+
+/* --- painel do dono: serviços com foto (adicionar, editar, trocar foto, excluir) --- */
+const svLines=()=>String(shop.services||'').split('\n').map(l=>l.trim()).filter(Boolean);
+const svParse=l=>{const a=l.split('|').map(x=>x.trim());let n=a[0],p=a[1],d=a[2];
+  if(a.length==1){const m=l.match(/^(.*?)\s*(?:R\$\s*)?(\d+(?:[.,]\d{1,2})?)\s*$/i);if(m&&m[1]&&(/R\$|[.,]/.test(l)||+m[2]>=5)){n=m[1].replace(/[-–:]+$/,'').trim();p=m[2]}}
+  return{n,p:parseFloat(String(p||'').replace(',','.'))||0,d:parseInt(d)||0}};
+const svSave=(ls)=>{shop.services=ls.join('\n');const t=document.getElementById('f-services');if(t)t.value=shop.services;persist()};
+const tsv=t=>{let e=document.getElementById('sttoast');if(!e){e=document.createElement('div');e.id='sttoast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
+const svMin=[0,10,15,20,30,40,45,50,60,75,90,105,120,150,180,240];
+window.svUi=function(){const el=document.getElementById('svph');if(!el||typeof shop=='undefined'||!shop)return;
+  const ls=svLines(),ph=shop.svc_photos||{},E=svUi.e;let h='';
+  const thumb=n=>{const u=n&&window.svPhoto(n,ph);return u?`<div class="av svav"><img src="${esc(u)}" alt=""></div>`:`<div class="av svav svf0">${window.svIcoSvg(n||'')}</div>`};
+  const form=(i,x)=>{const own=x&&ph[x.n];return `<div class="svform" data-svi="${i}">
+    <div class="svfr">${thumb(x?x.n:'')}<div class="svfp"><b>Foto do serviço</b><small>${!x?'Salve o serviço para trocar a foto':own?'Foto sua':window.svPhoto(x.n,ph)?'Foto padrão':'Sem foto (mostra o ícone)'}</small>
+      ${x?`<div class="svfb"><button type="button" data-svph>${own?'Trocar foto':'Usar minha foto'}</button>${own?'<button type="button" class="rm" data-svpd>Voltar à padrão</button>':''}</div>`:''}</div></div>
+    <label>Nome do serviço</label><input class="fi" id="svn" maxlength="60" placeholder="Ex.: Corte degradê" value="${esc(x?x.n:'')}">
+    <div class="row svrow"><label>Preço (R$)<input class="fi" id="svp" inputmode="decimal" placeholder="35,00" value="${x&&x.p?String(x.p.toFixed(2)).replace('.',','):''}"></label>
+    <label>Tempo<select class="fi" id="svd">${svMin.map(m=>`<option value="${m}" ${(x?x.d:30)==m?'selected':''}>${m?m+' min':'Não mostrar'}</option>`).join('')}</select></label></div>
+    <p class="eqerr" id="sve"></p>
+    <div class="svact"><button type="button" class="btn" data-svs>${x?'Salvar alterações':'Adicionar serviço'}</button><button type="button" class="btn ghost" data-svc>Cancelar</button></div>
+    ${x?`<button type="button" class="svdel${svUi.del?' sure':''}" data-svx>${svUi.del?'Toque de novo para excluir':'Excluir serviço'}</button>`:''}</div>`};
+  ls.forEach((l,i)=>{const x=svParse(l);if(E===i){h+=form(i,x);return}
+    h+=`<div class="bpr svr">${thumb(x.n)}<div class="nm"><span>${esc(x.n)}</span><small>${x.p?brl(x.p):'<i>sem preço</i>'}${x.d?' · '+x.d+' min':''}${ph[x.n]?' · foto sua':''}</small></div><button type="button" data-sve="${i}">Editar</button></div>`});
+  if(!ls.length&&E!=='n')h+='<p class="fine">Nenhum serviço ainda. Adicione o primeiro.</p>';
+  h+=E==='n'?form('n',null):'<button type="button" class="btn ghost svadd" data-sva>+ Adicionar serviço</button>';
+  el.innerHTML=h;
+  if(E!=null){const n=el.querySelector('#svn');if(n&&E==='n')n.focus()}
+  el.onclick=async ev=>{const t=ev.target.closest('button');if(!t)return;const L=svLines();
+    if(t.dataset.sve!=null){svUi.e=+t.dataset.sve;svUi.del=0;return svUi()}
+    if(t.dataset.sva!=null){svUi.e='n';svUi.del=0;return svUi()}
+    if(t.dataset.svc!=null){svUi.e=null;svUi.del=0;return svUi()}
+    const i=svUi.e,x=typeof i=='number'?svParse(L[i]):null;
+    if(t.dataset.svph!=null&&x){svUi.t=x.n;document.getElementById('svpf').click();return}
+    if(t.dataset.svpd!=null&&x){try{const {data:{session}}=await sb.auth.getSession();await sb.storage.from('logos').remove([session.user.id+'/s-'+bhash(x.n)+'.jpg'])}catch(_){}const o={...shop.svc_photos};delete o[x.n];shop.svc_photos=o;persist();return svUi()}
+    if(t.dataset.svx!=null&&x){if(!svUi.del){svUi.del=1;return svUi()}L.splice(i,1);const o={...(shop.svc_photos||{})};delete o[x.n];shop.svc_photos=o;svUi.e=null;svUi.del=0;svSave(L);tsv('Serviço excluído.');return svUi()}
+    if(t.dataset.svs!=null){const n=el.querySelector('#svn').value.replace(/[|\n]/g,' ').trim(),pr=parseFloat(el.querySelector('#svp').value.replace(/[^\d,.]/g,'').replace(',','.')),d=+el.querySelector('#svd').value,er=el.querySelector('#sve');
+      if(!n){er.textContent='Digite o nome do serviço.';return}if(!(pr>=0)||isNaN(pr)){er.textContent='Digite o preço. Ex.: 35,00';return}
+      if(L.some((l,k)=>k!==i&&svParse(l).n.toLowerCase()==n.toLowerCase())){er.textContent='Já existe um serviço com esse nome.';return}
+      const line=n+' | '+String(Math.round(pr*100)/100).replace('.',',')+(d?' | '+d:'');
+      if(i==='n')L.push(line);else{L[i]=line;if(x&&x.n!==n&&(shop.svc_photos||{})[x.n]){const o={...shop.svc_photos};o[n]=o[x.n];delete o[x.n];shop.svc_photos=o}}
+      svUi.e=null;svSave(L);tsv(i==='n'?'Serviço adicionado.':'Serviço salvo.');return svUi()}}};
+window.upSv=async function(e){const f=e.target.files[0],er=document.getElementById('svpe'),n=svUi.t;e.target.value='';er.textContent='';if(!f||!n)return;
+  if(!/^image\//.test(f.type)){er.textContent='Escolha uma imagem PNG, JPG ou WebP.';return}
+  er.style.color='var(--mu)';er.textContent='Enviando a foto de '+n+'…';
+  try{const blob=await toJpg(f),{data:{session}}=await sb.auth.getSession(),path=session.user.id+'/s-'+bhash(n)+'.jpg';
+    const {error}=await sb.storage.from('logos').upload(path,blob,{upsert:true,contentType:'image/jpeg',cacheControl:'3600'});if(error)throw error;
+    shop.svc_photos={...(shop.svc_photos||{}),[n]:sb.storage.from('logos').getPublicUrl(path).data.publicUrl+'?v='+Date.now()};er.textContent='';svUi();persist()}
+  catch(_){er.style.color='#c92a2a';er.textContent='Não foi possível enviar a foto. Tente outra imagem.'}};
+})();
+
 </script>
 </body>
 </html>
