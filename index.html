@@ -843,6 +843,12 @@ html.cxprinting #cxprint.cupom{width:72mm;font:11px/1.35 monospace;padding:4mm}h
 #sttoast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;transition:.2s;z-index:9999;pointer-events:none}
 #sttoast.on{opacity:1;transform:translateX(-50%)}
 
+.perb{padding-bottom:12px}.perpl{flex-wrap:wrap}.pnav{display:flex;align-items:center;gap:10px;margin-top:10px}.pnav>div{flex:1;text-align:center;display:flex;flex-direction:column;line-height:1.25}.pnav b{font-size:15px}.pnav small{color:var(--mu);font-size:12.5px}
+.pnav button{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--bd);background:var(--sf);color:var(--tx);font-size:22px;font-weight:700;cursor:pointer;flex:none;touch-action:manipulation}.pnav button:active{transform:scale(.94)}
+.pnow{display:block;margin:8px auto 0;background:none;border:0;color:var(--ac);font:inherit;font-weight:700;font-size:13px;cursor:pointer}.pws{display:block;margin:10px 0 0;font-size:12.5px;color:var(--mu);text-align:center}.pws select{font:inherit;font-weight:700;color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:3px 6px;margin-left:4px}
+.cmfech{display:flex;align-items:center;gap:12px;border:1.5px solid var(--ac)!important}.cmfech>div{flex:1;min-width:0}.cmfech b{display:block}.cmfech small{color:var(--mu)}.cmfech .btn{width:auto;flex:none;padding:12px 16px}
+.cfrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}.cfrow input{width:20px;height:20px;accent-color:var(--ac)}.cfrow>div{flex:1}.cfrow small{display:block;color:var(--mu);font-size:12px}.cfrow b.v{font-size:15px}
+.cfok{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd)}.cfok>div{flex:1}.cfok button{width:auto;padding:8px 12px;font-size:13px}
 </style>
 <!-- Pixel da Meta (Agendachat Divulgação + conjunto da conta de anúncios 999866409577770). Não carrega nas páginas de agendamento dos clientes das barbearias (?s=). -->
 <script>
@@ -1299,15 +1305,42 @@ const STT={agendado:['Agendado','trial'],confirmado:['Confirmado','ok'],concluid
 let BK=[],EX=[],BL=[],RDM={},P={m:'mes',a:'',b:''},A={v:'dia',d:'',bar:'',q:''},CF={c:'todos',d:30};
 const paid=b=>b.status=='concluido'&&b.pay_method?Number(b.paid_amount??b.price):0;
 async function load(){const [b,e]=await Promise.all([sb.from('bookings').select('*').eq('shop_id',shop.id).order('day').order('slot').limit(5000),sb.from('expenses').select('*').eq('shop_id',shop.id).order('day',{ascending:false}).limit(2000)]);BK=b.data||[];EX=(e.data||[]).filter(x=>!x.voided_at);EXV=(e.data||[]).filter(x=>x.voided_at);return !(b.error||e.error)}
-const rng=()=>{const t=new Date(),td=key(t);if(P.m=='hoje')return[td,td];if(P.m=='semana'){const s=addD(td,-t.getDay());return[s,addD(s,6)]}if(P.m=='custom'&&P.a&&P.b&&P.a<=P.b)return[P.a,P.b];return[td.slice(0,8)+'01',key(new Date(t.getFullYear(),t.getMonth()+1,0))]};
+const WSN=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],MSN=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const wkStart=()=>{const v=window.EQ&&EQ.set&&EQ.set().week_start;if(v!=null&&v!=='')return +v;try{const l=localStorage.getItem('agws:'+(shop&&shop.slug));if(l!=null)return +l}catch(_){}return 1};
+function perR(p){const t=new Date(),td=key(t),o=+p.o||0,ws=wkStart();
+  if(p.m=='hoje')return[addD(td,o),addD(td,o)];
+  if(p.m=='semana'){const s=addD(td,-((t.getDay()-ws+7)%7)+7*o);return[s,addD(s,6)]}
+  if(p.m=='ult7')return[addD(td,-6+7*o),addD(td,7*o)];
+  if(p.m=='quinzena'){let idx=t.getMonth()*2+(t.getDate()<=15?0:1)+o,y=t.getFullYear()+Math.floor(idx/24);idx=((idx%24)+24)%24;const mo=Math.floor(idx/2);return idx%2?[key(new Date(y,mo,16)),key(new Date(y,mo+1,0))]:[key(new Date(y,mo,1)),key(new Date(y,mo,15))]}
+  if(p.m=='custom'&&p.a&&p.b&&p.a<=p.b){if(!o)return[p.a,p.b];const n=Math.round((new Date(p.b)-new Date(p.a))/864e5)+1;return[addD(p.a,n*o),addD(p.b,n*o)]}
+  const d=new Date(t.getFullYear(),t.getMonth()+o,1);return[key(d),key(new Date(d.getFullYear(),d.getMonth()+1,0))]}
+function perLab(p,r){const o=+p.o||0,d=k=>k.split('-').reverse().join('/').slice(0,5),rr=d(r[0])==d(r[1])?d(r[0]):d(r[0])+' a '+d(r[1]),m=new Date(r[0]+'T12:00:00');
+  const t=p.m=='hoje'?(o==0?'Hoje':o==-1?'Ontem':o==1?'Amanhã':WSN[m.getDay()].replace(/^./,c=>c.toUpperCase())):
+    p.m=='semana'?(o==0?'Esta semana':o==-1?'Semana passada':o==1?'Próxima semana':'Semana'):
+    p.m=='quinzena'?(m.getDate()<=15?'1ª':'2ª')+' quinzena de '+MSN[m.getMonth()]:
+    p.m=='ult7'?(o==0?'Últimos 7 dias':'7 dias'):p.m=='custom'?'Período escolhido':
+    (o==0?'Este mês':o==-1?'Mês passado':MSN[m.getMonth()].replace(/^./,c=>c.toUpperCase())+(m.getFullYear()!=new Date().getFullYear()?' de '+m.getFullYear():''));
+  return{t,r:rr}}
+const PKEY=()=>'agper:'+(shop&&shop.slug);
+function perLoad(){if(P._ld)return;P._ld=1;try{const v=JSON.parse(localStorage.getItem(PKEY())||'null');if(v&&v.m){P.m=v.m;P.a=v.a||'';P.b=v.b||''}}catch(_){}P.o=0}
+function perSave(){try{localStorage.setItem(PKEY(),JSON.stringify({m:P.m,a:P.a,b:P.b}))}catch(_){}}
+const rng=()=>{perLoad();return perR(P)};
 const prv=r=>{const n=Math.round((new Date(r[1])-new Date(r[0]))/D1)+1;return[addD(r[0],-n),addD(r[0],-1)]},inR=(b,r)=>b.day>=r[0]&&b.day<=r[1];
 function met(r){const L=BK.filter(b=>inR(b,r)),act=L.filter(b=>b.status!='cancelado'),dn=L.filter(b=>b.status=='concluido');return{L,act,dn,rec:dn.reduce((a,b)=>a+paid(b),0),pre:act.filter(b=>b.status=='agendado'||b.status=='confirmado').reduce((a,b)=>a+Number(b.price),0),n:act.length,cf:L.filter(b=>b.status=='confirmado').length,cc:L.filter(b=>b.status=='cancelado').length,ft:L.filter(b=>b.status=='faltou').length}}
 const dtxt=(a,b)=>b?((a>=b?'+':'')+Math.round((a-b)/b*100)+'% vs período anterior'):(a>0?'sem período anterior para comparar':'');
 const topN=(L,f,k,n=8)=>{const m={};L.forEach(b=>m[f(b)]=(m[f(b)]||0)+(k?k(b):1));return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,n)};
 const lines=(L,fm)=>L.length?L.map(([n,v])=>`<div class="bk"><span>${esc(n)}</span><b>${fm?fm(v):v}</b></div>`).join(''):'<p>Sem dados no período.</p>';
 const tile=x=>`<div class="tile"><b>${x[0]}</b><span>${x[1]}</span>${x[2]?`<em>${x[2]}</em>`:''}</div>`;
-const pbar=()=>`<div class="card"><div class="pills">${[['hoje','Hoje'],['semana','Semana'],['mes','Mês'],['custom','Período']].map(([k,l])=>`<button data-pm="${k}" class="${P.m==k?'on':''}">${l}</button>`).join('')}</div>${P.m=='custom'?`<div class="row" style="margin-top:8px;gap:10px;align-items:flex-end"><label style="flex:1;margin:0;font-size:12.5px;color:var(--mu)">De (início)<input type="date" class="fi" id="pa" value="${P.a}" style="margin-top:4px"></label><label style="flex:1;margin:0;font-size:12.5px;color:var(--mu)">Até (fim)<input type="date" class="fi" id="pz" value="${P.b}" style="margin-top:4px"></label></div>${P.a&&P.b&&P.a>P.b?'<p class="fine" style="color:#c92a2a;margin:6px 0 0">A data de início precisa ser antes da data de fim.</p>':''}`:''}</div>`;
-function pwire(el,fn){el.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{P.m=b.dataset.pm;if(P.m=='custom'&&!(P.a&&P.b)){const t=new Date(),td=key(t);P.a=addD(td,-t.getDay());P.b=td}fn()});const a=el.querySelector('#pa'),z=el.querySelector('#pz');if(a)a.onchange=()=>{P.a=a.value;fn()};if(z)z.onchange=()=>{P.b=z.value;fn()}}
+const pcore=()=>{perLoad();const r=perR(P),L=perLab(P,r),ws=wkStart();return `<div class="pills perpl">${[['hoje','Hoje'],['semana','Semana'],['quinzena','Quinzena'],['mes','Mês'],['ult7','7 dias'],['custom','Período']].map(([k,l])=>`<button type="button" data-pm="${k}" class="${P.m==k?'on':''}">${l}</button>`).join('')}</div>
+  <div class="pnav"><button type="button" data-po="-1" aria-label="Período anterior">‹</button><div><b>${L.t}</b><small>${L.r}</small></div><button type="button" data-po="1" aria-label="Próximo período">›</button></div>
+  ${P.o?'<button type="button" class="pnow" data-po="0">Voltar para o atual</button>':''}
+  ${P.m=='semana'?`<label class="pws">Minha semana começa no(a) <select data-pws>${WSN.map((n,i)=>`<option value="${i}" ${i==ws?'selected':''}>${n}</option>`).join('')}</select></label>`:''}
+  ${P.m=='custom'?`<div class="row" style="margin-top:8px;gap:10px;align-items:flex-end"><label style="flex:1;margin:0;font-size:12.5px;color:var(--mu)">De (início)<input type="date" class="fi" data-pa value="${P.a}" style="margin-top:4px"></label><label style="flex:1;margin:0;font-size:12.5px;color:var(--mu)">Até (fim)<input type="date" class="fi" data-pz value="${P.b}" style="margin-top:4px"></label></div>${P.a&&P.b&&P.a>P.b?'<p class="fine" style="color:#c92a2a;margin:6px 0 0">A data de início precisa ser antes da data de fim.</p>':''}`:''}`};
+const pbar=()=>`<div class="card perb">${pcore()}</div>`;
+function pwire(el,fn){el.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{P.m=b.dataset.pm;P.o=0;if(P.m=='custom'&&!(P.a&&P.b)){const r=perR({m:'semana'});P.a=r[0];P.b=key(new Date())}perSave();fn()});
+  el.querySelectorAll('[data-po]').forEach(b=>b.onclick=()=>{const v=+b.dataset.po;P.o=v?(+P.o||0)+v:0;fn()});
+  const a=el.querySelector('[data-pa]'),z=el.querySelector('[data-pz]'),w=el.querySelector('[data-pws]');if(a)a.onchange=()=>{P.a=a.value;P.o=0;perSave();fn()};if(z)z.onchange=()=>{P.b=z.value;P.o=0;perSave();fn()};
+  if(w)w.onchange=async()=>{const v=+w.value;try{localStorage.setItem('agws:'+shop.slug,v)}catch(_){}try{if(window.EQ&&EQ.setSet)await EQ.setSet({...EQ.set(),week_start:v})}catch(_){}fn()}}
 const fail=el=>{el.innerHTML='<div class="card"><h3>Não foi possível carregar</h3><p>Confira sua conexão e abra a aba de novo.</p></div>'};
 async function painel(){const el=$('#t-r');el.innerHTML='<div class="card"><p>Carregando…</p></div>';if(!await load())return fail(el);await loadX();drawPainel()}
 async function freeCard(){const mn=t=>{const q=t.split(':');return +q[0]*60+ +q[1]},hh=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),nw=new Date(),td=key(nw),tm_=key(new Date(nw.getTime()+864e5)),nm=nw.getHours()*60+nw.getMinutes(),ds=(shop.days||'1,2,3,4,5,6').split(',').map(Number),lf=shop.lunch_from*60,lt=shop.lunch_to*60;
@@ -2108,7 +2141,7 @@ const dmy=k=>String(k||'').split('-').reverse().join('/');
 let AJ=[],F={per:'mes',a:'',b:'',bar:'',show:'aberto',open:''};
 const td=()=>key(new Date());
 const mon=o=>{const t=new Date(),d=new Date(t.getFullYear(),t.getMonth()+o,1),e=new Date(t.getFullYear(),t.getMonth()+o+1,0);return[key(d),key(e)]};
-const R=()=>F.per=='passado'?mon(-1):F.per=='custom'&&F.a&&F.b&&F.a<=F.b?[F.a,F.b]:mon(0);
+const R=()=>rng();
 const ST=()=>(window.EQ&&EQ.set())||{},PV=()=>(window.EQ&&EQ.priv())||{};
 const KM={nao:0,dividir:.5,descontar:1},KT={nao:'Taxa do cartão não é descontada',dividir:'Taxa do cartão dividida meio a meio',descontar:'Taxa do cartão descontada do profissional'};
 const AK={vale:'Vale / adiantamento',bonus:'Bonificação',desconto:'Desconto'};
@@ -2143,15 +2176,38 @@ function card(n,r){const t=calc(n,r,F.show=='aberto'?'nao':F.show),open=F.open==
 function draw(){const r=R(),ns=team(),sel=F.bar&&ns.includes(F.bar)?[F.bar]:ns,st=ST(),hist=CP.filter(p=>!F.bar||p.barber===F.bar).slice(0,30);
   const tot=sel.reduce((a,n)=>a+calc(n,r,F.show=='aberto'?'nao':F.show).total,0);
   wr.innerHTML=`<div class="cmin"><div class="cmtop"><button type="button" class="cmbk" data-cmx aria-label="Voltar">←</button><div><h2>Comissões</h2><small>${dmy(r[0])} a ${dmy(r[1])}</small></div><button type="button" class="cmgear" data-cmcfg>Regras</button></div>
-  <div class="card cmf"><div class="cmseg">${[['mes','Este mês'],['passado','Mês passado'],['custom','Período']].map(([k,l])=>`<button type="button" data-cmper="${k}" class="${F.per==k?'on':''}">${l}</button>`).join('')}</div>
-  ${F.per=='custom'?`<div class="row"><input type="date" class="fi" id="cma" value="${F.a||r[0]}"><input type="date" class="fi" id="cmb" value="${F.b||r[1]}"></div>`:''}
+  ${fechCard()}<div class="card cmf">${pcore()}
   <div class="row"><select class="fi" id="cmbar"><option value="">Todos os profissionais</option>${ns.map(n=>`<option ${F.bar===n?'selected':''}>${esc(n)}</option>`).join('')}</select>
   <select class="fi" id="cmsh">${[['aberto','Em aberto'],['pagas','Pagas'],['todas','Todas']].map(([k,l])=>`<option value="${k}" ${F.show==k?'selected':''}>${l}</option>`).join('')}</select></div>
   <p class="fine">${KT[st.fee_mode||'nao']}${+st.fee_card?' ('+String(st.fee_card).replace('.',',')+'% da maquininha)':''} · ${st.products?'produtos entram na comissão ('+(+st.prod_pct||0)+'%)':'comissão só sobre serviços'}</p></div>
   ${sel.length>1?`<div class="cmsum"><span>${F.show=='pagas'?'Total pago':'Total a pagar para a equipe'}</span><b>${brl(tot)}</b></div>`:''}
   ${sel.map(n=>card(n,r)).join('')||'<div class="card"><p>Cadastre os profissionais no Perfil, em Equipe.</p></div>'}
   <div class="card"><h3>Extrato de pagamentos</h3>${hist.length?hist.map(p=>`<div class="bk"><div><b>${esc(p.barber)}</b> ${brl(p.amount)}<br><small>${dmy(p.period_from)} a ${dmy(p.period_to)} · pago em ${new Date(p.paid_at||Date.now()).toLocaleDateString('pt-BR')}${p.method?' · '+esc(p.method):''}</small></div><button type="button" class="lnk" data-cmrc="${p.id}">Recibo</button></div>`).join(''):'<p class="fine">Nenhum pagamento registrado ainda.</p>'}</div></div>`;
-  wr.classList.add('on');document.documentElement.classList.add('cmon')}
+  wr.classList.add('on');document.documentElement.classList.add('cmon');pwire(wr,draw)}
+
+/* fechamento do período de pagamento (toda semana, a cada 15 dias ou todo mês) */
+const CYC={semanal:['semana','Toda semana','a semana','esta semana'],quinzenal:['quinzena','A cada 15 dias','a quinzena','esta quinzena'],mensal:['mes','Todo mês','o mês','este mês']};
+const cyc=()=>CYC[ST().pay_cycle]||null;
+let FO=0;
+function fechRows(off){const c=cyc()||CYC.mensal,r=perR({m:c[0],o:off}),to=r[1]<td()?r[1]:td();return{c,r,to,rows:team().map(n=>({n,t:calc(n,[r[0],to],'nao')}))}}
+function fechCard(){const c=cyc();if(!c)return `<div class="card cmfech"><div><b>Fechamento da comissão</b><small>Diga de quanto em quanto tempo você paga a equipe e feche o período de todos de uma vez.</small></div><button type="button" class="btn" data-cmfech>Configurar</button></div>`;
+  const f=fechRows(0),tot=f.rows.reduce((a,x)=>a+Math.max(x.t.total,0),0),L=perLab({m:c[0]},f.r);
+  return `<div class="card cmfech"><div><b>Pagamento: ${c[1].toLowerCase()}</b><small>${L.t} (${L.r}) · ${brl(tot)} a pagar</small></div><button type="button" class="btn" data-cmfech>Fechar ${c[2]}</button></div>`}
+function fechSheet(){const c=cyc();
+  if(!c){sh.innerHTML=`<div><div class="gr"></div><h3>De quanto em quanto tempo você paga a equipe?</h3><p class="fine">O app separa a comissão nesse período e você fecha o pagamento de todos de uma vez.</p><div class="op" id="cfcyc">${Object.entries(CYC).map(([k,v])=>`<button type="button" data-cy="${k}"><b>${v[1]}</b><small>${k=='semanal'?'Ex.: de segunda a sábado (dá para escolher o dia em que a semana começa)':k=='quinzenal'?'Do dia 1 ao 15 e do 16 ao fim do mês':'Do dia 1 ao último dia do mês'}</small></button>`).join('')}</div><button type="button" class="btn ghost" data-cmc>Cancelar</button></div>`;sh.classList.add('on');return}
+  const f=fechRows(FO),L=perLab({m:c[0],o:FO},f.r),pay=f.rows.filter(x=>x.t.total>0),tot=pay.reduce((a,x)=>a+x.t.total,0);
+  sh.innerHTML=`<div><div class="gr"></div><h3>Fechar ${c[2]}</h3><div class="pnav" style="margin:4px 0 6px"><button type="button" data-fo="-1" aria-label="Anterior">‹</button><div><b>${L.t}</b><small>${L.r}${f.to<f.r[1]?' · até hoje':''}</small></div><button type="button" data-fo="1" aria-label="Próximo" ${FO>=0?'disabled style="opacity:.35"':''}>›</button></div>
+  ${f.rows.map(x=>`<label class="cfrow"><input type="checkbox" data-cfn="${esc(x.n)}" ${x.t.total>0?'checked':'disabled'}><div><b>${esc(x.n)}</b><small>${x.t.n} atendimento${x.t.n==1?'':'s'} · serviços ${brl(x.t.svc)}${x.t.prod?' · produtos '+brl(x.t.prod):''}${x.t.bonus?' · bônus '+brl(x.t.bonus):''}${x.t.vale?' · vales − '+brl(x.t.vale):''}${x.t.desc?' · descontos − '+brl(x.t.desc):''}</small></div><b class="v">${x.t.total>0?brl(x.t.total):x.t.total<0?'− '+brl(-x.t.total):'—'}</b></label>`).join('')||'<p class="fine">Cadastre os profissionais no Perfil, em Equipe.</p>'}
+  ${pay.length?`<label class="who" style="margin-top:12px"><small>Forma de pagamento</small><select class="fi" id="cfm2"><option>Pix</option><option>Dinheiro</option><option>Transferência</option><option>Outro</option></select></label><p class="fine">Cada pagamento fica registrado com recibo e não pode ser apagado. Os atendimentos desse período passam a contar como pagos.</p><p class="eqerr" id="cfe"></p><button type="button" class="btn" data-cfgo>Registrar ${pay.length} pagamento${pay.length>1?'s':''} · ${brl(tot)}</button>`:'<p class="fine" style="margin-top:12px">Nada em aberto para pagar nesse período.</p>'}
+  <button type="button" class="btn ghost" data-cfcy>Mudar frequência (${c[1].toLowerCase()})</button><button type="button" class="btn ghost" data-cmc>Fechar</button></div>`;sh.classList.add('on')}
+async function fechSave(b){const f=fechRows(FO),st=ST(),sel=[...sh.querySelectorAll('[data-cfn]:checked')].map(i=>i.dataset.cfn),m=sh.querySelector('#cfm2').value,done=[];b.disabled=true;b.textContent='Registrando…';
+  for(const x of f.rows.filter(x=>sel.includes(x.n)&&x.t.total>0)){const t=x.t,det={n:t.n,fat:t.fat,svc:t.svc,prod:t.prod,pfat:t.pfat,bonus:t.bonus,vale:t.vale,desc:t.desc,taxas:t.taxas,fee_mode:st.fee_mode||'nao',note:'Fechamento '+(f.c[2])};
+    const {data,error}=await sb.from('commission_payouts').insert({shop_id:shop.id,barber:x.n,period_from:f.r[0],period_to:f.to,amount:t.total,method:m,details:det,note:det.note}).select().single();
+    if(error){const e=sh.querySelector('#cfe');if(e)e.textContent='Não foi possível registrar o pagamento de '+x.n+'. Os anteriores foram registrados.';break}
+    if(data&&!CP.some(p=>p.id==data.id))CP.unshift(data);done.push(data)}
+  try{await loadX()}catch(_){}draw();
+  sh.innerHTML=`<div><div class="gr"></div><h3>${done.length} pagamento${done.length==1?'':'s'} registrado${done.length==1?'':'s'}</h3><p class="fine">Mande o extrato para cada profissional ou abra o recibo para imprimir.</p>${done.map(p=>`<div class="cfok"><div><b>${esc(p.barber)}</b><small style="display:block;color:var(--mu)">${brl(p.amount)} · ${esc(p.method||'')}</small></div><button type="button" class="btn ghost" data-cmrc="${p.id}">Recibo</button><button type="button" class="btn" data-cmwa="${p.id}">WhatsApp</button></div>`).join('')}<button type="button" class="btn ghost" data-cmc>Concluir</button></div>`;sh.classList.add('on')}
+async function setCyc(k){try{await EQ.setSet({...ST(),pay_cycle:k})}catch(_){}FO=0;draw();fechSheet()}
 
 async function openCm(n){await Promise.all([loadAJ(),window.EQ?EQ.load():0]);if(n)F.bar=n;draw();wr.scrollTop=0}
 const closeCm=()=>{wr.classList.remove('on');document.documentElement.classList.remove('cmon');try{drawFin()}catch(_){}};
@@ -2215,6 +2271,7 @@ wr.addEventListener('click',e=>{const t=e.target,g=s=>t.closest(s);let b;
   if(g('[data-cmx]'))return closeCm();if(g('[data-cmcfg]'))return cfgSheet();
   if(b=g('[data-cmper]')){F.per=b.dataset.cmper;return draw()}
   if(b=g('[data-cmop]')){F.open=F.open===b.dataset.cmop?'':b.dataset.cmop;return draw()}
+  if(g('[data-cmfech]')){FO=0;return fechSheet()}
   if(b=g('[data-cmaj]'))return ajSheet(b.dataset.cmaj);if(b=g('[data-cmpay]'))return paySheet(b.dataset.cmpay);if(b=g('[data-cmrc]'))return receipt(b.dataset.cmrc);
   if(b=g('[data-cmdel]')){(async()=>{const id=b.dataset.cmdel;const {error}=await sb.from('commission_adjustments').delete().eq('id',id);if(!error){AJ=AJ.filter(x=>x.id!=id);draw()}})();return}});
 wr.addEventListener('change',e=>{const t=e.target;if(t.id=='cmbar'){F.bar=t.value;F.open='';draw()}else if(t.id=='cmsh'){F.show=t.value;draw()}else if(t.id=='cma'){F.a=t.value;draw()}else if(t.id=='cmb'){F.b=t.value;draw()}});
@@ -2222,6 +2279,8 @@ sh.addEventListener('click',e=>{const t=e.target,g=s=>t.closest(s);let b;
   if(g('[data-cmc]'))return closeSh();
   if(b=g('#cmk [data-k]')){sh.querySelectorAll('#cmk button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(b=g('#cfm [data-m]')){sh.querySelectorAll('#cfm button').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(b=g('[data-cy]'))return setCyc(b.dataset.cy);if(b=g('[data-fo]')){if(b.disabled)return;FO=Math.min(0,FO+(+b.dataset.fo));return fechSheet()}
+  if(g('[data-cfcy]')){const c=ST().pay_cycle;EQ.set().pay_cycle=null;fechSheet();if(c)EQ.set().pay_cycle=c;return}if(b=g('[data-cfgo]'))return fechSave(b);if(b=g('[data-cmrc]'))return receipt(b.dataset.cmrc);
   if(b=g('[data-cmajs]'))return ajSave(b.dataset.cmajs);if(b=g('[data-cmpays]'))return paySave(b.dataset.cmpays,b);if(b=g('[data-cfs]'))return cfgSave(b);
   if(g('[data-cmpr]')){document.documentElement.classList.add('cmprint');setTimeout(()=>{window.print();setTimeout(()=>document.documentElement.classList.remove('cmprint'),500)},50);return}
   if(b=g('[data-cmwa]'))return waRec(b.dataset.cmwa)});
@@ -2229,7 +2288,7 @@ sh.addEventListener('click',e=>{const t=e.target,g=s=>t.closest(s);let b;
 /* no Financeiro: o cartão de comissões vira um resumo com atalho para a tela completa */
 const baseFin=drawFin;drawFin=function(){baseFin.apply(this,arguments);const el=$('#t-f');if(!el)return;
   const old=[...el.querySelectorAll('.card')].find(c=>{const h=c.querySelector('h3');return h&&/Por profissional e comiss/.test(h.textContent)});const pc=el.querySelector('#cpc');
-  const ns=team(),r=mon(0),rows=ns.map(n=>{const t=calc(n,[r[0],td()],'nao');return `<div class="bk"><div><b>${esc(n)}</b><br><small>${t.n} atendimento${t.n==1?'':'s'} em aberto este mês</small></div><button type="button" class="wa2" style="background:none;cursor:pointer" data-cmgo="${esc(n)}">${brl(t.total)}</button></div>`}).join('');
+  const ns=team(),r=rng(),r1=r[1]<td()?r[1]:td(),rows=ns.map(n=>{const t=calc(n,[r[0],r1],'nao');return `<div class="bk"><div><b>${esc(n)}</b><br><small>${t.n} atendimento${t.n==1?'':'s'} em aberto no período</small></div><button type="button" class="wa2" style="background:none;cursor:pointer" data-cmgo="${esc(n)}">${brl(t.total)}</button></div>`}).join('');
   const h=`<div class="card cmfin"><h3>Comissões da equipe</h3><p>O que cada profissional tem a receber, vales, bônus, pagamento e recibo.</p>${rows||'<p>Cadastre os profissionais no Perfil, em Equipe.</p>'}<button type="button" class="btn" data-cmgo="">Abrir comissões detalhadas</button></div>`;
   if(old)old.outerHTML=h;else el.insertAdjacentHTML('afterbegin',h);if(pc)pc.remove();
   el.querySelectorAll('[data-cmgo]').forEach(b=>b.onclick=()=>openCm(b.dataset.cmgo))};
