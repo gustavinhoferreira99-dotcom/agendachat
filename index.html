@@ -2934,5 +2934,29 @@ addEventListener('appinstalled',()=>{document.querySelectorAll('[data-instpc]').
 })();
 
 </script>
+<script>
+/* ===== Navegação rápida: reaproveita os dados já carregados em vez de baixar tudo de novo a cada toque ===== */
+(function(){
+if(typeof sb=='undefined'||!sb)return;
+const FRESH=60000;let LT=0,XT=0,LP=null,XP=null;
+const dirty=()=>{LT=0;XT=0};window.agDirty=dirty;
+/* qualquer gravação no banco invalida o que está guardado */
+const f0=sb.from.bind(sb);
+sb.from=function(t){const q=f0(t);['insert','update','upsert','delete'].forEach(m=>{const o=q[m];if(typeof o=='function')q[m]=function(){dirty();return o.apply(this,arguments)}});return q};
+const r0=sb.rpc.bind(sb);sb.rpc=function(){if(!/^(staff_bookings|staff_blocks|staff_commission|staff_push_on|my_staff)$/.test(arguments[0]))dirty();return r0.apply(null,arguments)};
+/* volta para o app depois de um tempo: busca de novo */
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')dirty()});
+if(typeof load=='function'){const L0=load;
+  load=function(){if(Date.now()-LT<FRESH&&typeof BK!='undefined'&&BK)return Promise.resolve(true);
+    if(LP)return LP;LP=L0.apply(this,arguments).then(ok=>{if(ok)LT=Date.now();LP=null;return ok},e=>{LP=null;throw e});return LP}}
+if(typeof loadX=='function'){const X0=loadX;
+  loadX=function(){if(Date.now()-XT<FRESH)return Promise.resolve();
+    if(XP)return XP;XP=X0.apply(this,arguments).then(()=>{XT=Date.now();XP=null},e=>{XP=null;throw e});return XP}}
+/* toque responde na hora (sem espera de zoom) e mostra que foi tocado */
+const st=document.createElement('style');st.textContent='button,a,[data-rt],[data-t],.chip,.rds{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.rdb button:active,.tabs button:active,.rdq button:active,.rds:active,.rdn:active{transform:scale(.95);transition:transform .06s}';
+document.head.appendChild(st);
+})();
+
+</script>
 </body>
 </html>
