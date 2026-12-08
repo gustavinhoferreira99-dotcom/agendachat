@@ -2234,7 +2234,7 @@ function paySheet(n){const r=R(),r2b=r[1]<td()?r[1]:td(),t=calc(n,[r[0],r2b],'na
   <p class="eqerr" id="cme"></p><button type="button" class="btn" data-cmpays="${esc(n)}">Registrar pagamento de ${brl(t.total)}</button><button type="button" class="btn ghost" data-cmc>Cancelar</button></div>`;sh.classList.add('on')}
 async function paySave(n,b){const r=R(),to=r[1]<td()?r[1]:td(),t=calc(n,[r[0],to],'nao'),st=ST();if(!(t.total>0))return;b.disabled=true;b.textContent='Registrando…';
   const det={n:t.n,fat:t.fat,svc:t.svc,prod:t.prod,pfat:t.pfat,bonus:t.bonus,vale:t.vale,desc:t.desc,taxas:t.taxas,fee_mode:st.fee_mode||'nao',note:sh.querySelector('#cmo').value.trim().slice(0,120)};
-  const {data,error}=await sb.from('commission_payouts').insert({shop_id:shop.id,barber:n,period_from:r[0],period_to:to,amount:t.total,method:sh.querySelector('#cmm').value,details:det,note:det.note||null}).select().single();
+  const {data,error}=await sb.from('commission_payouts').insert({shop_id:shop.id,barber:n,period_from:r[0],period_to:to,amount:t.total,method:sh.querySelector('#cmm').value,details:det,note:det.note||''}).select().single();
   if(error){sh.querySelector('#cme').textContent='Não foi possível registrar agora.';b.disabled=false;b.textContent='Tentar de novo';return}
   closeSh();try{await loadX()}catch(_){}if(data&&!CP.some(p=>p.id==data.id))CP.unshift(data);draw();receipt((data&&data.id)||CP[0].id)}
 
@@ -2420,14 +2420,14 @@ function sRow(b){const [t,c]=STT2[b.status]||['',''],ac=b.status=='agendado'||b.
 function sComm(){const C=SD.CM;if(!C)return '';const st=C.settings||{},k={nao:0,dividir:.5,descontar:1}[st.fee_mode]||0,fc=+st.fee_card||0,g=+C.pct||0,sv=C.svc||{};
   const r2=x=>Math.round(x*100)/100,PMx={dinheiro:'Dinheiro',pix:'Pix',cartao:'Cartão',credito:'Crédito',debito:'Débito'};
   const rows=(C.done||[]).map(b=>{const v=Number(b.paid_amount??b.price)||0,p=sv[b.svc]!=null&&sv[b.svc]!==''?+sv[b.svc]:g,fee=['cartao','credito','debito'].includes(b.pay_method)?v*fc/100*k:0;return{b,v,p,c:r2((v-fee)*p/100),fee:r2(fee)}});
-  const s=a=>a.reduce((x,y)=>x+y,0),aj=t=>r2(s((C.adj||[]).filter(x=>x.kind==t).map(x=>+x.amount))),com=r2(s(rows.map(x=>x.c))),tot=r2(com+aj('bonus')-aj('vale')-aj('desconto'));
+  const s=a=>a.reduce((x,y)=>x+y,0),aj=t=>r2(s((C.adj||[]).filter(x=>x.kind==t).map(x=>+x.amount))),pp=+st.prod_pct||0,pr=(st.products?(C.prod||[]):[]).map(x=>{const v=r2(+x.qty*Number(x.unit_price));return{x,v,c:r2(v*pp/100)}}),prc=r2(s(pr.map(x=>x.c))),com=r2(s(rows.map(x=>x.c))+prc),tot=r2(com+aj('bonus')-aj('vale')-aj('desconto'));
   const [m0,m1]=cmR(),pg=r2(s((C.paid||[]).filter(p=>p.to>=m0&&p.from<=m1).map(p=>+p.amount))),rest=r2(tot-pg);
   const mn=new Date(m0+'T12:00:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase()),dm=d=>String(d).slice(8,10)+'/'+String(d).slice(5,7);
   const KN={vale:'Vale',bonus:'Bônus',desconto:'Desconto'};
   return `<div class="card stcm"><div class="hd"><h3>Minha comissão</h3><span>${mn}</span></div>
   <div class="stseg"><button type="button" data-scm="0" class="${!SD.cmo?'on':''}">Este mês</button><button type="button" data-scm="-1" class="${SD.cmo==-1?'on':''}">Mês passado</button></div>
   <div class="stn"><div><small>Atendimentos</small><b>${rows.length}</b></div><div><small>Comissão</small><b>${brl(com)}</b></div><div><small>Vales e descontos</small><b>${brl(aj('vale')+aj('desconto'))}</b></div><div><small>Bônus</small><b>${brl(aj('bonus'))}</b></div></div>
-  <div class="sttot"><span>Total do mês</span><b>${brl(tot)}</b></div>
+  ${pr.length?`<p class="fine" style="margin:0 0 8px">Inclui ${brl(prc)} de comissão sobre ${pr.length} produto${pr.length>1?'s':''} vendido${pr.length>1?'s':''} (${pp}%).</p>`:''}<div class="sttot"><span>Total do mês</span><b>${brl(tot)}</b></div>
   <div class="strec"><div><small>Já recebido</small><b>${brl(pg)}</b></div><div><small>${rest>=0?'A receber':'Saldo'}</small><b class="${rest>0?'up':''}">${rest<0?'− ':''}${brl(Math.abs(rest))}</b></div></div>
   ${rows.length?`<details class="stdet"><summary>Ver atendimento por atendimento</summary>${rows.map(x=>`<div class="stdl"><div><b>${dm(x.b.day)} · ${esc(x.b.svc)}</b><small>${esc(x.b.name||'')} · ${brl(x.v)}${x.b.pay_method?' no '+(PMx[x.b.pay_method]||x.b.pay_method):''} · ${x.p}%${x.fee?' (desconta taxa do cartão)':''}</small></div><b>${brl(x.c)}</b></div>`).join('')}</details>`:'<p class="fine">Nenhum atendimento concluído neste mês ainda.</p>'}
   ${(C.adj||[]).length?`<details class="stdet"><summary>Vales, bônus e descontos</summary>${C.adj.map(a=>`<div class="stdl"><div><b>${KN[a.kind]||a.kind} · ${dm(a.day)}</b><small>${esc(a.note||'')}</small></div><b class="${a.kind=='bonus'?'up':'dn'}">${a.kind=='bonus'?'':'− '}${brl(a.amount)}</b></div>`).join('')}</details>`:''}
