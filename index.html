@@ -3434,10 +3434,11 @@ sh.addEventListener('click',async e=>{const id=e.target.id;if(!C)return;
   if(id!='nbgo')return;read();const v=C.v,er=sh.querySelector('#nbe'),s=services(C.shop)[v.si];
   if(!v.name.trim()){er.textContent='Digite o nome do cliente.';sh.querySelector('#nbn').focus();return}
   if(!s||!v.time){er.textContent='Escolha o serviço e o horário.';return}
+  {const dg=String(v.phone||'').replace(/\D/g,'');if(dg&&dg.length<10){er.textContent='WhatsApp incompleto. Digite com DDD ou deixe em branco.';sh.querySelector('#nbp').focus();return}}
   const b=e.target;b.disabled=true;b.textContent='Salvando…';
   const row={shop_id:C.shop.id,day:v.day,slot:v.time,svc:s.n,price:s.p,dur:s.d,barber:v.bar,name:v.name.trim(),phone:String(v.phone||'').replace(/\D/g,''),deposit:'no',cancel_token:crypto.randomUUID()};
   const q=sb.from('bookings').insert(row);const {data,error}=C.who=='own'?await q.select():await q;
-  if(error){b.disabled=false;b.textContent='Salvar agendamento';er.textContent=/overlap|ocupad|conflit/i.test(error.message||'')?'Esse horário acabou de ser ocupado. Escolha outro.':'Não foi possível salvar agora. Tente de novo.';return}
+  if(error){b.disabled=false;b.textContent='Salvar agendamento';const em=String(error.message||'');er.textContent=/overlap|ocupad|conflit|horario/i.test(em)?'Esse horário já está ocupado para esse profissional. Escolha outro.':/phone|telefone/i.test(em)?'Confira o WhatsApp do cliente (com DDD) ou deixe em branco.':/row-level|policy|permission/i.test(em)?'Sem permissão para agendar nessa agenda. Fale com o dono da barbearia.':'Não foi possível salvar agora. Confira a internet e tente de novo.';console.warn('nb',em);return}
   const wa=row.phone.length>=10?`https://wa.me/${row.phone.length<=11?'55'+row.phone:row.phone}?text=${encodeURIComponent(`Olá, ${row.name.split(' ')[0]}! Seu horário na ${C.shop.name} está marcado: ${s.n}, ${lab(new Date(v.day+'T12:00:00')).toLowerCase()} às ${v.time}${C.bars.length>1?' com '+v.bar:''}. Até lá!`)}`:'';
   sh.innerHTML=`<div><div class="gr"></div><div class="nbok"><i>✅</i><b>Agendado!</b><p>${esc(row.name)} · ${esc(s.n)}<br>${lab(new Date(v.day+'T12:00:00'))} às ${v.time}${C.bars.length>1?' com '+esc(v.bar):''}</p></div>
   ${wa?`<a class="btn" href="${wa}" target="_blank" rel="noopener" style="display:block;text-align:center;background:#1fa855;text-decoration:none;color:#fff">Mandar confirmação no WhatsApp do cliente</a>`:''}<button class="btn ghost" data-nbx style="margin-top:8px">Fechar</button></div>`;
