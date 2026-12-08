@@ -1068,7 +1068,11 @@ async function start(){msgs.innerHTML='';S={};cur=null;
   return askSvc()}
 async function askSvc(){await say('Qual serviço você quer?');ask(svcs().map(s=>({t:`${s.n} (${brl(s.p)})`,v:s})),chooseSvc)}
 const addons=()=>(cfg.addons||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{let a=l.split('|').map(s=>s.trim());if(a.length==1){const m=l.match(/^(.*?)\s*(?:R\$\s*)?(\d+(?:[.,]\d{1,2})?)\s*(?:reais)?\s*$/i);if(m&&m[1])a=[m[1].replace(/[-–:]+$/,'').trim(),m[2]]}return a}).filter(a=>a[0]).map(a=>({n:a[0],p:parseFloat(String(a[1]||'0').replace(/[^\d,.]/g,'').replace(',','.'))||0,d:parseInt(a[2])||0})).slice(0,8);
-async function chooseSvc(s){S.base=s;const ad=addons();if(!ad.length)return afterSvc(s);
+const svNn=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),svCat=x=>{x=svNn(x);const c=[];if(/corte|cabelo|degrad|social|tesoura|maquina|navalhad|infantil|crianca/.test(x))c.push('corte');if(/barba/.test(x))c.push('barba');if(/sobrancelha/.test(x))c.push('sobr');if(/pezinho|acabamento/.test(x))c.push('pez');if(!c.length)c.push(x.trim());return c};
+const svCombo=c=>{const u=[...new Set(c.n.split(' + ').flatMap(svCat))].sort().join();const k=svcs().filter(x=>/\+|combo/.test(svNn(x.n))&&x.p>0&&x.p<c.p&&[...new Set(svCat(x.n))].sort().join()==u).sort((a,b)=>a.p-b.p)[0];return k?{n:k.n,p:k.p,d:Math.max(k.d,c.d),t:true}:c};
+const svUp=s=>{const nn=svNn,cat=x=>{x=nn(x);const c=[];if(/corte|cabelo|degrad|social|tesoura|maquina|navalhad|infantil|crianca/.test(x))c.push('corte');if(/barba/.test(x))c.push('barba');if(/sobrancelha/.test(x))c.push('sobr');if(/pezinho|acabamento/.test(x))c.push('pez');if(!c.length)c.push(x.trim());return c};
+  const mine=cat(s.n);return svcs().filter(x=>x.n!=s.n&&x.p>0&&!/\+|combo|plano|pacote|\be\b.*\be\b/.test(nn(x.n))&&!cat(x.n).some(c=>mine.includes(c))).slice(0,4).map(x=>({n:x.n,p:x.p,d:x.d}))};
+async function chooseSvc(s){S.base=s;const ad=addons().length?addons():svUp(s);if(!ad.length)return afterSvc(s);
   await say(`Quer aproveitar e adicionar algo ao seu ${s.n}? Toque para marcar e depois em Continuar.`);
   const w=document.createElement('div');w.className='chips';const sel=new Set(),bs=[];
   ad.forEach((x,i)=>{const c=document.createElement('button');c.className='chip';c.type='button';const lb=()=>x.p>0?`${x.n} (+ ${brl(x.p)})`:x.n;c.textContent='+ '+lb();c.onclick=()=>{sel.has(i)?sel.delete(i):sel.add(i);c.style.background=sel.has(i)?'var(--ac)':'';c.style.color=sel.has(i)?'var(--on)':'';c.textContent=(sel.has(i)?'✓ ':'+ ')+lb()};w.appendChild(c)});
@@ -1077,7 +1081,7 @@ async function chooseSvc(s){S.base=s;const ad=addons();if(!ad.length)return afte
   const fin=async ch=>{cur=null;w.remove();const g=ad.filter((_,i)=>ch.includes(i));
     if(!g.length){add('Não, obrigado','u');return afterSvc(s)}
     add('Adicionar: '+g.map(x=>x.n).join(', '),'u');const ex=g.reduce((t,x)=>t+x.d,0);
-    const c={n:s.n+' + '+g.map(x=>x.n).join(' + '),p:s.p+g.reduce((t,x)=>t+x.p,0),d:s.d+ex,t:s.t||ex>0};
+    let c={n:s.n+' + '+g.map(x=>x.n).join(' + '),p:s.p+g.reduce((t,x)=>t+x.p,0),d:s.d+ex,t:s.t||ex>0};if(!addons().length){const k=svCombo(c);if(k!==c){await say(`Boa! Para essa combinação temos o ${k.n} por ${brl(k.p)}, sai mais em conta que separado (${brl(c.p)}).`);c=k}}
     await say(`Combinado: ${c.n}, total ${brl(c.p)}.`);return afterSvc(c)};
   go.onclick=()=>fin([...sel]);no.onclick=()=>fin([]);w.append(go,no);cur={opts:[],fn:()=>{},w};msgs.appendChild(w);scroll()}
 async function afterSvc(s){S.svc=s;const b0=barbers(),bf=b0.filter(n=>proDay&&proDoes(cfg,n,(S.base||s).n)),b=bf.length?bf:b0;
