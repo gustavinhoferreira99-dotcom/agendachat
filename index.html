@@ -856,6 +856,7 @@ html.cxprinting #cxprint.cupom{width:72mm;font:11px/1.35 monospace;padding:4mm}h
 .bioc-ed{padding:4px 0 12px}
 .add-wrap{display:flex;flex-direction:column;gap:8px;align-self:stretch}.add-car .chip.svk{position:relative}.add-ck{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-style:normal;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;z-index:2}
 .add-car .chip.svk.add-on{border-color:var(--ac)!important;box-shadow:inset 0 0 0 2px var(--ac)!important;background:color-mix(in srgb,var(--ac) 14%,var(--sf))!important}.add-car .chip.svk.add-on .add-ck{background:var(--ac)}.add-act{flex-direction:row;flex-wrap:wrap}
+.bye{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}.bye-c{max-width:360px}.bye-lg{width:96px;height:96px;border-radius:50%;margin:0 auto 18px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:48px;background:var(--sf);border:2px solid var(--bd)}.bye-lg img{width:100%;height:100%;object-fit:cover}.bye b{display:block;font-size:24px;margin-bottom:8px;color:var(--tx)}.bye p{color:var(--mu);font-size:15.5px;line-height:1.5;margin:0 0 10px}.bye p strong{color:var(--tx)}.bye-s{font-size:13px!important}.bye-v{margin-top:14px;background:none;border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:11px 16px;font:inherit;cursor:pointer}
 </style>
 <!-- Pixel da Meta (Agendachat Divulgação + conjunto da conta de anúncios 999866409577770). Não carrega nas páginas de agendamento dos clientes das barbearias (?s=). -->
 <script>
@@ -3366,7 +3367,10 @@ confirmBooking=async function(v){let snap=null,okBook=false;
           [['Serviço',tk.svc?tk.svc+(tk.p?' ('+brl(tk.p)+')':''):''],['Profissional',tk.b],['Quando',tk.d?lab(tk.d)+' às '+tk.t:'']].filter(x=>x[1]).map(x=>`<div class="fin-r"><span>${x[0]}</span><b style="display:inline;font-size:14px;margin:0">${esc(String(x[1]))}</b></div>`).join('')+
           `<p style="margin-top:8px">Chegue 5 minutos antes. Até lá, ${esc(String(tk.n||'').split(' ')[0])}! 👋</p>`;
         msgs.appendChild(d);scroll();
-        a0([{t:'Novo agendamento',v:1},{t:'Cancelar este horário',v:2}],x=>fn(x))};
+        a0([{t:'Sair',v:9},{t:'Novo agendamento',v:1},{t:'Cancelar este horário',v:2}],x=>x==9?bye(tk):fn(x));try{const c=cur&&cur.w&&cur.w.querySelector('.chip');if(c)c.classList.add('fin-go')}catch(_){}};
+      const bye=t=>{const o=document.createElement('div');o.className='bye';const lg=cfg.logo_url?`<img src="${esc(cfg.logo_url)}" alt="">`:esc(cfg.emoji||'💈');
+        o.innerHTML=`<div class="bye-c"><div class="bye-lg">${lg}</div><b>Tudo certo${t.n?', '+esc(String(t.n).split(' ')[0]):''}! ✅</b><p>Seu horário está marcado${t.d?' para <strong>'+lab(t.d).toLowerCase()+' às '+esc(t.t)+'</strong>':''}.<br>Pode fechar esta tela.</p><p class="bye-s">Até lá! · ${esc(cfg.name)}</p><button type="button" class="bye-v">Voltar para a conversa</button></div>`;
+        document.body.appendChild(o);o.querySelector('.bye-v').onclick=()=>{o.remove();ask([{t:'Sair',v:9},{t:'Novo agendamento',v:1},{t:'Cancelar este horário',v:2}],x=>x==9?bye(t):fn(x))};setTimeout(()=>{try{window.close()}catch(_){}},400)};
       a0([{t:'✅ Finalizar agendamento',v:3},...opts],x=>x==3?fin():fn(x));
       try{const w=cur&&cur.w,b=w&&w.querySelector('.chip');if(b)b.classList.add('fin-go')}catch(_){}
       return}
