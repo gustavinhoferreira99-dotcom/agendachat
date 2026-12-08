@@ -3303,5 +3303,61 @@ if(typeof panel=='function'){const p0=panel;panel=function(){const r=p0.apply(th
 })();
 
 </script>
+<script>
+/* ===== Adicionais digitáveis (nome + valor, sem barrinhas) ===== */
+(function(){
+const st=document.createElement('style');st.textContent=`.adr{display:grid;grid-template-columns:1fr 1fr 34px;gap:6px;align-items:center;margin:0 0 8px;padding:8px;border:1px solid var(--bd);border-radius:14px;background:var(--sf)}.adr>.fi:first-child{grid-column:1/3}.adr .fi{margin:0;padding:10px;min-width:0}.adr .adv{position:relative}.adr .adv span{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:13px;pointer-events:none}.adr .adv .fi{padding-left:32px;width:100%}
+.adr select.fi{grid-column:2/4}.adr button{grid-row:1;grid-column:3;border:0;background:none;color:var(--mu);font-size:22px;cursor:pointer;padding:4px;line-height:1}.adh{display:none}`;document.head.appendChild(st);
+const MIN=[0,5,10,15,20,30,45,60];
+const parse=t=>String(t||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{let a=l.split('|').map(s=>s.trim());
+  if(a.length==1){const m=l.match(/^(.*?)\s*(?:R\$\s*)?(\d+(?:[.,]\d{1,2})?)\s*(?:reais)?\s*$/i);a=m&&m[1]?[m[1].replace(/[-–:]+$/,'').trim(),m[2]]:[l]}
+  return{n:a[0]||'',p:a[1]?String(a[1]).replace(/[^\d,.]/g,''):'',d:parseInt(a[2])||0}});
+const money=v=>{const n=parseFloat(String(v).replace(/\./g,'').replace(',','.'));return isFinite(n)&&n>0?String(Math.round(n*100)/100).replace('.',','):''};
+let R=[];
+function save(){const ta=document.getElementById('f-addons');const t=R.filter(r=>r.n.trim()).map(r=>{const p=money(r.p)||'0';return r.d?`${r.n.trim()} | ${p} | ${r.d}`:`${r.n.trim()} | ${p}`}).join('\n');
+  shop.addons=t;if(ta)ta.value=t;persist()}
+function row(r,i){return `<div class="adr" data-ai="${i}"><input class="fi" data-af="n" maxlength="40" placeholder="Nome (ex.: Sobrancelha)" value="${esc(r.n)}"><button type="button" data-ax aria-label="Remover">×</button><div class="adv"><span>R$</span><input class="fi" data-af="p" inputmode="decimal" maxlength="8" placeholder="0,00" value="${esc(r.p)}"></div><select class="fi" data-af="d">${MIN.map(m=>`<option value="${m}" ${m==r.d?'selected':''}>${m?'+'+m+' min':'Sem tempo'}</option>`).join('')}</select></div>`}
+function draw(){const box=document.getElementById('adbox');if(!box)return;if(!R.length)R=[{n:'',p:'',d:0}];
+  box.innerHTML=`<div class="adh"><span>Nome</span><span>Valor</span><span>Tempo extra</span><span></span></div>${R.map(row).join('')}<button type="button" class="btn ghost" data-aadd style="margin-top:4px">+ Adicionar outro</button>`}
+function mount(){const ta=document.getElementById('f-addons');if(!ta||typeof shop=='undefined'||!shop)return;ta.hidden=true;
+  const help=ta.previousElementSibling;if(help&&help.classList.contains('fine'))help.textContent='Depois que o cliente escolhe o serviço, o chat oferece estes extras e soma no total. Digite o nome e o valor de cada um.';
+  let box=document.getElementById('adbox');if(!box){box=document.createElement('div');box.id='adbox';ta.after(box);
+    box.addEventListener('input',e=>{const f=e.target.dataset.af,i=+e.target.closest('[data-ai]')?.dataset.ai;if(!f||isNaN(i))return;R[i][f]=f=='d'?+e.target.value:e.target.value;clearTimeout(box._t);box._t=setTimeout(save,600)});
+    box.addEventListener('change',e=>{if(e.target.dataset.af=='d'){const i=+e.target.closest('[data-ai]').dataset.ai;R[i].d=+e.target.value;save()}if(e.target.dataset.af=='p'){const i=+e.target.closest('[data-ai]').dataset.ai;R[i].p=money(e.target.value);e.target.value=R[i].p;save()}});
+    box.addEventListener('click',e=>{if(e.target.closest('[data-aadd]')){R.push({n:'',p:'',d:0});draw();const l=box.querySelectorAll('[data-af=n]');l[l.length-1].focus();return}
+      const x=e.target.closest('[data-ax]');if(x){R.splice(+x.closest('[data-ai]').dataset.ai,1);draw();save()}})}
+  R=parse(shop.addons);draw()}
+if(typeof window.svUi=='function'){const s0=window.svUi;window.svUi=function(){const r=s0.apply(this,arguments);try{if(!document.getElementById('adbox')||svUi._shop!==shop){svUi._shop=shop;mount()}}catch(_){}return r}}
+})();
+
+/* ===== Fim do agendamento: botão "Finalizar agendamento" e aviso no WhatsApp como opcional ===== */
+(function(){
+const st=document.createElement('style');st.textContent=`.fin-ok{background:color-mix(in srgb,#16a34a 14%,var(--bot));border:1.5px solid color-mix(in srgb,#16a34a 55%,transparent);border-radius:18px;padding:14px 16px;max-width:88%;align-self:flex-start}
+.fin-ok b{display:block;font-size:16px;margin-bottom:4px}.fin-ok p{margin:0;font-size:14.5px;line-height:1.45}.fin-ok .fin-r{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed color-mix(in srgb,var(--tx) 18%,transparent);padding:7px 0;font-size:14px}.fin-ok .fin-r:first-of-type{margin-top:8px}.fin-ok .fin-r span{color:var(--mu)}
+#msgs .chip.fin-go{background:#16a34a;color:#fff;border-color:#16a34a;font-weight:700}`;document.head.appendChild(st);
+if(typeof confirmBooking!='function'||typeof ask!='function')return;
+const c0=confirmBooking;
+confirmBooking=async function(v){let snap=null,okBook=false;
+  const a0=ask;
+  ask=function(opts,fn){
+    if(opts&&opts.length==2&&opts[0].v==2&&opts[1].v==1&&/Cancelar este hor/.test(opts[0].t)){ask=a0;okBook=true;
+      const tk=(typeof S!='undefined'&&S)?{svc:S.svc&&S.svc.n,p:S.svc&&S.svc.p,b:S.barber,d:S.day,t:S.time,n:S.name}:{};
+      const wl=[...document.querySelectorAll('#msgs a.m.b.wa')].filter(a=>/Avisar a barbearia/.test(a.textContent)).pop();
+      if(wl)wl.textContent='Avisar a barbearia no WhatsApp (opcional)';
+      const fin=async()=>{
+        const d=document.createElement('div');d.className='fin-ok';
+        d.innerHTML=`<b>✅ Agendamento finalizado!</b><p>Está tudo certo. Seu horário já está na agenda da barbearia, não precisa fazer mais nada.</p>`+
+          [['Serviço',tk.svc?tk.svc+(tk.p?' ('+brl(tk.p)+')':''):''],['Profissional',tk.b],['Quando',tk.d?lab(tk.d)+' às '+tk.t:'']].filter(x=>x[1]).map(x=>`<div class="fin-r"><span>${x[0]}</span><b style="display:inline;font-size:14px;margin:0">${esc(String(x[1]))}</b></div>`).join('')+
+          `<p style="margin-top:8px">Chegue 5 minutos antes. Até lá, ${esc(String(tk.n||'').split(' ')[0])}! 👋</p>`;
+        msgs.appendChild(d);scroll();
+        a0([{t:'Novo agendamento',v:1},{t:'Cancelar este horário',v:2}],x=>fn(x))};
+      a0([{t:'✅ Finalizar agendamento',v:3},...opts],x=>x==3?fin():fn(x));
+      try{const w=cur&&cur.w,b=w&&w.querySelector('.chip');if(b)b.classList.add('fin-go')}catch(_){}
+      return}
+    return a0.apply(this,arguments)};
+  try{return await c0.apply(this,arguments)}finally{if(!okBook&&ask!==a0){/* fluxo seguiu outro caminho (sinal, erro): mantém o ask interceptado só até o fim desta chamada */ask=a0}}};
+})();
+
+</script>
 </body>
 </html>
