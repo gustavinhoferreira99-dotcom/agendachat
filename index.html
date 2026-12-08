@@ -1067,11 +1067,11 @@ async function start(){msgs.innerHTML='';S={};cur=null;
   const up=mine();if(up.length){const u=up[0];await say(`Você já tem um horário marcado: ${lab(new Date(u.day+'T12:00:00')).toLowerCase()} às ${u.slot} (${u.svc}).`);ask([{t:'Cancelar esse horário',v:2},{t:'Fazer outro agendamento',v:1}],v=>v==2?cancelMine(u.t):askSvc());return}
   return askSvc()}
 async function askSvc(){await say('Qual serviço você quer?');ask(svcs().map(s=>({t:`${s.n} (${brl(s.p)})`,v:s})),chooseSvc)}
-const addons=()=>(cfg.addons||'').split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(a=>a[0]).map(a=>({n:a[0],p:parseFloat((a[1]||'0').replace(',','.'))||0,d:parseInt(a[2])||0})).slice(0,8);
+const addons=()=>(cfg.addons||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{let a=l.split('|').map(s=>s.trim());if(a.length==1){const m=l.match(/^(.*?)\s*(?:R\$\s*)?(\d+(?:[.,]\d{1,2})?)\s*(?:reais)?\s*$/i);if(m&&m[1])a=[m[1].replace(/[-–:]+$/,'').trim(),m[2]]}return a}).filter(a=>a[0]).map(a=>({n:a[0],p:parseFloat(String(a[1]||'0').replace(/[^\d,.]/g,'').replace(',','.'))||0,d:parseInt(a[2])||0})).slice(0,8);
 async function chooseSvc(s){S.base=s;const ad=addons();if(!ad.length)return afterSvc(s);
   await say(`Quer aproveitar e adicionar algo ao seu ${s.n}? Toque para marcar e depois em Continuar.`);
   const w=document.createElement('div');w.className='chips';const sel=new Set(),bs=[];
-  ad.forEach((x,i)=>{const c=document.createElement('button');c.className='chip';c.type='button';c.textContent=`+ ${x.n} (${brl(x.p)})`;c.onclick=()=>{sel.has(i)?sel.delete(i):sel.add(i);c.style.background=sel.has(i)?'var(--ac)':'';c.style.color=sel.has(i)?'var(--on)':'';c.textContent=(sel.has(i)?'✓ ':'+ ')+`${x.n} (${brl(x.p)})`};w.appendChild(c)});
+  ad.forEach((x,i)=>{const c=document.createElement('button');c.className='chip';c.type='button';const lb=()=>x.p>0?`${x.n} (+ ${brl(x.p)})`:x.n;c.textContent='+ '+lb();c.onclick=()=>{sel.has(i)?sel.delete(i):sel.add(i);c.style.background=sel.has(i)?'var(--ac)':'';c.style.color=sel.has(i)?'var(--on)':'';c.textContent=(sel.has(i)?'✓ ':'+ ')+lb()};w.appendChild(c)});
   const go=document.createElement('button');go.className='chip';go.type='button';go.style.cssText='background:var(--ac);color:var(--on)';go.textContent='Continuar';
   const no=document.createElement('button');no.className='chip';no.type='button';no.textContent='Não, obrigado';
   const fin=async ch=>{cur=null;w.remove();const g=ad.filter((_,i)=>ch.includes(i));
