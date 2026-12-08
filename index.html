@@ -1019,7 +1019,7 @@ try{if(sb&&localStorage.getItem('ag:kit')==='1')sb.auth.getSession().then(({data
 const q=new URLSearchParams(location.search),slug=q.get('s');
 let cfg={name:'AgendaChat',emoji:'💈',color:'#a4262c'},shop=null,uemail='',S={},cur=null,tm;
 const msgs=$('#msgs'),inp=$('#inp');
-const SCOLS='id,owner,slug,name,emoji,color,wa,open,close,services,barbers,plan,created_at,logo_url,tagline,address,instagram,plan_until,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url,barber_photos,addons,staff,svc_photos,bio_cfg';
+const SCOLS='id,owner,slug,name,emoji,color,wa,open,close,services,barbers,plan,created_at,logo_url,tagline,address,instagram,plan_until,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url,barber_photos,addons,staff,svc_photos,bio_cfg,chat_bg';
 const brl=n=>'R$ '+(Number(n)||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const show=id=>{document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==id));const a=document.querySelector('.app');a.classList.toggle('wide',id=='v-land');a.classList.toggle('chat',id=='v-chat')};
 const msg=(t,x)=>{$('#mt').textContent=t;$('#mx').textContent=x;show('v-msg')};
@@ -1207,8 +1207,8 @@ $('#on-go').onclick=async()=>{const name=$('#on-name').value.trim(),s=$('#on-slu
   const w=$('#on-wa').value.trim();const {error:we}=await sb.from('shops').update({wa:w}).eq('id',shop.id);if(!we)shop.wa=w;
   panel()};
 function persist(){cfg=shop;theme();lgUi();$('#st').textContent='Salvando…';clearTimeout(tm);
-  tm=setTimeout(async()=>{const {bio_cfg,svc_photos,name,emoji,color,wa,open,close,services,addons,barbers,barber_photos,staff,logo_url,tagline,address,instagram,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url}=shop;
-    const {error}=await sb.from('shops').update({bio_cfg,svc_photos,name,emoji,color,wa,open,close,services,addons,barbers,barber_photos,staff,logo_url,tagline,address,instagram,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url}).eq('id',shop.id);
+  tm=setTimeout(async()=>{const {chat_bg,bio_cfg,svc_photos,name,emoji,color,wa,open,close,services,addons,barbers,barber_photos,staff,logo_url,tagline,address,instagram,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url}=shop;
+    const {error}=await sb.from('shops').update({chat_bg,bio_cfg,svc_photos,name,emoji,color,wa,open,close,services,addons,barbers,barber_photos,staff,logo_url,tagline,address,instagram,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url}).eq('id',shop.id);
     $('#st').textContent=error?'Erro ao salvar. Confira sua conexão.':'Salvo.'},700)}
 function toJpg(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const W=360,H=450,c=document.createElement('canvas');c.width=W;c.height=H;const k=Math.max(W/i.width,H/i.height),w=i.width*k,h=i.height*k,x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(i,(W-w)/2,(H-h)/2,w,h);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.85)};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u})}
 const bnames=()=>(shop.barbers||'').split(',').map(x=>x.trim()).filter(Boolean);
@@ -3254,6 +3254,52 @@ function wire(el){const box=el.querySelector('.bioc');if(!box)return;
     clearTimeout(tm);tm=setTimeout(save,700)})}
 if(typeof drawMkt=='function'){const base=drawMkt;drawMkt=function(){base.apply(this,arguments);const el=document.getElementById('t-m');if(!el||el.querySelector('.bioc')||!shop)return;
   const kit=el.querySelector('.mkk-card');if(kit)kit.insertAdjacentHTML('beforebegin',cfgCard());else el.insertAdjacentHTML('afterbegin',cfgCard());wire(el)}}
+})();
+
+</script>
+<script>
+/* ===== Visual do chat do cliente: c = escuro premium (padrão), a = claro com logo, b = capa + padrão, x = clássico ===== */
+(function(){
+const CSS=`body.cbg-a #v-chat,body.cbg-b #v-chat,body.cbg-c #v-chat{position:relative;overflow:hidden}
+body.cbg-a #msgs,body.cbg-a .comp,body.cbg-b #msgs,body.cbg-b .comp,body.cbg-c #msgs,body.cbg-c .comp{position:relative;z-index:1}
+body.cbg-a #v-chat{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 10%,var(--bg)),var(--bg) 55%)}body.cbg-a #msgs,body.cbg-b #msgs,body.cbg-c #msgs{background:transparent}
+body.cbg-a.cbg-lg #v-chat:before{content:"";position:absolute;left:50%;top:46%;width:78%;max-width:520px;aspect-ratio:1;transform:translate(-50%,-50%);background:var(--lg) center/contain no-repeat;opacity:.09;pointer-events:none;z-index:0}
+body.cbg-b .top{position:relative;overflow:hidden}body.cbg-b .top>*{position:relative;z-index:1}
+body.cbg-b.cbg-lg .top:before{content:"";position:absolute;inset:-30px;background:var(--lg) center/cover;filter:blur(18px) saturate(1.3);transform:scale(1.2);z-index:0}
+body.cbg-b .top:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 55%,rgba(0,0,0,.35)),color-mix(in srgb,var(--ac) 80%,#000));z-index:0}
+body.cbg-b #v-chat{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 14%,var(--bg)),color-mix(in srgb,var(--ac) 5%,var(--bg)))}
+body.cbg-b.cbg-lg #v-chat:before{content:"";position:absolute;inset:0;background:var(--lg) 0 0/120px 120px repeat;opacity:.035;filter:grayscale(1);pointer-events:none;z-index:0}
+body.cbg-c{color-scheme:dark;--bg:#0b0e15;--sf:#161b26;--tx:#f2f4f8;--mu:#9aa3b2;--bd:#262d3b;--bot:#1a2030;--sh:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);background:#0b0e15}
+body.cbg-c .app,body.cbg-c #v-chat{background:#0b0e15}
+body.cbg-c .top{background:linear-gradient(180deg,#0b0e15,color-mix(in srgb,var(--ac) 22%,#0b0e15));border-bottom:1px solid #262d3b;color:#fff}
+body.cbg-c #v-chat:before{content:"";position:absolute;left:50%;top:40%;width:120%;max-width:760px;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 30%,transparent),transparent);pointer-events:none;z-index:0}
+body.cbg-c.cbg-lg #v-chat:before{background:var(--lg) center/contain no-repeat;filter:blur(40px) saturate(1.4);opacity:.35}
+body.cbg-c.cbg-lg #v-chat:after{content:"";position:absolute;left:50%;top:44%;width:62%;max-width:420px;aspect-ratio:1;transform:translate(-50%,-50%);background:var(--lg) center/contain no-repeat;opacity:.08;pointer-events:none;z-index:0}
+body.cbg-c .comp{background:rgba(11,14,21,.85);border-color:#262d3b;backdrop-filter:blur(10px)}body.cbg-c .comp input{background:#161b26;color:#fff;border-color:#262d3b}
+.cbg-op{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}.cbg-op button{display:flex;flex-direction:column;justify-content:flex-start;border:2px solid var(--bd);background:var(--sf);border-radius:14px;padding:8px;cursor:pointer;font:inherit;color:var(--tx);text-align:left}
+.cbg-op button.on{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}.cbg-op b{display:block;font-size:13.5px;margin-top:6px}.cbg-op small{color:var(--mu);font-size:11.5px}
+.cbg-mini{height:92px;border-radius:9px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:5px;padding:24px 8px 8px}.cbg-mini i{display:block;height:9px;border-radius:5px;width:70%}.cbg-mini i+i{width:50%}.cbg-mini:before{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:var(--ac)}
+.cbg-mini.c{background:#0b0e15}.cbg-mini.c:before{background:#161b26}.cbg-mini.c i{background:#1f2636}.cbg-mini.a,.cbg-mini.x{background:#eef0f4}.cbg-mini.a i,.cbg-mini.x i,.cbg-mini.b i{background:#fff}
+.cbg-mini.b{background:color-mix(in srgb,var(--ac) 16%,#eef0f4)}.cbg-mini.b:before{background:color-mix(in srgb,var(--ac) 70%,#000)}
+.cbg-mini u{position:absolute;right:8px;bottom:6px;width:42px;height:42px;border-radius:50%;background:var(--lgm,none) center/cover;opacity:.45;text-decoration:none;font-size:22px;display:flex;align-items:center;justify-content:center}`;
+const st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
+const OPS=[['c','Escuro premium','Fundo escuro com sua logo atrás (padrão)'],['a','Claro com logo','Fundo claro com a logo em marca d’água'],['b','Capa + padrão','Topo com a logo desfocada e fundo estampado'],['x','Clássico','Claro, sem logo no fundo']];
+function apply(){if(typeof slug=='undefined'||!slug||typeof cfg=='undefined'||!cfg)return;const b=document.body,v=OPS.some(o=>o[0]==cfg.chat_bg)?cfg.chat_bg:'c';
+  b.classList.remove('cbg-a','cbg-b','cbg-c','cbg-x','cbg-lg');b.classList.add('cbg-'+v);
+  if(cfg.logo_url){document.documentElement.style.setProperty('--lg',`url("${String(cfg.logo_url).replace(/"/g,'%22')}")`);b.classList.add('cbg-lg')}
+  if(v=='c'){const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#0b0e15'}}
+if(typeof theme=='function'){const t0=theme;theme=function(){const r=t0.apply(this,arguments);try{apply()}catch(_){}return r}}
+try{apply()}catch(_){}
+
+/* configurações do dono: escolha do visual, logo abaixo da cor da marca */
+function card(){const v=(shop&&shop.chat_bg)||'c',lg=shop&&shop.logo_url?`url('${String(shop.logo_url).replace(/'/g,'%27').replace(/"/g,'%22')}')`:'none';
+  return `<div class="cbg-wrap" data-lg="${String(shop&&shop.logo_url||'').replace(/"/g,'%22')}" style="--lgm:${lg}"><label>Visual do chat do cliente</label><div class="cbg-op">${OPS.map(o=>`<button type="button" data-cbg="${o[0]}" class="${o[0]==v?'on':''}"><div class="cbg-mini ${o[0]}"><i></i><i></i>${o[0]=='x'?'':`<u>${shop&&shop.logo_url?'':(shop&&shop.emoji)||'💈'}</u>`}</div><b>${o[1]}</b><small>${o[2]}</small></button>`).join('')}</div>${shop&&shop.logo_url?'':'<p class="fine">Envie a logo da barbearia para ela aparecer no fundo. Sem logo, o fundo usa a cor da marca.</p>'}</div>`}
+function mount(){const c=document.getElementById('f-color');if(!c||typeof shop=='undefined'||!shop)return;const row=c.closest('.row');if(!row)return;
+  const old=row.parentElement.querySelector('.cbg-wrap');if(old)old.remove();row.insertAdjacentHTML('afterend',card());
+  row.parentElement.querySelector('.cbg-wrap').addEventListener('click',e=>{const b=e.target.closest('[data-cbg]');if(!b)return;shop.chat_bg=b.dataset.cbg;
+    b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));persist()})}
+if(typeof lgUi=='function'){const l0=lgUi;lgUi=function(){const r=l0.apply(this,arguments);try{if(!document.querySelector('.cbg-wrap')||(document.querySelector('.cbg-wrap').dataset.lg!=(shop.logo_url||'')))mount()}catch(_){}return r}}
+if(typeof panel=='function'){const p0=panel;panel=function(){const r=p0.apply(this,arguments);try{mount()}catch(_){}return r}}
 })();
 
 </script>
