@@ -854,6 +854,8 @@ html.cxprinting #cxprint.cupom{width:72mm;font:11px/1.35 monospace;padding:4mm}h
 .bioc-e{background:none;border:0;color:var(--ac);font:inherit;font-weight:700;font-size:13px;cursor:pointer;padding:4px}
 .bioc-sw{position:relative;width:44px;height:26px;flex:none;margin:0}.bioc-sw input{opacity:0;width:0;height:0}.bioc-sw span{position:absolute;inset:0;border-radius:99px;background:var(--bd);transition:.15s;cursor:pointer}.bioc-sw span:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.15s}.bioc-sw input:checked+span{background:var(--ac)}.bioc-sw input:checked+span:after{left:21px}
 .bioc-ed{padding:4px 0 12px}
+.add-wrap{display:flex;flex-direction:column;gap:8px;align-self:stretch}.add-car .chip.svk{position:relative}.add-ck{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-style:normal;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;z-index:2}
+.add-car .chip.svk.add-on{border-color:var(--ac)!important;box-shadow:inset 0 0 0 2px var(--ac)!important;background:color-mix(in srgb,var(--ac) 14%,var(--sf))!important}.add-car .chip.svk.add-on .add-ck{background:var(--ac)}.add-act{flex-direction:row;flex-wrap:wrap}
 </style>
 <!-- Pixel da Meta (Agendachat Divulgação + conjunto da conta de anúncios 999866409577770). Não carrega nas páginas de agendamento dos clientes das barbearias (?s=). -->
 <script>
@@ -1074,16 +1076,25 @@ const svUp=s=>{const nn=svNn,cat=x=>{x=nn(x);const c=[];if(/corte|cabelo|degrad|
   const mine=cat(s.n);return svcs().filter(x=>x.n!=s.n&&x.p>0&&!/\+|combo|plano|pacote|\be\b.*\be\b/.test(nn(x.n))&&!cat(x.n).some(c=>mine.includes(c))).slice(0,4).map(x=>({n:x.n,p:x.p,d:x.d}))};
 async function chooseSvc(s){S.base=s;const ad=addons().length?addons():svUp(s);if(!ad.length)return afterSvc(s);
   await say(`Quer aproveitar e adicionar algo ao seu ${s.n}? Toque para marcar e depois em Continuar.`);
-  const w=document.createElement('div');w.className='chips';const sel=new Set(),bs=[];
-  ad.forEach((x,i)=>{const c=document.createElement('button');c.className='chip';c.type='button';const lb=()=>x.p>0?`${x.n} (+ ${brl(x.p)})`:x.n;c.textContent='+ '+lb();c.onclick=()=>{sel.has(i)?sel.delete(i):sel.add(i);c.style.background=sel.has(i)?'var(--ac)':'';c.style.color=sel.has(i)?'var(--on)':'';c.textContent=(sel.has(i)?'✓ ':'+ ')+lb()};w.appendChild(c)});
+  const W=document.createElement('div');W.className='add-wrap';const w=document.createElement('div');w.className='chips cx-svc svc-car add-car';const sel=new Set(),ph=cfg.svc_photos||{};
+  ad.forEach((x,i)=>{const c=document.createElement('button');c.className='chip svk';c.type='button';
+    const f=document.createElement('span');f.className='svf';const u=window.svPhoto?window.svPhoto(x.n,ph):'';
+    if(u){const im=new Image();im.alt='';im.loading='lazy';im.decoding='async';im.src=u;im.onerror=()=>{im.remove();f.classList.add('svf0');if(window.svIcoSvg)f.innerHTML=window.svIcoSvg(x.n)};f.appendChild(im)}else{f.classList.add('svf0');if(window.svIcoSvg)f.innerHTML=window.svIcoSvg(x.n)}
+    const ck=document.createElement('i');ck.className='add-ck';ck.textContent='+';
+    const t=document.createElement('span');t.className='svt';const nm=document.createElement('b');nm.textContent=x.n;const mt=document.createElement('span');mt.className='svm';
+    const pr=document.createElement('em');pr.textContent=x.p>0?'+ '+brl(x.p):'';mt.appendChild(pr);if(x.d){const d=document.createElement('small');d.textContent='+'+x.d+' min';mt.appendChild(d)}t.append(nm,mt);c.append(f,t,ck);
+    c.onclick=()=>{sel.has(i)?sel.delete(i):sel.add(i);const on=sel.has(i);c.classList.toggle('add-on',on);ck.textContent=on?'✓':'+';go.textContent=sel.size?`Continuar (${sel.size} selecionado${sel.size>1?'s':''})`:'Continuar'};w.appendChild(c)});
+  const ac=document.createElement('div');ac.className='chips add-act';
   const go=document.createElement('button');go.className='chip';go.type='button';go.style.cssText='background:var(--ac);color:var(--on)';go.textContent='Continuar';
   const no=document.createElement('button');no.className='chip';no.type='button';no.textContent='Não, obrigado';
-  const fin=async ch=>{cur=null;w.remove();const g=ad.filter((_,i)=>ch.includes(i));
+  const lb=document.createElement('div');lb.className='svlbl';lb.textContent='Toque para adicionar';W.append(lb,w);
+  if(ad.length>2){const h=document.createElement('div');h.className='svhint';h.innerHTML='<span></span>Arraste para o lado para ver mais';W.appendChild(h)}
+  const fin=async ch=>{cur=null;W.remove();const g=ad.filter((_,i)=>ch.includes(i));
     if(!g.length){add('Não, obrigado','u');return afterSvc(s)}
     add('Adicionar: '+g.map(x=>x.n).join(', '),'u');const ex=g.reduce((t,x)=>t+x.d,0);
     let c={n:s.n+' + '+g.map(x=>x.n).join(' + '),p:s.p+g.reduce((t,x)=>t+x.p,0),d:s.d+ex,t:s.t||ex>0};if(!addons().length){const k=svCombo(c);if(k!==c){await say(`Boa! Para essa combinação temos o ${k.n} por ${brl(k.p)}, sai mais em conta que separado (${brl(c.p)}).`);c=k}}
     await say(`Combinado: ${c.n}, total ${brl(c.p)}.`);return afterSvc(c)};
-  go.onclick=()=>fin([...sel]);no.onclick=()=>fin([]);w.append(go,no);cur={opts:[],fn:()=>{},w};msgs.appendChild(w);scroll()}
+  go.onclick=()=>fin([...sel]);no.onclick=()=>fin([]);ac.append(go,no);W.appendChild(ac);cur={opts:[],fn:()=>{},w:W};msgs.appendChild(W);scroll()}
 async function afterSvc(s){S.svc=s;const b0=barbers(),bf=b0.filter(n=>proDay&&proDoes(cfg,n,(S.base||s).n)),b=bf.length?bf:b0;
   const pp=q.get('p');if(b.length==1||(pp&&b.includes(pp))){S.barber=b.length==1?b[0]:pp;await say(`Ótima escolha.${s.t?` ${s.n} leva cerca de ${s.d} minutos.`:''} Qual dia fica melhor?`);return askDay()}
   await say(`Ótima escolha.${s.t?` ${s.n} leva cerca de ${s.d} minutos.`:''} Com quem você prefere?`);const ph=cfg.barber_photos||{},fn=async x=>{S.barber=x;await say('Perfeito. Qual dia fica melhor?');askDay()};
