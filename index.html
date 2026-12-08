@@ -2543,6 +2543,7 @@ async function sClick(e){const t=e.target.closest('button,a');if(!t)return;
     t.disabled=true;const {error}=await sb.rpc('staff_add_block',{p_day:SD.d,p_from:f,p_to:to,p_reason:$('#sbr').value,p_barber:ME.role=='lider'&&SD.bar?SD.bar:null});
     if(error){t.disabled=false;e2.textContent='Não foi possível bloquear.';return}tst('Horário bloqueado.');return sLoad()}}
 function sChange(){}
+window.__stf={get SD(){return SD},get ME(){return ME},sSlots,sLoad,sUrl,tst};
 })();
 
 </script>
@@ -3371,6 +3372,103 @@ confirmBooking=async function(v){let snap=null,okBook=false;
       return}
     return a0.apply(this,arguments)};
   try{return await c0.apply(this,arguments)}finally{if(!okBook&&ask!==a0){/* fluxo seguiu outro caminho (sinal, erro): mantém o ask interceptado só até o fim desta chamada */ask=a0}}};
+})();
+
+</script>
+<script>
+/* ===== Chat: dias para agendar de hoje até 30 dias ===== */
+(function(){
+if(typeof askDay!='function'||typeof chooseDay!='function')return;
+askDay=function(){const o=[],d=new Date();for(let g=0;g<=30;g++){if(proDay(cfg,S.barber,d.getDay()))o.push(new Date(d));d.setDate(d.getDate()+1)}
+  ask(o.map(x=>({t:lab(x),v:x})),chooseDay);
+  try{if(cur&&cur.w&&o.length>5){const h=document.createElement('div');h.className='svhint dayhint';h.innerHTML='<span></span>Arraste para ver mais dias (até 30 dias)';cur.w.after(h);scroll()}}catch(_){}};
+const c0=chooseDay;chooseDay=function(){document.querySelectorAll('.dayhint').forEach(x=>x.remove());return c0.apply(this,arguments)};
+})();
+
+/* ===== Painel do dono e do profissional: agendar um cliente direto, sem abrir o chat ===== */
+(function(){
+const st=document.createElement('style');st.textContent=`.nbf label{display:block;margin:0 0 10px}.nbf label>small{display:block;color:var(--mu);font-size:12.5px;margin:0 0 4px;font-weight:600}
+.nbf .fi{margin:0;width:100%}.nbf .r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nbf .tot{display:flex;justify-content:space-between;align-items:center;background:color-mix(in srgb,var(--ac) 10%,var(--sf));border-radius:12px;padding:10px 12px;margin:2px 0 12px;font-size:14px}
+.nbf .tot b{font-size:18px}.nbf .alt{display:block;text-align:center;margin-top:8px;color:var(--mu);font-size:13px;text-decoration:underline;background:none;border:0;width:100%;cursor:pointer;font:inherit}
+.rdsh .op button.nw{order:-1;background:color-mix(in srgb,var(--ac) 12%,var(--sf))}.nbok{text-align:center;padding:6px 0 4px}.nbok i{font-size:44px;font-style:normal;display:block}.nbok b{display:block;font-size:18px;margin:6px 0 4px}`;document.head.appendChild(st);
+const sh=document.createElement('div');sh.className='rdm rdsh';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Novo agendamento');document.body.appendChild(sh);
+const close=()=>sh.classList.remove('on');sh.addEventListener('click',e=>{if(e.target===sh)close()});
+const tdy=()=>key(new Date());
+const mm=t=>{const p=String(t).split(':');return +p[0]*60+(+p[1]||0)};
+const nn=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function services(shp){return String(shp.services||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{let a=l.split('|').map(x=>x.trim());
+  if(a.length==1){const m=l.match(/^(.*?)\s*(?:R\$\s*)?(\d+(?:[.,]\d{1,2})?)\s*(?:reais)?\s*$/i);a=m&&m[1]?[m[1].replace(/[-–:]+$/,'').trim(),m[2]]:[l,'0']}
+  return{n:a[0],p:parseFloat(String(a[1]||'0').replace(/[^\d,.]/g,'').replace(',','.'))||0,d:parseInt(a[2])||30}}).filter(x=>x.n&&!/^combos?\b/i.test(x.n))}
+/* ctx: {who:'own'|'stf', shop, bars:[...], bk:[...], bl:[...], day, time, bar, after:fn} */
+let C=null;
+function free(day,bar,dur){const shp=C.shop,dw=new Date(day+'T12:00:00').getDay(),P=proDay(shp,bar,dw);if(!P)return[];
+  const now=new Date(),td=key(now),nm=now.getHours()*60+now.getMinutes(),o=[];
+  const bk=C.bk.filter(b=>b.day==day&&b.barber==bar&&b.status!='cancelado'),bl=C.bl.filter(k=>k.day==day&&(!k.barber||k.barber=='*'||k.barber==bar));
+  for(let m=P.o;m+dur<=P.c;m+=30){if(day==td&&m<nm)continue;if(P.lt>P.lf&&m<P.lt&&m+dur>P.lf)continue;
+    if(bk.some(b=>mm(b.slot)<m+dur&&m<mm(b.slot)+(+b.dur||30)))continue;if(bl.some(k=>mm(k.from_slot)<m+dur&&m<mm(k.to_slot)))continue;o.push(hm(m))}
+  return o}
+function draw(){const v=C.v,sv=services(C.shop),s=sv[v.si]||{n:'',p:0,d:30},dur=s.d,fr=free(v.day,v.bar,dur);
+  if(v.time&&!fr.includes(v.time)&&v.fixed)fr.unshift(v.time);const tm=fr.includes(v.time)?v.time:fr[0]||'';v.time=tm;
+  const mx=key(new Date(Date.now()+30*864e5));
+  sh.innerHTML=`<div class="nbf"><div class="gr"></div><h3>Novo agendamento</h3>
+  <label><small>Cliente</small><input class="fi" id="nbn" maxlength="60" placeholder="Nome do cliente" value="${esc(v.name)}" autocomplete="off"></label>
+  <label><small>WhatsApp (opcional)</small><input class="fi" id="nbp" inputmode="tel" maxlength="20" placeholder="(00) 00000-0000" value="${esc(v.phone)}"></label>
+  <label><small>Serviço</small><select class="fi" id="nbs">${sv.map((x,i)=>`<option value="${i}" ${i==v.si?'selected':''}>${esc(x.n)}${x.p?' · '+brl(x.p):''}</option>`).join('')}</select></label>
+  ${C.bars.length>1?`<label><small>Profissional</small><select class="fi" id="nbb">${C.bars.map(b=>`<option ${b==v.bar?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`:''}
+  <div class="r2"><label><small>Dia</small><input class="fi" type="date" id="nbd" min="${tdy()}" max="${mx}" value="${v.day}"></label>
+  <label><small>Horário</small><select class="fi" id="nbt">${fr.length?fr.map(t=>`<option ${t==tm?'selected':''}>${t}</option>`).join(''):'<option value="">Sem horário livre</option>'}</select></label></div>
+  <div class="tot"><span>${esc(s.n||'Serviço')} · ${dur} min</span><b>${brl(s.p)}</b></div>
+  <p class="err" id="nbe"></p><button class="btn" id="nbgo" ${fr.length?'':'disabled'}>Salvar agendamento</button>
+  <button type="button" class="alt" id="nbch">Prefiro abrir o chat da barbearia</button>
+  <button class="btn ghost" id="nbx" style="margin-top:6px">Cancelar</button></div>`;sh.classList.add('on')}
+function read(){const g=id=>sh.querySelector('#'+id);const v=C.v;v.name=g('nbn').value;v.phone=g('nbp').value;v.si=+g('nbs').value;if(g('nbb'))v.bar=g('nbb').value;v.day=g('nbd').value||v.day;v.time=g('nbt').value}
+sh.addEventListener('change',e=>{if(!C||!e.target.id)return;if(['nbs','nbb','nbd'].includes(e.target.id)){read();C.v.fixed=false;draw()}else read()});
+sh.addEventListener('input',e=>{if(C&&(e.target.id=='nbn'||e.target.id=='nbp'))read()});
+sh.addEventListener('click',async e=>{const id=e.target.id;if(!C)return;
+  if(id=='nbx'||e.target.closest('[data-nbx]'))return close();
+  if(id=='nbch'){close();return window.open(C.chat,'_blank','noopener')}
+  if(id!='nbgo')return;read();const v=C.v,er=sh.querySelector('#nbe'),s=services(C.shop)[v.si];
+  if(!v.name.trim()){er.textContent='Digite o nome do cliente.';sh.querySelector('#nbn').focus();return}
+  if(!s||!v.time){er.textContent='Escolha o serviço e o horário.';return}
+  const b=e.target;b.disabled=true;b.textContent='Salvando…';
+  const row={shop_id:C.shop.id,day:v.day,slot:v.time,svc:s.n,price:s.p,dur:s.d,barber:v.bar,name:v.name.trim(),phone:String(v.phone||'').replace(/\D/g,''),deposit:'no',cancel_token:crypto.randomUUID()};
+  const q=sb.from('bookings').insert(row);const {data,error}=C.who=='own'?await q.select():await q;
+  if(error){b.disabled=false;b.textContent='Salvar agendamento';er.textContent=/overlap|ocupad|conflit/i.test(error.message||'')?'Esse horário acabou de ser ocupado. Escolha outro.':'Não foi possível salvar agora. Tente de novo.';return}
+  const wa=row.phone.length>=10?`https://wa.me/${row.phone.length<=11?'55'+row.phone:row.phone}?text=${encodeURIComponent(`Olá, ${row.name.split(' ')[0]}! Seu horário na ${C.shop.name} está marcado: ${s.n}, ${lab(new Date(v.day+'T12:00:00')).toLowerCase()} às ${v.time}${C.bars.length>1?' com '+v.bar:''}. Até lá!`)}`:'';
+  sh.innerHTML=`<div><div class="gr"></div><div class="nbok"><i>✅</i><b>Agendado!</b><p>${esc(row.name)} · ${esc(s.n)}<br>${lab(new Date(v.day+'T12:00:00'))} às ${v.time}${C.bars.length>1?' com '+esc(v.bar):''}</p></div>
+  ${wa?`<a class="btn" href="${wa}" target="_blank" rel="noopener" style="display:block;text-align:center;background:#1fa855;text-decoration:none;color:#fff">Mandar confirmação no WhatsApp do cliente</a>`:''}<button class="btn ghost" data-nbx style="margin-top:8px">Fechar</button></div>`;
+  try{C.after&&C.after(data&&data[0])}catch(_){}});
+window.nbOpen=function(o){const shp=o.shop,bars=o.bars.length?o.bars:[''];const sv=services(shp);if(!sv.length){alert('Cadastre os serviços primeiro (Perfil > Serviços).');return}
+  C=Object.assign({},o,{bars,v:{name:'',phone:'',si:0,bar:o.bar&&bars.includes(o.bar)?o.bar:bars[0],day:o.day||tdy(),time:o.time||'',fixed:!!o.time}});draw();
+  setTimeout(()=>{const n=sh.querySelector('#nbn');n&&n.focus()},250)};
+
+/* --- dono --- */
+const ownCtx=x=>Object.assign({who:'own',shop,bars:team(),bk:BK,bl:BL,chat:link(),after:r=>{if(r)BK.push(r);try{window.agDirty=true}catch(_){}drawAg()}},x);
+if(typeof drawAg=='function'){
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-rto="new"]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();
+    const sheet=b.closest('.rdsh'),h=sheet&&sheet.querySelector('h3'),t=(h&&h.textContent.match(/(\d\d:\d\d)\s*$/)||[])[1],bs=sheet&&sheet.querySelector('#rdtb');
+    sheet&&sheet.classList.remove('on');nbOpen(ownCtx({day:A.d,time:t,bar:(bs&&bs.value)||A.bar||''}))},true);
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-rda="new"],#rdnew');if(!b||typeof shop=='undefined'||!shop)return;e.stopImmediatePropagation();e.preventDefault();
+    nbOpen(ownCtx({day:(typeof A!='undefined'&&A.d>=tdy())?A.d:tdy(),bar:(typeof A!='undefined'&&A.bar)||''}))},true);
+  /* texto da opção na folha do horário */
+  new MutationObserver(()=>{document.querySelectorAll('[data-rto="new"]').forEach(b=>{if(b.dataset.nb)return;b.dataset.nb=1;b.innerHTML='<b>Agendar um cliente neste horário</b><small>Preenche aqui mesmo, sem abrir o chat</small>'})}).observe(document.body,{childList:true,subtree:true});
+}
+
+/* --- profissional --- */
+if(window.__stf){const X=window.__stf,sSlots=X.sSlots,sLoad=X.sLoad,sUrl=X.sUrl,tst=X.tst;
+  const stCtx=x=>{const ns=String(X.ME.shop.barbers||'').split(/\n|,/).map(s=>s.trim()).filter(Boolean),lid=X.ME.role=='lider';
+    return Object.assign({who:'stf',shop:X.ME.shop,bars:lid?ns:[X.ME.barber],bk:X.SD.BK,bl:X.SD.BL,chat:sUrl()+'&p='+encodeURIComponent(X.ME.barber),after:()=>sLoad()},x)};
+  const sh2=document.createElement('div');sh2.className='rdm rdsh';document.body.appendChild(sh2);sh2.addEventListener('click',async e=>{if(e.target===sh2)return sh2.classList.remove('on');
+    const b=e.target.closest('[data-sto]');if(!b)return;const {t,gb}=sh2._s;sh2.classList.remove('on');
+    if(b.dataset.sto=='new')return nbOpen(stCtx({day:X.SD.d,time:t,bar:gb}));
+    if(b.dataset.sto=='blk'){const m=mm(t);const {error}=await sb.rpc('staff_add_block',{p_day:X.SD.d,p_from:t,p_to:hm(m+30),p_reason:'',p_barber:gb!=X.ME.barber?gb:null});if(error){tst('Não foi possível bloquear.');return}tst(t+' bloqueado.');return sLoad()}});
+  document.addEventListener('click',e=>{const t=e.target.closest('[data-sgt]');if(t){const gb=t.dataset.sgb,s=(sSlots(X.SD.d,gb)||[]).find(x=>x.t==t.dataset.sgt);
+      if(!s||s.past||t.disabled||s.b||s.k)return;if(X.ME.role!='lider'&&gb!=X.ME.barber)return;e.stopImmediatePropagation();e.preventDefault();
+      sh2._s={t:s.t,gb};sh2.innerHTML=`<div><div class="gr"></div><h3>${lab(new Date(X.SD.d+'T12:00:00'))} às ${s.t}</h3><div class="op">
+      <button data-sto="new" class="nw"><b>Agendar um cliente neste horário</b><small>Preenche aqui mesmo, sem abrir o chat</small></button>
+      <button data-sto="blk"><b>Bloquear este horário</b><small>${s.t} às ${hm(s.m+30)}</small></button></div><button class="btn ghost" onclick="this.closest('.rdsh').classList.remove('on')">Fechar</button></div>`;sh2.classList.add('on');return}
+    const n=e.target.closest('[data-snew]');if(n){e.stopImmediatePropagation();e.preventDefault();nbOpen(stCtx({day:X.SD.d>=tdy()?X.SD.d:tdy(),bar:X.SD.bar||X.ME.barber}))}},true);
+}
 })();
 
 </script>
