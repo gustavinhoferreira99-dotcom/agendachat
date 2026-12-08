@@ -849,6 +849,11 @@ html.cxprinting #cxprint.cupom{width:72mm;font:11px/1.35 monospace;padding:4mm}h
 .cmfech{display:flex;align-items:center;gap:12px;border:1.5px solid var(--ac)!important}.cmfech>div{flex:1;min-width:0}.cmfech b{display:block}.cmfech small{color:var(--mu)}.cmfech .btn{width:auto;flex:none;padding:12px 16px}
 .cfrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}.cfrow input{width:20px;height:20px;accent-color:var(--ac)}.cfrow>div{flex:1}.cfrow small{display:block;color:var(--mu);font-size:12px}.cfrow b.v{font-size:15px}
 .cfok{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd)}.cfok>div{flex:1}.cfok button{width:auto;padding:8px 12px;font-size:13px}
+.bioc-lk{display:flex;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:8px 8px 8px 12px;margin:0 0 10px}.bioc-lk b{flex:1;color:var(--ac);font-size:13.5px;word-break:break-all}.bioc-lk button{border:0;background:var(--ac);color:#fff;border-radius:9px;padding:8px 12px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.bioc-r{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--bd)}.bioc-r.miss{opacity:.55}.bioc-i{font-size:18px;width:24px;text-align:center}.bioc-t{flex:1;min-width:0}.bioc-t b{display:block;font-size:14px}.bioc-t small{color:var(--mu);font-size:12px}
+.bioc-e{background:none;border:0;color:var(--ac);font:inherit;font-weight:700;font-size:13px;cursor:pointer;padding:4px}
+.bioc-sw{position:relative;width:44px;height:26px;flex:none;margin:0}.bioc-sw input{opacity:0;width:0;height:0}.bioc-sw span{position:absolute;inset:0;border-radius:99px;background:var(--bd);transition:.15s;cursor:pointer}.bioc-sw span:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.15s}.bioc-sw input:checked+span{background:var(--ac)}.bioc-sw input:checked+span:after{left:21px}
+.bioc-ed{padding:4px 0 12px}
 </style>
 <!-- Pixel da Meta (Agendachat Divulgação + conjunto da conta de anúncios 999866409577770). Não carrega nas páginas de agendamento dos clientes das barbearias (?s=). -->
 <script>
@@ -1014,7 +1019,7 @@ try{if(sb&&localStorage.getItem('ag:kit')==='1')sb.auth.getSession().then(({data
 const q=new URLSearchParams(location.search),slug=q.get('s');
 let cfg={name:'AgendaChat',emoji:'💈',color:'#a4262c'},shop=null,uemail='',S={},cur=null,tm;
 const msgs=$('#msgs'),inp=$('#inp');
-const SCOLS='id,owner,slug,name,emoji,color,wa,open,close,services,barbers,plan,created_at,logo_url,tagline,address,instagram,plan_until,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url,barber_photos,addons,staff,svc_photos';
+const SCOLS='id,owner,slug,name,emoji,color,wa,open,close,services,barbers,plan,created_at,logo_url,tagline,address,instagram,plan_until,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url,barber_photos,addons,staff,svc_photos,bio_cfg';
 const brl=n=>'R$ '+(Number(n)||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const show=id=>{document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==id));const a=document.querySelector('.app');a.classList.toggle('wide',id=='v-land');a.classList.toggle('chat',id=='v-chat')};
 const msg=(t,x)=>{$('#mt').textContent=t;$('#mx').textContent=x;show('v-msg')};
@@ -1202,8 +1207,8 @@ $('#on-go').onclick=async()=>{const name=$('#on-name').value.trim(),s=$('#on-slu
   const w=$('#on-wa').value.trim();const {error:we}=await sb.from('shops').update({wa:w}).eq('id',shop.id);if(!we)shop.wa=w;
   panel()};
 function persist(){cfg=shop;theme();lgUi();$('#st').textContent='Salvando…';clearTimeout(tm);
-  tm=setTimeout(async()=>{const {svc_photos,name,emoji,color,wa,open,close,services,addons,barbers,barber_photos,staff,logo_url,tagline,address,instagram,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url}=shop;
-    const {error}=await sb.from('shops').update({svc_photos,name,emoji,color,wa,open,close,services,addons,barbers,barber_photos,staff,logo_url,tagline,address,instagram,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url}).eq('id',shop.id);
+  tm=setTimeout(async()=>{const {bio_cfg,svc_photos,name,emoji,color,wa,open,close,services,addons,barbers,barber_photos,staff,logo_url,tagline,address,instagram,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url}=shop;
+    const {error}=await sb.from('shops').update({bio_cfg,svc_photos,name,emoji,color,wa,open,close,services,addons,barbers,barber_photos,staff,logo_url,tagline,address,instagram,days,lunch_from,lunch_to,deposit,loyalty_n,loyalty_reward,review_url}).eq('id',shop.id);
     $('#st').textContent=error?'Erro ao salvar. Confira sua conexão.':'Salvo.'},700)}
 function toJpg(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const W=360,H=450,c=document.createElement('canvas');c.width=W;c.height=H;const k=Math.max(W/i.width,H/i.height),w=i.width*k,h=i.height*k,x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(i,(W-w)/2,(H-h)/2,w,h);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.85)};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u})}
 const bnames=()=>(shop.barbers||'').split(',').map(x=>x.trim()).filter(Boolean);
@@ -1624,6 +1629,7 @@ function drawMkt(){const el=$('#t-m');if(!SEGS[MK.seg])MK.seg='inativo30';const 
 /* ---------- INÍCIO ---------- */
 (async()=>{
   if(!sb)return msg('Falta configurar o Supabase','Cole SUPA_URL e SUPA_KEY no início do arquivo index.html e publique de novo.');
+  if(q.get('b'))return new Promise(r=>{let n=0;const go=()=>window.bioPage?r(bioPage(q.get('b'))):++n<200?setTimeout(go,25):r(msg('Página indisponível','Tente de novo em instantes.'));go()});
   if(slug)return customer();
   if(q.has('admin'))return owner();
   landInit();show('v-land')})();
@@ -3161,6 +3167,93 @@ const base=drawMkt;
 drawMkt=function(){base.apply(this,arguments);const el=document.getElementById('t-m');if(!el||el.querySelector('.mkk-card'))return;
   el.insertAdjacentHTML('afterbegin',`<div class="card mkk-card"><div class="hd2"><h3>🎨 Material de divulgação</h3><span>${P.length} peças prontas</span></div><p>Placa de balcão, adesivo, cartão de visita, cartão fidelidade, tabela de preços e artes para o Instagram, tudo com o nome, a logo e o QR Code da sua barbearia.</p><button class="btn" data-mkopen>Abrir materiais</button></div>`);
   el.querySelector('[data-mkopen]').onclick=()=>open()};
+})();
+
+</script>
+<script>
+/* ===== Página da bio (?b=slug): agendar em primeiro, WhatsApp, serviços e preços, como chegar, Instagram e avaliação ===== */
+(function(){
+const WAI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.24-.64.8-.78.97-.14.17-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.39 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>';
+const IT=[
+ {k:'ag',i:'📅',t:'Agendar meu horário',s:'Escolha serviço, barbeiro e horário em 1 minuto',fix:1},
+ {k:'wa',i:'wa',t:'Tirar dúvida no WhatsApp',s:'Fale direto com a barbearia',need:c=>wnum(c.wa),needT:'Cadastre o WhatsApp em Configurações.'},
+ {k:'pr',i:'💲',t:'Serviços e preços',s:'Veja tudo o que a gente faz',need:c=>svl(c).length,needT:'Cadastre os serviços com preço.'},
+ {k:'lo',i:'📍',t:'Como chegar',s:c=>c.address||'',need:c=>!!c.address,needT:'Cadastre o endereço em Configurações.'},
+ {k:'ig',i:'📸',t:'Instagram',s:c=>'@'+String(c.instagram||'').replace(/^@/,''),need:c=>!!c.instagram,needT:'Cadastre o Instagram em Configurações.'},
+ {k:'av',i:'⭐',t:'Avaliar no Google',s:'Sua opinião ajuda muito a gente',need:c=>!!c.review_url,needT:'Cadastre o link de avaliação do Google em Configurações.'}];
+const wnum=w=>{w=String(w||'').replace(/\D/g,'');return w.length>=10?(w.length<=11?'55'+w:w):''};
+const e=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function svl(c){return String(c.services||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const a=l.split('|').map(x=>x.trim());let n=a[0],p=a[1];
+  if(a.length==1){const m=l.match(/^(.*?)\s*(?:R\$\s*)?(\d+(?:[.,]\d{1,2})?)\s*$/i);if(m&&m[1]&&(/R\$|[.,]/.test(l)||+m[2]>=5)){n=m[1].replace(/[-–:]+$/,'').trim();p=m[2]}}
+  return{n,p:parseFloat(String(p||'').replace(',','.'))||0,d:parseInt(a[2])||0}}).filter(x=>x.p>0)}
+const icfg=(c,k)=>Object.assign({on:true,t:'',s:'',m:''},((c.bio_cfg||{}).i||{})[k]||{});
+const txt=(it,c,f)=>{const v=icfg(c,it.k)[f];if(v)return v;const d=it[f];return typeof d=='function'?d(c):d};
+function openNow(c){const n=new Date(),w=n.getDay(),m=n.getHours()*60+n.getMinutes(),ds=String(c.days||'1,2,3,4,5,6').split(',').map(Number);
+  if(!ds.includes(w))return 0;const lf=(c.lunch_from||0)*60,lt=(c.lunch_to||0)*60;if(lt>lf&&m>=lf&&m<lt)return 0;return m>=(c.open||8)*60&&m<(c.close||20)*60?1:0}
+const hh=h=>String(h).padStart(2,'0')+'h';
+const href=(it,c)=>{const sl=encodeURIComponent(c.slug);switch(it.k){
+  case 'ag':return location.origin+'/?s='+sl;
+  case 'wa':return 'https://wa.me/'+wnum(c.wa)+'?text='+encodeURIComponent(icfg(c,'wa').m||`Olá! Vim pela página da ${c.name} e queria tirar uma dúvida.`);
+  case 'lo':return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c.name+' '+c.address);
+  case 'ig':return 'https://instagram.com/'+encodeURIComponent(String(c.instagram).replace(/^@/,''));
+  case 'av':return c.review_url;default:return '#'}};
+const ico=it=>it.i=='wa'?WAI:`<i>${it.i}</i>`;
+function page(c){const ok=IT.filter(it=>(it.fix||icfg(c,it.k).on)&&(!it.need||it.need(c))),on=openNow(c),lg=c.logo_url?`<img src="${e(c.logo_url)}" alt="">`:e(c.emoji||'💈');
+  const L=svl(c);
+  return `<div class="bio-bg"></div><div class="bio-w"><div class="bio-lg">${lg}</div><h1>${e(c.name)}</h1>${c.tagline?`<div class="bio-tg">${e(c.tagline)}</div>`:''}
+  <div class="bio-st"><span class="${on?'on':'off'}">● ${on?'Aberto agora':'Fechado agora'}</span><span>🕗 ${hh(c.open||8)} às ${hh(c.close||20)}</span></div>
+  <div class="bio-bt">${ok.map(it=>it.k=='pr'?`<button type="button" class="bio-b" data-bpr><span class="bio-ic">${ico(it)}</span><span class="bio-tx">${e(txt(it,c,'t'))}<small>${e(txt(it,c,'s'))}</small></span><span class="bio-ch">›</span></button><div class="bio-pr" hidden>${L.map(s=>`<div><span>${e(s.n)}${s.d?`<small>${s.d} min</small>`:''}</span><b>R$ ${s.p.toFixed(2).replace('.',',')}</b></div>`).join('')}<a class="bio-mini" href="${href(IT[0],c)}">Agendar agora</a></div>`
+    :`<a class="bio-b ${it.k=='ag'?'bio-main':it.k=='wa'?'bio-wa':''}" href="${e(href(it,c))}" ${it.k=='ag'?'':'target="_blank" rel="noopener"'}><span class="bio-ic">${ico(it)}</span><span class="bio-tx">${e(txt(it,c,'t'))}<small>${e(txt(it,c,'s'))}</small></span></a>`).join('')}</div>
+  <a class="bio-ft" href="${location.origin}/" target="_blank" rel="noopener">Agendamento online por <b>AgendaChat</b></a></div>`}
+const CSS=`#bio{position:fixed;inset:0;z-index:60;overflow:auto;background:#0b0e15;color:#fff;font-family:'DM Sans',sans-serif;-webkit-overflow-scrolling:touch}
+#bio *{box-sizing:border-box}.bio-bg{position:fixed;inset:0;background:linear-gradient(180deg,rgba(11,14,21,.55),#0b0e15 62%),url(/bonus/cortes/mid.jpg) center top/cover}
+.bio-w{position:relative;max-width:460px;margin:0 auto;padding:46px 20px 34px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.bio-lg{width:104px;height:104px;border-radius:50%;background:#111827;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:52px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)}.bio-lg img{width:100%;height:100%;object-fit:cover}
+#bio h1{font-family:'Bricolage Grotesque','DM Sans',sans-serif;font-weight:800;font-size:26px;margin:16px 0 0;line-height:1.15}
+.bio-tg{color:#d0d5df;font-size:15px;margin-top:6px}.bio-st{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+.bio-st span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}.bio-st .on{color:#4ade80}.bio-st .off{color:#fca5a5}
+.bio-bt{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.bio-b{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none;font:inherit;font-weight:700;font-size:16px;text-align:left;cursor:pointer;backdrop-filter:blur(8px);touch-action:manipulation;transition:transform .08s}
+.bio-b:active{transform:scale(.97)}.bio-ic{width:28px;display:flex;justify-content:center;flex:none}.bio-ic i{font-style:normal;font-size:22px}.bio-ic svg{width:24px;height:24px}
+.bio-tx{flex:1;min-width:0}.bio-tx small{display:block;font-weight:500;font-size:12.5px;color:#c4cad6;margin-top:2px}.bio-ch{font-size:22px;opacity:.7;transition:transform .2s}.bio-b.open .bio-ch{transform:rotate(90deg)}
+.bio-b.bio-main{background:var(--bioac);border-color:transparent;padding:19px 18px;font-size:17px;box-shadow:0 10px 26px rgba(0,0,0,.35)}.bio-b.bio-main small,.bio-b.bio-wa small{color:rgba(255,255,255,.88)}
+.bio-b.bio-wa{background:#1fa855;border-color:transparent}
+.bio-pr{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:6px 16px 14px;margin-top:-4px;text-align:left}
+.bio-pr div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.15);font-size:15px}.bio-pr div small{display:block;color:#aab1c0;font-size:12px}.bio-pr b{white-space:nowrap}
+.bio-mini{display:block;margin-top:12px;text-align:center;background:var(--bioac);color:#fff;text-decoration:none;font-weight:700;padding:12px;border-radius:12px}
+.bio-ft{margin-top:30px;font-size:12px;color:#8b93a3;text-decoration:none}.bio-ft b{color:#fff}`;
+async function bioPage(sl){const {data}=await sb.from('shops').select(SCOLS).eq('slug',sl).maybeSingle();
+  if(!data)return msg('Link não encontrado','Confira o endereço com a barbearia.');
+  const paused=(data.plan=='teste'&&Date.now()>new Date(data.created_at).getTime()+14*864e5)||(data.plan=='mensal'&&(!data.plan_until||Date.now()>new Date(data.plan_until).getTime()));
+  cfg=data;try{theme()}catch(_){}document.title=data.name+' · agende seu horário';
+  const st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
+  const b=document.createElement('div');b.id='bio';b.style.setProperty('--bioac',data.color||'#2563eb');b.innerHTML=page(data);document.body.appendChild(b);
+  if(paused){const a=b.querySelector('.bio-b.bio-main');if(a){a.removeAttribute('href');a.querySelector('small').textContent='Agendamento pausado no momento. Fale pelo WhatsApp.';a.style.opacity=.6}}
+  b.addEventListener('click',ev=>{const t=ev.target.closest('[data-bpr]');if(!t)return;const p=t.nextElementSibling;p.hidden=!p.hidden;t.classList.toggle('open',!p.hidden)});
+  try{sb.rpc('track_event',{p_name:'bio_view'})}catch(_){}}
+window.bioPage=bioPage;
+
+/* ---------- painel do dono: cartão na aba Marketing ---------- */
+const bioLink=()=>location.origin+'/?b='+encodeURIComponent(shop.slug);
+function cfgCard(){const c=shop,L=IT.map(it=>{const ic=icfg(c,it.k),miss=it.need&&!it.need(c);
+  return `<div class="bioc-r${miss?' miss':''}" data-bk="${it.k}"><span class="bioc-i">${it.i=='wa'?'💬':it.i}</span><div class="bioc-t"><b>${e(txt(it,c,'t'))}</b><small>${miss?e(it.needT):it.fix?'sempre ligado · primeiro botão':e(txt(it,c,'s'))}</small></div><button type="button" class="bioc-e" data-be="${it.k}">Editar</button>${it.fix?'':`<label class="bioc-sw"><input type="checkbox" data-bon="${it.k}" ${ic.on?'checked':''}><span></span></label>`}</div>
+  <div class="bioc-ed" data-bed="${it.k}" hidden><label>Texto do botão</label><input class="fi" data-bt="${it.k}" maxlength="40" placeholder="${e(it.t)}" value="${e(ic.t)}"><label>Frase de baixo</label><input class="fi" data-bs="${it.k}" maxlength="60" placeholder="${e(typeof it.s=='function'?it.s(c):it.s)}" value="${e(ic.s)}">${it.k=='wa'?`<label>Mensagem que chega no seu WhatsApp</label><input class="fi" data-bm="wa" maxlength="160" placeholder="Olá! Vim pela página da ${e(c.name)} e queria tirar uma dúvida." value="${e(ic.m)}">`:''}<p class="fine">Deixe em branco para usar o texto padrão.</p></div>`}).join('');
+  return `<div class="card bioc"><div class="hd2"><h3>🔗 Minha página da bio</h3><span>para o Instagram</span></div><p>Coloque este link na bio do Instagram. O cliente agenda, tira dúvida no WhatsApp, vê os preços e o endereço, tudo num lugar só.</p>
+  <div class="bioc-lk"><b>${e(bioLink().replace(/^https?:\/\//,''))}</b><button type="button" data-bcp>Copiar</button></div>
+  <div class="row" style="gap:8px;margin:0 0 6px"><a class="btn ghost" href="${e(bioLink())}" target="_blank" rel="noopener" style="flex:1;text-align:center">Ver minha página</a>${navigator.share?'<button type="button" class="btn ghost" data-bsh style="flex:1">Compartilhar</button>':''}</div>${L}</div>`}
+function save(){persist()}
+function wire(el){const box=el.querySelector('.bioc');if(!box)return;
+  box.addEventListener('click',ev=>{const t=ev.target;
+    if(t.closest('[data-bcp]')){const b=t.closest('[data-bcp]');navigator.clipboard&&navigator.clipboard.writeText(bioLink()).then(()=>{b.textContent='Copiado!';setTimeout(()=>b.textContent='Copiar',1800)});return}
+    if(t.closest('[data-bsh]')){navigator.share({title:shop.name,url:bioLink()}).catch(()=>{});return}
+    const be=t.closest('[data-be]');if(be){const d=box.querySelector(`[data-bed="${be.dataset.be}"]`);d.hidden=!d.hidden;be.textContent=d.hidden?'Editar':'Fechar'}});
+  const upd=(k,f,v)=>{const bc=shop.bio_cfg||{},i=Object.assign({},bc.i||{});i[k]=Object.assign({on:true,t:'',s:'',m:''},i[k]||{},{[f]:v});shop.bio_cfg=Object.assign({},bc,{i})};
+  box.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.bon){upd(t.dataset.bon,'on',t.checked);save()}});
+  let tm;box.addEventListener('input',ev=>{const t=ev.target,k=t.dataset.bt||t.dataset.bs||t.dataset.bm;if(!k)return;const f=t.dataset.bt?'t':t.dataset.bs?'s':'m';upd(k,f,t.value.trim());
+    const r=box.querySelector(`[data-bk="${k}"] .bioc-t b`);if(r&&f=='t'){const it=IT.find(x=>x.k==k);r.textContent=t.value.trim()||it.t}
+    clearTimeout(tm);tm=setTimeout(save,700)})}
+if(typeof drawMkt=='function'){const base=drawMkt;drawMkt=function(){base.apply(this,arguments);const el=document.getElementById('t-m');if(!el||el.querySelector('.bioc')||!shop)return;
+  const kit=el.querySelector('.mkk-card');if(kit)kit.insertAdjacentHTML('beforebegin',cfgCard());else el.insertAdjacentHTML('afterbegin',cfgCard());wire(el)}}
 })();
 
 </script>
