@@ -1933,12 +1933,12 @@ function slots(){const d=A.d,nw=new Date(),td=key(nw),nm=nw.getHours()*60+nw.get
   return o}
 function chip(s){let c='s-ok',sub='livre';
   if(s.free==0&&s.blk&&!s.b){c='s-bl';sub='bloqueado'}else if(s.free==0){c='s-bk';sub=s.b?esc(String(s.b.name).split(' ')[0]):'ocupado'}
-  else if(s.free<s.n){c='s-pt';sub=s.free+' livre'+(s.free>1?'s':'');if(s.bz&&s.bz.length)sub+=`<i class="s-bz">${esc(s.bz.length>1?s.bz.length+' ocupados':s.bz[0]+' ocupado')}</i>`}
+  else if(s.free<s.n){c='s-pt';sub=s.free+' livre'+(s.free>1?'s':'');if(s.bz&&s.bz.length)sub+=`<i class="s-bz">${esc(s.bz.length>1?s.bz.length+' ocupados':'● '+s.bz[0])}</i>`}
   if(s.lunch&&c=='s-ok'){c='s-ln';sub='almoço'}if(s.free==0&&s.off==s.n&&!s.b&&!s.blk){c='s-ln';sub=s.lunch?'almoço':'fechado'}
   return `<button data-rts="${s.t}" class="${c}${s.past?' s-ps':''}" ${s.past?'disabled':''} aria-label="${s.t} ${sub.replace(/<[^>]+>/g,'')}"><b>${s.t}</b><small>${sub}</small></button>`}
 function grid(){const ds=(shop.days||'1,2,3,4,5,6').split(',').map(Number);if(!ds.includes(new Date(A.d+'T12:00:00').getDay()))return '';
   return `<div class="card rdts"><div class="hd"><h3>Horários do dia</h3><span>Toque num horário para bloquear</span></div><div class="gr">${slots().map(chip).join('')}</div>
-  <div class="rdlg"><span><span class="dt d-ok"></span>livre</span><span><span class="dt d-bk"></span>agendado</span><span><span class="dt d-bl"></span>bloqueado</span></div></div>`}
+  <div class="rdlg"><span><span class="dt d-ok"></span>livre</span><span><span class="dt d-bk"></span>agendado</span><span><span class="dt d-bl"></span>bloqueado</span>${A.bar?'':'<span><span class="dt" style="background:#f59e0b"></span>parte da equipe ocupada</span>'}</div></div>`}
 
 /* folha de opções */
 const sh=document.createElement('div');sh.className='rdm rdsh';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Opções do horário');document.body.appendChild(sh);
