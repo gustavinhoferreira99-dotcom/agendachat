@@ -483,17 +483,21 @@ $px('pxx').onclick=pxClose;$px('pxm').addEventListener('click',e=>{if(e.target.i
 $px('pxtrial').onclick=()=>{ev('kit_trial');try{localStorage.removeItem('ag:kit')}catch(_){};setTimeout(()=>{location.href='/?admin'},250)};
 $px('pxcard').onclick=()=>{ev('kit_card');try{fbq('track','InitiateCheckout',{content_name:'Kit de Marketing para Barbearia',value:19.90,currency:'BRL'})}catch(_){};setTimeout(()=>{location.href=KIT_PAY},120)};
 $px('pxgo').onclick=async()=>{const em=$px('pxem').value.trim();$px('pxerr').textContent='';
- if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){$px('pxerr').textContent='Confira o e-mail.';return}
+ if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){$px('pxerr').textContent='Confira o e-mail.';if(!window.__pxbe){window.__pxbe=1;ev('kit_bademail')}return}
+ if(!window.__pxtr){window.__pxtr=1;ev('kit_try')}
  const b=$px('pxgo');b.disabled=true;b.textContent='Gerando Pix…';
  try{const r=await fetch(PXF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em})});const j=await r.json();
   if(!r.ok||!j.qr)throw new Error(j.error||'erro');
   pxId=j.id;pxN=j.nonce||'';$px('pxqr').src='data:image/png;base64,'+j.qr64;$px('pxcode').textContent=j.qr;$px('pxok').textContent=em;pxShow(2);ev('kit_pix');try{fbq('track','InitiateCheckout',{content_name:'Kit de Marketing para Barbearia',value:19.90,currency:'BRL'})}catch(_){};
   try{localStorage.setItem('kit_email',em)}catch(_){}
   clearInterval(pxT);pxT=setInterval(pxPoll,4000)}
- catch(err){$px('pxerr').textContent=(err.message&&err.message!=='erro')?err.message:'Não consegui gerar o Pix. Tente de novo ou pague pelo cartão.'}
+ catch(err){ev('kit_err');$px('pxerr').textContent=(err.message&&err.message!=='erro')?err.message:'Não consegui gerar o Pix. Tente de novo ou pague pelo cartão.'}
  finally{b.disabled=false;b.textContent='Gerar Pix de R$ 19,90'}};
 $px('pxcopy').onclick=async()=>{const c=$px('pxcode').textContent;try{await navigator.clipboard.writeText(c)}catch(_){const t=document.createElement('textarea');t.value=c;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}$px('pxcopy').textContent='Código copiado ✓';setTimeout(()=>$px('pxcopy').textContent='Copiar código Pix',2500)};
 
+// Quem sai da página (volta, fecha a aba ou troca de app) com a janela de compra aberta e sem Pix gerado.
+function pxLeave(){if(!pxId&&!window.__pxl&&$px('pxm').classList.contains('on')){window.__pxl=1;ev('kit_leave')}}
+addEventListener('pagehide',pxLeave);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')pxLeave()});
 function pxSb(){return new Promise(res=>{if(window.supabase)return res(window.supabase);const t=document.createElement('script');t.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';t.onload=()=>res(window.supabase);t.onerror=()=>res(null);document.head.appendChild(t)})}
 async function pxLogin(em,pw){try{const S=await pxSb();if(!S)return;const c=S.createClient(SB,SK);const {error}=await c.auth.signInWithPassword({email:em,password:pw});}catch(_){}}
 async function pxPoll(){if(!pxId)return;try{const r=await fetch(PXF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'status',id:pxId,nonce:pxN})});const j=await r.json();
