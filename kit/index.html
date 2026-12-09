@@ -344,7 +344,7 @@ footer a{color:var(--mu)}
  <div class="c rv"><span class="eyebrow">Como funciona</span><h2>Do pagamento à primeira arte <em>em minutos</em></h2></div>
  <div class="steps" style="margin-top:36px">
   <div class="st rv"><h3>Compre seu kit</h3><p>Pague R$ 19,90 pelo Mercado Pago, no Pix ou no cartão. Pagamento único, sem mensalidade.</p></div>
-  <div class="st rv"><h3>Receba seu acesso</h3><p>Entre em <a href="/bonus/">agendachat.digital/bonus</a> com o mesmo e-mail da compra e toque no link de acesso que chega no seu e-mail. Não precisa criar senha.</p></div>
+  <div class="st rv"><h3>Receba seu acesso</h3><p>Pagou no Pix, o Kit abre na hora, na mesma tela. Para entrar de outro aparelho, use <a href="/bonus/">agendachat.digital/bonus</a> com o e-mail que você salvou. Não precisa criar senha.</p></div>
   <div class="st rv"><h3>Personalize e utilize</h3><p>Preencha os dados da sua barbearia, escolha a cor e baixe as artes, o kit do balcão e as outras ferramentas.</p></div>
  </div>
 </div></section>
@@ -389,7 +389,7 @@ footer a{color:var(--mu)}
   <details><summary>O kit funciona pelo celular?</summary><p>Sim. Você usa direto no navegador do celular ou do computador, sem instalar nada, e baixa as artes em PNG.</p></details>
   <details><summary>Preciso ter experiência com design?</summary><p>Não. Você só preenche os dados da sua barbearia e escolhe a cor. As artes e os materiais saem prontos.</p></details>
   <details><summary>Posso personalizar com o nome da minha barbearia?</summary><p>Sim. Nome, Instagram, WhatsApp, link de agendamento, endereço, horário, cidade, uma oferta e a sua logo. Você escolhe entre 4 combinações de cores.</p></details>
-  <details><summary>Como recebo o acesso?</summary><p>Depois que o pagamento é aprovado, entre em <a href="/bonus/">agendachat.digital/bonus</a>, digite o mesmo e-mail que você usou no Mercado Pago e toque no link que chega no seu e-mail. Se tiver qualquer problema, fale com a gente no WhatsApp (84) 99829-9967.</p></details>
+  <details><summary>Como recebo o acesso?</summary><p>No Pix, o Kit abre na hora, na mesma tela, e logo depois você diz em qual e-mail ou WhatsApp quer guardar o acesso. No cartão, entre em <a href="/bonus/">agendachat.digital/bonus</a>, digite o e-mail que você usou no Mercado Pago e toque no link que chega no seu e-mail. Se tiver qualquer problema, fale com a gente no WhatsApp (84) 99829-9967.</p></details>
   <details><summary>Como faço o pagamento?</summary><p>Pelo Mercado Pago, no Pix ou no cartão. Ao tocar no botão de compra, você vai direto para o pagamento.</p></details>
   <details><summary>Existe mensalidade?</summary><p>Não. É um pagamento único de R$ 19,90.</p></details>
   <details><summary>O kit funciona para barbeiros iniciantes?</summary><p>Sim. Ele ajuda a começar a divulgação com uma apresentação profissional: artes, bio, QR Code, mensagens e um plano de conteúdo para a primeira semana.</p></details>
@@ -417,10 +417,10 @@ footer a{color:var(--mu)}
 
 <div class="pxm" id="pxm" role="dialog" aria-modal="true" aria-labelledby="pxt"><div class="pxb">
  <button class="pxx" id="pxx" aria-label="Fechar">×</button>
- <div id="px1"><h3 id="pxt">Falta só 1 passo</h3><p class="pxs">Pagou, o acesso chega no seu e-mail <b>na hora</b>. Sem mensalidade.</p>
+ <div id="px1"><h3 id="pxt">Pague com Pix em 1 toque</h3><p class="pxs">Sem cadastro. O Kit abre <b>aqui mesmo</b> assim que o pagamento cair. Sem mensalidade.</p>
   <div class="pxr"><span>Kit de Marketing para Barbearia<br><small style="color:var(--mu2)">17 ferramentas · pagamento único</small></span><b>R$ 19,90</b></div>
   <div class="pxg">🛡️ <span><b>Garantia de 7 dias.</b> Não gostou? Devolvemos 100% do valor, sem perguntas.</span></div>
-  <label for="pxem">Seu e-mail (é com ele que você acessa o kit)</label><input id="pxem" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@gmail.com">
+  <div id="pxemw" hidden><label for="pxem">Seu e-mail (é com ele que você acessa o kit)</label><input id="pxem" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@gmail.com"></div>
   <div class="pxe" id="pxerr"></div>
   <button class="pxbtn" id="pxgo">Gerar Pix de R$ 19,90</button>
   <p class="pxsafe">🔒 Pagamento seguro processado pelo <b>Mercado Pago</b></p>
@@ -432,8 +432,14 @@ footer a{color:var(--mu)}
   <button class="pxbtn" id="pxcopy">Copiar código Pix</button>
   <div class="pxw"><i></i><span>Aguardando o pagamento…</span></div>
   <p class="pxn">O Pix aparece no nome de José Gustavo Ferreira Silva, responsável pelo AgendaChat. Vale por 30 minutos.</p></div>
- <div id="px3" hidden><div style="text-align:center"><div style="font-size:13px;color:#4ade80;font-weight:700;letter-spacing:.5px">✅ PAGAMENTO APROVADO · SEU KIT ESTÁ LIBERADO</div>
-  <p class="pxs" style="margin:6px 0 0;font-size:12.5px">Também mandamos o acesso do Kit para <b id="pxok"></b>.</p>
+ <div id="px3" hidden><div style="text-align:center"><div style="font-size:13px;color:#4ade80;font-weight:700;letter-spacing:.5px">✅ PAGAMENTO APROVADO</div>
+  <h3 style="margin:6px 0 10px">Seu Kit está liberado</h3>
+  <button class="pxbtn" id="pxopen">Abrir meu Kit agora</button>
+  <p class="pxs" id="pxmail" hidden style="margin:6px 0 0;font-size:12.5px">Também mandamos o acesso do Kit para <b id="pxok"></b>.</p>
+  <div id="pxct" hidden style="text-align:left;margin-top:6px"><label for="pxcti">Para não perder o acesso, onde mandamos o link?</label>
+   <input id="pxcti" type="text" autocomplete="email" placeholder="E-mail ou WhatsApp com DDD">
+   <div class="pxe" id="pxcte"></div><button class="pxbtn pxgh" id="pxsv">Salvar meu acesso</button></div>
+  <div id="pxctok" hidden class="pxs" style="margin:6px 0 0;font-size:12.5px;color:#4ade80"></div>
   <div style="font-size:40px;margin:10px 0 0">🎁</div>
   <h3 style="margin-top:4px">Você ganhou 14 dias grátis do AgendaChat</h3>
   <p class="pxs">As artes e o QR code do seu Kit chamam o cliente para <b>agendar online</b>. Com o AgendaChat, o agendamento cai direto na sua agenda, sem você parar o corte para responder WhatsApp.</p></div>
@@ -477,21 +483,24 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
 const PXF='https://cdejbtrdfogzerqwjplz.supabase.co/functions/v1/kit-pix';let pxId=null,pxT=null,pxN='';
 const $px=id=>document.getElementById(id);
 function pxShow(n){[1,2,3].forEach(k=>$px('px'+k).hidden=k!==n)}
-function pxOpen(){$px('pxm').classList.add('on');document.body.style.overflow='hidden';if(!pxId){pxShow(1);setTimeout(()=>$px('pxem').focus(),80)}}
+function pxOpen(){$px('pxm').classList.add('on');document.body.style.overflow='hidden';if(!pxId){pxShow(1);setTimeout(()=>($px('pxemw').hidden?$px('pxgo'):$px('pxem')).focus(),80)}}
 function pxClose(){if(!pxId&&!window.__pxc){window.__pxc=1;ev('kit_close')}$px('pxm').classList.remove('on');document.body.style.overflow=''}
 $px('pxx').onclick=pxClose;$px('pxm').addEventListener('click',e=>{if(e.target.id==='pxm')pxClose()});
 $px('pxtrial').onclick=()=>{ev('kit_trial');try{localStorage.removeItem('ag:kit')}catch(_){};setTimeout(()=>{location.href='/?admin'},250)};
 $px('pxcard').onclick=()=>{ev('kit_card');try{fbq('track','InitiateCheckout',{content_name:'Kit de Marketing para Barbearia',value:19.90,currency:'BRL'})}catch(_){};setTimeout(()=>{location.href=KIT_PAY},120)};
-$px('pxgo').onclick=async()=>{const em=$px('pxem').value.trim();$px('pxerr').textContent='';
- if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){$px('pxerr').textContent='Confira o e-mail.';if(!window.__pxbe){window.__pxbe=1;ev('kit_bademail')}return}
+$px('pxgo').onclick=async()=>{const askEm=!$px('pxemw').hidden;const em=askEm?$px('pxem').value.trim():'';$px('pxerr').textContent='';
+ if(askEm&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){$px('pxerr').textContent='Confira o e-mail.';if(!window.__pxbe){window.__pxbe=1;ev('kit_bademail')}return}
  if(!window.__pxtr){window.__pxtr=1;ev('kit_try')}
  const b=$px('pxgo');b.disabled=true;b.textContent='Gerando Pix…';
  try{const r=await fetch(PXF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em})});const j=await r.json();
   if(!r.ok||!j.qr)throw new Error(j.error||'erro');
-  pxId=j.id;pxN=j.nonce||'';$px('pxqr').src='data:image/png;base64,'+j.qr64;$px('pxcode').textContent=j.qr;$px('pxok').textContent=em;pxShow(2);ev('kit_pix');try{fbq('track','InitiateCheckout',{content_name:'Kit de Marketing para Barbearia',value:19.90,currency:'BRL'})}catch(_){};
-  try{localStorage.setItem('kit_email',em)}catch(_){}
+  pxId=j.id;pxN=j.nonce||'';$px('pxqr').src='data:image/png;base64,'+j.qr64;$px('pxcode').textContent=j.qr;pxShow(2);ev('kit_pix');try{fbq('track','InitiateCheckout',{content_name:'Kit de Marketing para Barbearia',value:19.90,currency:'BRL'})}catch(_){};
+  if(em)try{localStorage.setItem('kit_email',em)}catch(_){}
   clearInterval(pxT);pxT=setInterval(pxPoll,4000)}
- catch(err){ev('kit_err');$px('pxerr').textContent=(err.message&&err.message!=='erro')?err.message:'Não consegui gerar o Pix. Tente de novo ou pague pelo cartão.'}
+ catch(err){ev('kit_err');
+  // Plano B: se o Pix sem e-mail falhar, volta a pedir o e-mail (caminho antigo).
+  if(!askEm){$px('pxemw').hidden=false;$px('pxerr').textContent='Não consegui gerar o Pix direto. Coloque seu e-mail e toque de novo.';setTimeout(()=>$px('pxem').focus(),50)}
+  else $px('pxerr').textContent=(err.message&&err.message!=='erro')?err.message:'Não consegui gerar o Pix. Tente de novo ou pague pelo cartão.'}
  finally{b.disabled=false;b.textContent='Gerar Pix de R$ 19,90'}};
 $px('pxcopy').onclick=async()=>{const c=$px('pxcode').textContent;try{await navigator.clipboard.writeText(c)}catch(_){const t=document.createElement('textarea');t.value=c;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}$px('pxcopy').textContent='Código copiado ✓';setTimeout(()=>$px('pxcopy').textContent='Copiar código Pix',2500)};
 
@@ -499,10 +508,26 @@ $px('pxcopy').onclick=async()=>{const c=$px('pxcode').textContent;try{await navi
 function pxLeave(){if(!pxId&&!window.__pxl&&$px('pxm').classList.contains('on')){window.__pxl=1;ev('kit_leave')}}
 addEventListener('pagehide',pxLeave);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')pxLeave()});
 function pxSb(){return new Promise(res=>{if(window.supabase)return res(window.supabase);const t=document.createElement('script');t.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';t.onload=()=>res(window.supabase);t.onerror=()=>res(null);document.head.appendChild(t)})}
-async function pxLogin(em,pw){try{const S=await pxSb();if(!S)return;const c=S.createClient(SB,SK);const {error}=await c.auth.signInWithPassword({email:em,password:pw});}catch(_){}}
+let pxC=null;async function pxLogin(em,pw){try{const S=await pxSb();if(!S)return;pxC=S.createClient(SB,SK);await pxC.auth.signInWithPassword({email:em,password:pw});}catch(_){}}
+let pxLg=Promise.resolve();
 async function pxPoll(){if(!pxId)return;try{const r=await fetch(PXF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'status',id:pxId,nonce:pxN})});const j=await r.json();
- if(j.status==='approved'){clearInterval(pxT);pxShow(3);$px('pxm').classList.add('on');if(j.pw&&j.email)pxLogin(j.email,j.pw)}
+ if(j.status==='approved'){clearInterval(pxT);pxShow(3);$px('pxm').classList.add('on');if(j.pw&&j.email)pxLg=pxLogin(j.email,j.pw);
+  if(j.need_contact){$px('pxct').hidden=false}else if(j.email){$px('pxok').textContent=j.email;$px('pxmail').hidden=false}}
  else if(j.status==='cancelled'||j.status==='rejected'){clearInterval(pxT);pxId=null;pxShow(1);$px('pxerr').textContent='O Pix expirou. Gere um novo.'}}catch(_){}}
+$px('pxopen').onclick=async()=>{const b=$px('pxopen');b.disabled=true;b.textContent='Abrindo…';try{await pxLg}catch(_){};location.href='/bonus/'};
+$px('pxsv').onclick=async()=>{const v=$px('pxcti').value.trim();$px('pxcte').textContent='';
+ const isEm=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v),dg=v.replace(/\D/g,'');
+ if(!isEm&&(dg.length<10||dg.length>13||/@/.test(v))){$px('pxcte').textContent='Digite um e-mail ou um WhatsApp com DDD.';return}
+ const b=$px('pxsv');b.disabled=true;b.textContent='Salvando…';
+ try{const r=await fetch(PXF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'contact',id:pxId,nonce:pxN,contact:v})});const j=await r.json();
+  if(!r.ok||!j.ok)throw new Error(j.error||'erro');
+  ev('kit_contact');
+  if(j.kind==='email'){try{localStorage.setItem('kit_email',v.toLowerCase())}catch(_){};if(j.refresh&&pxC){try{await pxLg;await pxC.auth.refreshSession()}catch(_){}}
+   $px('pxctok').textContent='✓ Pronto! Mandamos o link de acesso para '+v.toLowerCase()+'. Use esse e-mail para entrar de outro aparelho.'}
+  else $px('pxctok').textContent='✓ Pronto! Guardamos seu WhatsApp. Se precisar entrar de outro aparelho, é só chamar a gente.';
+  $px('pxct').hidden=true;$px('pxctok').hidden=false}
+ catch(err){$px('pxcte').textContent=(err.message&&err.message!=='erro')?err.message:'Não consegui salvar agora. Tente de novo.'}
+ finally{b.disabled=false;b.textContent='Salvar meu acesso'}};
 </script>
 </body>
 </html>
