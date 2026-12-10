@@ -1,0 +1,27 @@
+# AgendaChat
+
+> AgendaChat é um sistema de agendamento online por conversa para barbearias e salões. O cliente agenda sozinho pelo link, sem baixar aplicativo e sem criar conta. O dono acompanha tudo em um painel com agenda, financeiro, comissões, estoque e clube de assinatura.
+
+## Planos
+
+- Mensal: R$ 27,90 — cada pagamento libera 31 dias de acesso, sem renovação automática.
+- Vitalício: R$ 390 — pagamento único, sem mensalidade.
+- Teste grátis: 14 dias, sem cartão de crédito.
+- Suporte: WhatsApp (84) 99829-9967.
+
+## Links principais
+
+- [Página inicial](https://agendachat.digital/)
+- [Guias para barbearias](https://agendachat.digital/guia/)
+- [Agenda online para barbearia: como funciona e como começar](https://agendachat.digital/guia/agenda-online-para-barbearia/)
+- [Como organizar os horários da barbearia](https://agendachat.digital/guia/como-organizar-horarios-da-barbearia/)
+- [Como reduzir as faltas de clientes na barbearia](https://agendachat.digital/guia/como-reduzir-faltas-na-barbearia/)
+- [App de agendamento para barbearia: o que avaliar antes de escolher](https://agendachat.digital/guia/app-de-agendamento-para-barbearia/)
+- [Quanto cobrar pelo corte? Tabela de preços 2026 + calculadora](https://agendachat.digital/guia/quanto-cobrar-corte-barbearia/)
+- [Como fidelizar clientes na barbearia](https://agendachat.digital/guia/como-fidelizar-clientes-barbearia/)
+- [Clube de assinatura para barbearia](https://agendachat.digital/guia/clube-de-assinatura-barbearia/)
+- [Como calcular a comissão do barbeiro (50/50 ou 60/40)](https://agendachat.digital/guia/como-calcular-comissao-barbeiro/)
+- [Sistema de agendamento para barbearia: como escolher](https://agendachat.digital/guia/sistema-de-agendamento-para-barbearia/)
+- [Calculadora de preço do corte](https://agendachat.digital/calculadora-preco-corte/)
+- [Kit de Marketing para Barbearia](https://agendachat.digital/kit/)
+- [Privacidade](https://agendachat.digital/privacidade/)

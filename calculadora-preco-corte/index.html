@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de preço do corte | AgendaChat</title><meta name="description" content="Calcule o preço mínimo e o preço sugerido do corte da sua barbearia: digite custos, material, comissão, taxas e margem e veja a conta na hora. Grátis, sem cadastro.">
+<link rel="canonical" href="https://agendachat.digital/calculadora-preco-corte/"><meta property="og:title" content="Calculadora de preço do corte"><meta property="og:description" content="Calcule o preço mínimo e o preço sugerido do corte da sua barbearia: digite custos, material, comissão, taxas e margem e veja a conta na hora. Grátis, sem cadastro.">
+<meta property="og:url" content="https://agendachat.digital/calculadora-preco-corte/"><meta property="og:type" content="website"><meta property="og:image" content="https://agendachat.digital/og.png"><meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.65 "DM Sans",system-ui,sans-serif;color:#14161c;background:#fff}
+a{color:#a4262c}header{background:linear-gradient(135deg,#a4262c,#5f1418);color:#fff}
+.bar{height:6px;background:repeating-linear-gradient(45deg,#a4262c 0 10px,#fff 10px 20px,#2546a8 20px 30px,#fff 30px 40px)}
+.top{max-width:760px;margin:0 auto;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top a{color:#fff;text-decoration:none;font-weight:700}.top .b{font:800 20px "Bricolage Grotesque",sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 40px}
+h1{font:800 clamp(30px,5vw,42px)/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:0 0 12px}
+h2{font:800 23px/1.2 "Bricolage Grotesque",sans-serif;margin:30px 0 8px}
+.lead{font-size:19px;color:#444b5a}li{margin:4px 0}
+.cta{background:#10141d;color:#eef0f4;border-radius:16px;padding:22px;margin:34px 0}
+.cta h2{color:#fff;margin-top:0}.cta p{color:#c9ced8}
+.btn{display:inline-block;background:#d0333b;color:#fff;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:12px;margin:6px 8px 0 0}
+.btn.sec{background:transparent;border:1px solid #ffffff55}
+.faq details{border-top:1px solid #e3e6ef;padding:12px 0}.faq summary{font-weight:700;cursor:pointer}
+.more a{display:block;margin:6px 0}footer{border-top:1px solid #e3e6ef;color:#667085;font-size:14px;text-align:center;padding:22px 18px}
+footer a{color:inherit}
+label{display:block;font-weight:700;margin:14px 0 4px}
+input{width:100%;padding:12px;border:1px solid #c9ced8;border-radius:10px;font:17px "DM Sans",system-ui,sans-serif}
+.calc{background:#f6f7f9;border:1px solid #e3e6ef;border-radius:16px;padding:20px;margin:20px 0}
+.result{background:#10141d;color:#eef0f4;border-radius:16px;padding:22px;margin:20px 0;display:none}
+.result .big{font:800 34px/1.1 "Bricolage Grotesque",sans-serif;color:#fff}
+.result .min{font:800 24px/1.2 "Bricolage Grotesque",sans-serif;color:#fff}
+.result p{color:#c9ced8}
+table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #e3e6ef;padding:8px 10px;text-align:left;font-size:16px}th{background:#f6f7f9}
+@media(prefers-color-scheme:dark){body{background:#10141d;color:#eef0f4}.lead{color:#b8bfcc}a{color:#ff7a80}.cta{background:#1b2130}footer{border-color:#2a3040}.faq details{border-color:#2a3040}th{background:#1b2130}th,td{border-color:#2a3040}.calc{background:#1b2130;border-color:#2a3040}input{background:#10141d;color:#eef0f4;border-color:#2a3040}.result{background:#1b2130}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de preço do corte", "description": "Calcule o preço mínimo e o preço sugerido do corte da sua barbearia: digite custos, material, comissão, taxas e margem e veja a conta na hora. Grátis, sem cadastro.", "inLanguage": "pt-BR", "url": "https://agendachat.digital/calculadora-preco-corte/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como funciona a calculadora de preço do corte?", "acceptedAnswer": {"@type": "Answer", "text": "Você digita os custos fixos do mês, quantos atendimentos faz por mês, o custo de material por atendimento, a comissão do barbeiro, as taxas e a margem que quer. A calculadora mostra o preço mínimo — que cobre custos, comissão e taxas — e o preço sugerido, com a sua margem de lucro."}}, {"@type": "Question", "name": "O que é o preço mínimo do corte?", "acceptedAnswer": {"@type": "Answer", "text": "É o menor valor que você pode cobrar sem sair no prejuízo. Ele cobre o custo fixo por atendimento, o material, a comissão do barbeiro e as taxas. Cobrar abaixo do preço mínimo é trabalhar de graça — ou pagando para trabalhar."}}, {"@type": "Question", "name": "A calculadora é grátis?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A calculadora é gratuita e não pede cadastro. Você pode usar quantas vezes quiser, com os números de cada serviço da sua barbearia."}}]}]}</script></head>
+<body><header><div class="top"><a class="b" href="/">💈 AgendaChat</a><a href="/guia/">Guias</a></div><div class="bar"></div></header>
+<main><h1>Calculadora de preço do corte</h1><p class="lead">Descubra o preço mínimo e o preço sugerido do corte da sua barbearia. Digite os seus números e veja a conta na hora — grátis, sem cadastro.</p>
+<div class="calc">
+<label for="fixos">Custos fixos do mês (R$)</label>
+<input id="fixos" type="number" min="0" step="0.01" value="2000" placeholder="Ex.: 2000">
+<label for="atendimentos">Atendimentos por mês</label>
+<input id="atendimentos" type="number" min="1" step="1" value="200" placeholder="Ex.: 200">
+<label for="minutos">Minutos do serviço</label>
+<input id="minutos" type="number" min="1" step="1" value="40" placeholder="Ex.: 40">
+<label for="material">Custo de material por atendimento (R$)</label>
+<input id="material" type="number" min="0" step="0.01" value="3" placeholder="Ex.: 3">
+<label for="comissao">Comissão do barbeiro (%)</label>
+<input id="comissao" type="number" min="0" max="99" step="0.1" value="50" placeholder="Ex.: 50">
+<label for="taxas">Taxas (%)</label>
+<input id="taxas" type="number" min="0" max="99" step="0.1" value="5" placeholder="Ex.: 5">
+<label for="margem">Margem desejada (%)</label>
+<input id="margem" type="number" min="0" step="0.1" value="20" placeholder="Ex.: 20">
+<p><a class="btn" href="#" id="calcular" style="background:#d0333b;color:#fff">Calcular meu preço</a></p>
+</div>
+<div class="result" id="resultado">
+<p style="margin-top:0">Preço mínimo (cobre custos + comissão + taxas)</p>
+<p class="min" id="precoMinimo">—</p>
+<p>Preço sugerido (com a sua margem)</p>
+<p class="big" id="precoSugerido">—</p>
+<p id="conta"></p>
+</div>
+<h2>A conta usada pela calculadora</h2>
+<p>Em linguagem simples, a conta é esta:</p>
+<ol>
+<li><strong>Custo fixo por atendimento</strong> = custos fixos do mês ÷ atendimentos do mês. É quanto cada corte precisa pagar de aluguel, luz e outros custos fixos.</li>
+<li><strong>Base</strong> = custo fixo por atendimento + material por atendimento.</li>
+<li><strong>Preço mínimo</strong> = base ÷ (1 − comissão − taxas). A comissão e as taxas saem do preço final, por isso a base é dividida pelo que sobra depois delas.</li>
+<li><strong>Preço sugerido</strong> = preço mínimo × (1 + margem). É o preço mínimo mais o lucro que você quer.</li>
+</ol>
+<p>Os minutos do serviço aparecem no resultado como referência: se o preço sugerido dividido pelos minutos ficar muito baixo, pode valer a pena rever o tempo do atendimento ou o preço.</p>
+<h2>Tabela de referência 2026 (faixas de exemplo)</h2>
+<p><strong>As faixas abaixo são exemplos para você comparar — não são resultado de pesquisa oficial nem preços garantidos de mercado.</strong></p>
+<table>
+<tr><th>Serviço</th><th>Cidade pequena / interior (exemplo)</th><th>Capital / bairro nobre (exemplo)</th></tr>
+<tr><td>Corte de cabelo</td><td>R$ 25 a R$ 35</td><td>R$ 35 a R$ 60</td></tr>
+<tr><td>Barba</td><td>R$ 20 a R$ 30</td><td>R$ 30 a R$ 45</td></tr>
+<tr><td>Corte + barba (combo)</td><td>R$ 40 a R$ 55</td><td>R$ 60 a R$ 90</td></tr>
+<tr><td>Sobrancelha / acabamento</td><td>R$ 10 a R$ 15</td><td>R$ 15 a R$ 25</td></tr>
+</table>
+<p>Compare o preço sugerido da calculadora com essas faixas. Se o seu preço ficar muito acima, o caminho é cortar custo fixo ou atender mais — não trabalhar no prejuízo. Veja o passo a passo completo em <a href="/guia/quanto-cobrar-corte-barbearia/">quanto cobrar pelo corte</a>.</p>
+<div class="cta"><h2>Organize esses preços na agenda da sua barbearia</h2><p>Cadastre serviços e preços no AgendaChat, deixe o cliente agendar sozinho pelo link e acompanhe o faturamento no painel. R$ 27,90 por mês ou R$ 390 vitalício. 14 dias grátis, sem cartão.</p>
+<a class="btn" href="/">Testar 14 dias grátis</a><a class="btn sec" href="https://wa.me/5584998299967?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20AgendaChat." target="_blank" rel="noopener">Tirar dúvidas no WhatsApp</a></div><h2>Perguntas frequentes</h2><div class="faq"><details><summary>Como funciona a calculadora de preço do corte?</summary><p>Você digita os custos fixos do mês, quantos atendimentos faz por mês, o custo de material por atendimento, a comissão do barbeiro, as taxas e a margem que quer. A calculadora mostra o preço mínimo — que cobre custos, comissão e taxas — e o preço sugerido, com a sua margem de lucro.</p></details><details><summary>O que é o preço mínimo do corte?</summary><p>É o menor valor que você pode cobrar sem sair no prejuízo. Ele cobre o custo fixo por atendimento, o material, a comissão do barbeiro e as taxas. Cobrar abaixo do preço mínimo é trabalhar de graça — ou pagando para trabalhar.</p></details><details><summary>A calculadora é grátis?</summary><p>Sim. A calculadora é gratuita e não pede cadastro. Você pode usar quantas vezes quiser, com os números de cada serviço da sua barbearia.</p></details></div><h2>Leia também</h2><div class="more"><a href="/guia/quanto-cobrar-corte-barbearia/">Quanto cobrar pelo corte? Tabela de preços de barbearia 2026 + calculadora</a><a href="/guia/como-calcular-comissao-barbeiro/">Como calcular a comissão do barbeiro (50/50 ou 60/40)</a><a href="/guia/clube-de-assinatura-barbearia/">Clube de assinatura para barbearia: como montar e quanto cobrar</a><a href="/guia/como-fidelizar-clientes-barbearia/">Como fidelizar clientes na barbearia: o cliente que volta sempre</a><a href="/guia/sistema-de-agendamento-para-barbearia/">Sistema de agendamento para barbearia: como escolher (comparativo honesto)</a><a href="/guia/agenda-online-para-barbearia/">Agenda online para barbearia: como funciona e como começar</a><a href="/guia/">Ver todos os guias</a></div></main>
+<footer>AgendaChat: agendamento online para barbearias · <a href="/">Página inicial</a> · <a href="/guia/">Guias</a> · <a href="https://wa.me/5584998299967?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20AgendaChat." target="_blank" rel="noopener">WhatsApp (84) 99829-9967</a></footer>
+<script>
+function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+function calcular(){
+  var fixos=parseFloat(document.getElementById('fixos').value)||0;
+  var atend=parseFloat(document.getElementById('atendimentos').value)||0;
+  var minutos=parseFloat(document.getElementById('minutos').value)||0;
+  var material=parseFloat(document.getElementById('material').value)||0;
+  var comissao=(parseFloat(document.getElementById('comissao').value)||0)/100;
+  var taxas=(parseFloat(document.getElementById('taxas').value)||0)/100;
+  var margem=(parseFloat(document.getElementById('margem').value)||0)/100;
+  var res=document.getElementById('resultado');
+  if(atend<=0||(comissao+taxas)>=1){res.style.display='block';document.getElementById('precoMinimo').textContent='Confira os números';document.getElementById('precoSugerido').textContent='—';document.getElementById('conta').textContent='Informe os atendimentos do mês e veja se comissão + taxas não passam de 100%.';return;}
+  var fixoPorAtend=fixos/atend;
+  var base=fixoPorAtend+material;
+  var minimo=base/(1-comissao-taxas);
+  var sugerido=minimo*(1+margem);
+  var porMinuto=minutos>0?sugerido/minutos:0;
+  document.getElementById('precoMinimo').textContent=brl(minimo);
+  document.getElementById('precoSugerido').textContent=brl(sugerido);
+  document.getElementById('conta').textContent='A conta: custo fixo por atendimento '+brl(fixoPorAtend)+' + material '+brl(material)+' = base '+brl(base)+'. Preço mínimo: '+brl(base)+' ÷ (1 − '+(comissao*100).toLocaleString('pt-BR')+'% − '+(taxas*100).toLocaleString('pt-BR')+'%) = '+brl(minimo)+'. Preço sugerido: '+brl(minimo)+' × (1 + '+(margem*100).toLocaleString('pt-BR')+'%) = '+brl(sugerido)+(minutos>0?' — ou seja, '+brl(porMinuto)+' por minuto de serviço.':'');
+  res.style.display='block';
+}
+document.getElementById('calcular').addEventListener('click',function(e){e.preventDefault();calcular();});
+['fixos','atendimentos','minutos','material','comissao','taxas','margem'].forEach(function(id){document.getElementById(id).addEventListener('input',calcular);});
+calcular();
+</script></body></html>
