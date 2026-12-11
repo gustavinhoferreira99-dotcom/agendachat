@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#070b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Recepção">
+<link rel="apple-touch-icon" href="/prospeccao/icon-192.png">
+<title>Recepção · AgendaChat</title>
+<style>
+:root{--bg:#070b14;--sf:#0f1626;--bd:#22304b;--tx:#eef2fa;--mu:#8d9ab3;--ac:#3b82f6;--ok:#1fa855;--bad:#f04438}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 50% at 50% 0,#13233f,var(--bg) 60%) fixed;color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(28px + env(safe-area-inset-bottom,0px))}
+main{max-width:520px;margin:0 auto}
+.top{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.lo{width:44px;height:44px;border-radius:50%;border:2px solid #2c4a8a;display:grid;place-items:center;font-size:20px;overflow:hidden;flex:none;background:#0d1a33}
+.lo img{width:100%;height:100%;object-fit:cover}
+.top b{display:block;font-size:17px}.top small{color:var(--mu);font-size:13px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:12px}
+.card h2{margin:0 0 6px;font-size:18px}.card h3{margin:0 0 4px;font-size:16px}
+.card p{margin:0;color:var(--mu);font-size:14px}
+.step{display:flex;gap:12px;margin-top:16px}.step>i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:#1d2d4f;display:grid;place-items:center;font-size:13px;font-weight:800}
+.step.ok>i{background:var(--ok)}.step b{font-size:15px}.step p{margin-top:2px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:13px;font:700 15px inherit;color:#fff;background:var(--ac);margin-top:10px;cursor:pointer;text-align:center;text-decoration:none}
+.btn:disabled{opacity:.55}
+.btn.g{background:none;border:1px solid var(--bd);color:var(--tx)}
+.ios{background:#0a1020;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13.5px;color:var(--tx)}
+.ios ol{margin:4px 0 0;padding-left:18px}.ios li{margin:3px 0}
+.it{padding:12px 0;border-bottom:1px solid var(--bd)}.it:last-child{border-bottom:0}
+.it small{display:block;color:var(--mu);font-size:12.5px;margin-top:2px}
+.bt{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.send{display:inline-block;background:var(--ok);color:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;text-decoration:none}
+.gh{border:1px solid var(--bd);background:none;color:var(--mu);border-radius:999px;padding:8px 14px;font:700 14px inherit;cursor:pointer}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:4px;vertical-align:1px}
+.pill.bad{background:rgba(240,68,56,.15);color:#ff8a80}.pill.soon{background:rgba(234,170,8,.15);color:#f5c451}
+.msg{text-align:center;padding:40px 10px}.msg .big{font-size:42px}
+.okline{display:flex;gap:8px;align-items:center;font-size:13.5px;color:#7fe0a5;margin-top:10px}
+.err{color:#ff8a80;font-size:13.5px;margin-top:8px}
+.empty{text-align:center;color:var(--mu);padding:18px 4px 6px}.empty .big{font-size:34px;display:block;margin-bottom:4px}
+.ft{text-align:center;color:var(--mu);font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<main id="app"><div class="msg"><div class="big">💈</div><p>Carregando…</p></div></main>
+<script>
+const FN='https://cdejbtrdfogzerqwjplz.supabase.co/functions/v1/recepcao';
+const PN='https://cdejbtrdfogzerqwjplz.supabase.co/functions/v1/push-booking';
+const $=s=>document.querySelector(s);
+const e=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R$=n=>'R$ '+(Number(n)||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dm=k=>String(k||'').split('-').reverse().join('/');
+const call=o=>fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(async r=>{let j={};try{j=await r.json()}catch(_){}if(!r.ok||j.error){const x=new Error(j.error||'Sem conexão. Tente de novo.');x.gone=!!j.gone;throw x}return j});
+const isIos=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isStd=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const KEY='ac_recepcao';
+let D='',S=null,dip=null,busy=false;
+addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();dip=ev;if(S)draw()});
+addEventListener('appinstalled',()=>{dip=null;if(S)draw()});
+
+function store(d){D=d;try{localStorage.setItem(KEY,d)}catch(_){}
+  // o endereço guarda o acesso para o app instalado (no iPhone o app instalado não vê o que o navegador guardou)
+  const u=new URL(location.href);u.searchParams.delete('l');u.searchParams.set('d',d);history.replaceState(null,'',u.pathname+u.search)}
+function manifest(shop){const n='Recepção · '+String((shop&&shop.name)||'AgendaChat').slice(0,24),
+  m={id:'/recepcao/',name:n,short_name:'Recepção',start_url:location.href,scope:location.origin+'/',display:'standalone',background_color:'#070b14',theme_color:'#070b14',
+    icons:[{src:location.origin+'/prospeccao/icon-192.png',sizes:'192x192',type:'image/png'},{src:location.origin+'/prospeccao/icon-512.png',sizes:'512x512',type:'image/png'}]};
+  document.querySelectorAll('link[rel=manifest]').forEach(x=>x.remove());
+  const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(l);
+  document.title=n;const t=document.querySelector('meta[name=apple-mobile-web-app-title]');if(t)t.content='Recepção'}
+async function sub(){try{const r=await navigator.serviceWorker.getRegistration('/');return r?await r.pushManager.getSubscription():null}catch(_){return null}}
+const pushOk=async()=>'Notification' in window&&Notification.permission==='granted'&&!!(await sub())&&S&&S.push;
+
+async function start(){
+  const q=new URLSearchParams(location.search);
+  try{
+    if(q.get('l')){const j=await call({action:'claim',l:q.get('l')});store(j.d)}
+    else{D=q.get('d')||(()=>{try{return localStorage.getItem(KEY)||''}catch(_){return ''}})();if(D)store(D)}
+    if(!D)return fail('Abra o link que o dono da barbearia mandou para este celular.');
+    await load();manifest(S.shop);
+    if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+    setInterval(()=>{if(document.visibilityState==='visible')load().then(draw,()=>{})},60000);
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load().then(draw,()=>{})});
+    draw();
+  }catch(x){fail(x.message,x.gone)}}
+async function load(){S=await call({action:'me',d:D})}
+function fail(t,gone){if(gone){try{localStorage.removeItem(KEY)}catch(_){}}
+  $('#app').innerHTML=`<div class="msg"><div class="big">📲</div><h2>Celular da recepção</h2><p style="color:var(--mu)">${e(t)}</p></div>`}
+
+async function draw(){if(!S)return;const sh=S.shop||{},std=isStd(),ios=isIos(),on=await pushOk();
+  const logo=sh.logo_url?`<img src="${e(sh.logo_url)}" alt="">`:'💈';
+  let h=`<div class="top"><div class="lo">${logo}</div><div><b>${e(sh.name||'Barbearia')}</b><small>Celular da recepção</small></div></div>`;
+  if(!on){
+    const inst=std?`<div class="step ok"><i>✓</i><div><b>App instalado</b></div></div>`
+      :`<div class="step"><i>2</i><div style="flex:1"><b>Instalar o app</b><p>Para ele ficar na tela inicial e receber os avisos.</p>
+        ${ios?`<div class="ios">No iPhone, pelo <b>Safari</b>:<ol><li>Toque em <b>Compartilhar</b> (o quadrado com a seta para cima).</li><li>Toque em <b>Adicionar à Tela de Início</b> e depois em <b>Adicionar</b>.</li><li>Abra o app pelo ícone novo na tela inicial.</li></ol></div>`
+        :dip?`<button class="btn" id="inst">📲 Instalar o app</button>`
+        :`<div class="ios">No Chrome, toque no menu <b>⋮</b> e depois em <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>). Depois abra pelo ícone novo.</div>`}</div></div>`;
+    const canPush='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+    const noti=ios&&!std?`<div class="step"><i>3</i><div><b>Ativar as notificações</b><p>No iPhone isso aparece depois de abrir pelo ícone instalado.</p></div></div>`
+      :!canPush?`<div class="step"><i>3</i><div><b>Ativar as notificações</b><p>Este navegador não aceita notificações. No Android use o Chrome; no iPhone, o Safari (iOS 16.4 ou mais novo).</p></div></div>`
+      :'Notification' in window&&Notification.permission==='denied'?`<div class="step"><i>3</i><div><b>Ativar as notificações</b><p class="err">As notificações estão bloqueadas. Libere nas configurações do celular para este app e volte aqui.</p></div></div>`
+      :`<div class="step"><i>3</i><div style="flex:1"><b>Ativar as notificações</b><p>Para saber na hora quando alguém pedir uma cobrança.</p><button class="btn" id="noti">🔔 Ativar notificações</button><p class="err" id="nerr"></p></div></div>`;
+    h+=`<div class="card"><h2>Vamos deixar este celular pronto 👋</h2><p>Ele vai receber um aviso sempre que alguém pedir uma cobrança do clube. Um toque no aviso abre o WhatsApp do cliente com a mensagem pronta.</p>
+      <div class="step ok"><i>✓</i><div><b>Celular conectado</b><p>Sem e-mail e sem senha.</p></div></div>${inst}${noti}</div>`;
+  }else h+=`<div class="card"><h3>✅ Tudo pronto neste celular</h3><p>Quando alguém pedir uma cobrança, chega um aviso. Toque nele e o WhatsApp abre com a mensagem pronta.</p></div>`;
+  const it=S.items||[],td=new Date().toISOString().slice(0,10);
+  h+=`<div class="card"><h2>Cobranças para enviar${it.length?' ('+it.length+')':''}</h2>`+(it.length?it.map(x=>{const late=x.next_due<td,d=Math.round((new Date(x.next_due+'T12:00:00')-new Date(td+'T12:00:00'))/864e5);
+      return `<div class="it"><b>${e(x.name)}</b> · ${R$(x.price)}${late?`<span class="pill bad">Vencido há ${-d} dia(s)</span>`:d<=5?`<span class="pill soon">Vence em ${d} dia(s)</span>`:''}<small>${e(x.plan)} · vence ${dm(x.next_due)} · pedida por ${e(x.requested_by||'equipe')}</small>
+      <div class="bt"><a class="send" href="${e(x.wa)}" target="_blank" rel="noopener" data-sent="${x.id}">Enviar no WhatsApp</a><button class="gh" data-dis="${x.id}">Descartar</button></div></div>`}).join('')
+    :`<div class="empty"><span class="big">🎉</span>Nenhuma cobrança esperando agora.</div>`)+`</div><p class="ft">AgendaChat · celular da recepção</p>`;
+  $('#app').innerHTML=h;
+  const ib=$('#inst');if(ib)ib.onclick=async()=>{if(!dip)return;dip.prompt();try{await dip.userChoice}catch(_){}dip=null;draw()};
+  const nb=$('#noti');if(nb)nb.onclick=()=>activate(nb);
+  document.querySelectorAll('[data-sent]').forEach(a=>a.addEventListener('click',()=>{const id=a.dataset.sent;call({action:'done',d:D,id,kind:'sent'}).then(()=>setTimeout(()=>load().then(draw),800),()=>{})}));
+  document.querySelectorAll('[data-dis]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await call({action:'done',d:D,id:b.dataset.dis,kind:'dismissed'});await load();draw()}catch(_){b.disabled=false}});
+}
+async function activate(b){if(busy)return;busy=true;const er=$('#nerr');b.disabled=true;b.textContent='Ativando…';
+  try{const p=await Notification.requestPermission();if(p!=='granted')throw new Error('Para receber os avisos, toque em "Permitir".');
+    const reg=await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;
+    const {key}=await fetch(PN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'key'})}).then(r=>r.json());
+    const k=(()=>{const r=atob((key+'='.repeat((4-key.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))})();
+    let s=await reg.pushManager.getSubscription();if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});
+    const j=s.toJSON();await call({action:'sub',d:D,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ua:navigator.userAgent});
+    await load();busy=false;draw()}
+  catch(x){busy=false;b.disabled=false;b.textContent='🔔 Ativar notificações';if(er)er.textContent=x.message||'Não foi possível ativar. Tente de novo.'}}
+start();
+</script>
+</body>
+</html>
