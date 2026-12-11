@@ -726,6 +726,19 @@ html.cmon body{overflow:hidden}
 .stpw label{display:block;margin-top:10px}
 #sttoast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#1f1f1f;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:9999}
 #sttoast.on{opacity:1;transform:translate(-50%,0)}
+/* ===== colaborador: abas embaixo ===== */
+#v-stf{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+.stbn{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:720px;z-index:40;display:flex;justify-content:space-around;border-top:1px solid var(--bd);background:rgba(8,13,24,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+html:not(.rd) .stbn{background:rgba(255,255,255,.96)}
+html:not(.rdst) #stbn{display:none}
+.stbn button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:var(--mu);font:600 11.5px inherit;padding:6px 0;cursor:pointer;position:relative}
+.stbn svg{width:23px;height:23px}
+.stbn button.on{color:var(--ac)}
+.rd .stbn button.on{color:color-mix(in srgb,var(--ac) 35%,#fff)}
+.stbn button.on::before{content:"";position:absolute;top:-7px;width:26px;height:3px;border-radius:0 0 3px 3px;background:var(--ac);box-shadow:0 0 12px var(--ac)}
+.stdot{position:absolute;top:4px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:#f04438;box-shadow:0 0 0 2px rgba(8,13,24,.95)}
+.sttl{margin:2px 2px 12px}.sttl h2{margin:0;font:800 21px/1.2 var(--hd,inherit)}.sttl span{display:block;color:var(--mu);font-size:13px;margin-top:3px}
+.stout{width:100%;margin-top:4px}
 @media (min-width:1024px){#v-stf,#v-stp{max-width:720px;margin:0 auto}}
 .rdst .rdb,.rdst .rdq,.rdst #v-own{display:none!important}
 .stmeav{width:52px!important;height:52px!important;border-radius:16px!important;font-size:22px!important;display:grid!important;place-items:center!important;line-height:1}
@@ -2484,10 +2497,10 @@ async function sPushUi(){const s=$('#spns'),b=$('#spnb'),x=$('#spnx');if(!s)retu
     let su=await reg.pushManager.getSubscription();if(!su)su=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pnKey(k)});
     const j=su.toJSON(),{error}=await sb.rpc('staff_push_sub',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_ua:navigator.userAgent.slice(0,200)});if(error)throw error;sPushUi()}
     catch(_){s.textContent='Não foi possível ativar agora. Tente de novo.'}}}
-function sDraw(){const v=$('#v-stf'),d=SD.d,lid=ME.role=='lider',ns=String(ME.shop.barbers||'').split(/\n|,/).map(x=>x.trim()).filter(Boolean);if(SD.bar===undefined)SD.bar=ns.length>1?'':ME.barber;const bar=SD.bar,own=lid||!bar||bar==ME.barber;
+function sDraw(){if(SD.tab===undefined)SD.tab=new URLSearchParams(location.search).get('clube')?'cl':'ag';const tab=SD.tab;const v=$('#v-stf'),d=SD.d,lid=ME.role=='lider',ns=String(ME.shop.barbers||'').split(/\n|,/).map(x=>x.trim()).filter(Boolean);if(SD.bar===undefined)SD.bar=ns.length>1?'':ME.barber;const bar=SD.bar,own=lid||!bar||bar==ME.barber;
   const L=SD.BK.filter(b=>b.day==d&&(!bar||b.barber==bar)).sort((a,b)=>a.slot<b.slot?-1:1),BS=SD.BL.filter(k=>k.day==d&&(!bar||!k.barber||k.barber==bar)),av=L.filter(b=>b.status!='cancelado');
   const P=proDay(ME.shop,ME.barber,new Date(d+'T12:00:00').getDay()),hs=[];const o=P?P.o:(ME.shop.open||8)*60,c=P?P.c:(ME.shop.close||20)*60;for(let m=o;m<=c;m+=30)hs.push(hm(m));
-  let h=`<div class="card sthd"><div class="stme"><span class="eqav stmeav">${(()=>{const ph=(ME.shop.barber_photos||{})[ME.barber];return ph?`<img src="${esc(ph)}" alt="">`:esc(ME.barber.charAt(0).toUpperCase())})()}</span><div><small>${esc(ME.shop.name)}</small><b>Olá, ${esc(ME.barber.split(' ')[0])}</b><span>${lid?'Líder · mexe na agenda de todos':'Vê a agenda de toda a equipe'}</span></div></div></div>`;
+  let h='';if(tab=='ag'){h=`<div class="card sthd"><div class="stme"><span class="eqav stmeav">${(()=>{const ph=(ME.shop.barber_photos||{})[ME.barber];return ph?`<img src="${esc(ph)}" alt="">`:esc(ME.barber.charAt(0).toUpperCase())})()}</span><div><small>${esc(ME.shop.name)}</small><b>Olá, ${esc(ME.barber.split(' ')[0])}</b><span>${lid?'Líder · mexe na agenda de todos':'Vê a agenda de toda a equipe'}</span></div></div></div>`;
   if(ns.length>1)h+=`<div class="card stsw"><div class="hd"><h3>Agenda de</h3><span>Toque para ver a de outro profissional</span></div><div class="stavs">${avS('',!SD.bar,'Todos')}${ns.map(n=>avS(n,SD.bar===n,n==ME.barber?'Você':n)).join('')}</div>${own?'':'<p class="fine" style="margin:8px 0 0">Você está vendo a agenda de outro profissional. Para marcar ou bloquear horários dele, fale com o dono ou o líder.</p>'}</div>`;
   h+=`<button type="button" class="btn stnew" data-snew><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Novo agendamento${bar&&bar!=ME.barber?' para '+esc(bar.split(' ')[0]):''}</button>`;
   h+=`<div class="card"><div class="row"><b style="font-size:16px">${lab(new Date(d+'T12:00:00'))}</b><span style="margin-left:auto"><button class="stnv" data-sn="-1" aria-label="Dia anterior">‹</button><button class="stnv" data-sn="0">Hoje</button><button class="stnv" data-sn="1" aria-label="Próximo dia">›</button></span></div>
@@ -2497,7 +2510,16 @@ function sDraw(){const v=$('#v-stf'),d=SD.d,lid=ME.role=='lider',ns=String(ME.sh
   h+=`<div class="card"><div class="hd sthd2"><h3>Agendamentos</h3></div>${L.map(sRow).join('')||'<p>Nada marcado neste dia.</p>'}</div>`;
   if(d>=today()&&own)h+=`<details class="card stblk"><summary><b>Bloquear vários horários de uma vez</b><span>almoço, compromisso, folga</span></summary><div class="row" style="margin-top:10px"><label style="flex:1"><small>De</small><select class="fi" id="sbf">${hs.map(t=>`<option>${t}</option>`).join('')}</select></label><label style="flex:1"><small>Até</small><select class="fi" id="sbt">${hs.map((t,i)=>`<option ${i==Math.min(2,hs.length-1)?'selected':''}>${t}</option>`).join('')}</select></label></div>
     <input class="fi" id="sbr" maxlength="80" placeholder="Motivo (opcional)" style="margin-top:8px"><p class="eqerr" id="sbe"></p><button class="btn" data-sbk>Bloquear ${lab(new Date(d+'T12:00:00')).toLowerCase()}${lid&&SD.bar?' para '+esc(SD.bar):''}</button></details>`;
-  h+=(window.__clubStfHtml?__clubStfHtml():'')+sComm()+sPush()+sLink()+sInst();v.innerHTML=h;sPushUi();window.__clubStfMount&&__clubStfMount()}
+  }
+  const ttl=(t,sub)=>`<div class="sttl"><h2>${t}</h2><span>${sub}</span></div>`;
+  if(tab=='cl')h=ttl('Clube de assinatura','Planos mensais dos clientes da '+esc(ME.shop.name))+(window.__clubStfHtml?__clubStfHtml():'');
+  else if(tab=='cm')h=ttl('Minha comissão',esc(ME.barber))+sComm();
+  else if(tab=='mais')h=ttl('Mais',esc(ME.shop.name))+sPush()+sLink()+sInst()+`<button type="button" class="btn ghost stout" data-sout>Sair da conta</button>`;
+  const IC={ag:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',cl:'<path d="M3.5 8l4 3.5L12 5l4.5 6.5 4-3.5-2 10h-13z"/>',cm:'<circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.5-1-1.6-1.6-2.8-1.6-1.6 0-2.8.9-2.8 2.2 0 3 5.8 1.6 5.8 4.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.6-2.9-1.7M12 6v1.6M12 16.6V18"/>',mais:'<circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/>'};
+  const dot=tab!='cl'&&window.__clubStfAlert&&__clubStfAlert();
+  let nb=document.getElementById('stbn');if(!nb){nb=document.createElement('nav');nb.id='stbn';nb.className='stbn';nb.setAttribute('aria-label','Seções');document.body.appendChild(nb);nb.addEventListener('click',e=>{const b=e.target.closest('[data-stab]');if(b){SD.tab=b.dataset.stab;sDraw();scrollTo(0,0)}})}
+  nb.innerHTML=`${[['ag','Agenda'],['cl','Clube'],['cm','Comissão'],['mais','Mais']].map(([k,l])=>`<button type="button" data-stab="${k}" class="${tab==k?'on':''}" ${tab==k?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>${l}${k=='cl'&&dot?'<i class="stdot"></i>':''}</button>`).join('')}`;
+  v.innerHTML=h;if(tab=='mais')sPushUi();if(tab=='cl'&&window.__clubStfMount)__clubStfMount();else if(window.__clubStfPre)__clubStfPre()}
 /* horários do dia, igual à tela do dono: tocar num horário livre bloqueia, tocar num bloqueado libera */
 const mn2=t=>{const [a,b]=String(t).split(':');return +a*60+(+b||0)};
 function sSlots(d,gb){const P=proDay(ME.shop,gb,new Date(d+'T12:00:00').getDay());if(!P)return null;const td=today(),now=new Date(),nm=now.getHours()*60+now.getMinutes(),o=[];
@@ -2527,6 +2549,7 @@ function sInst(){if(standalone())return'';pwaStaff();
   const dk=window.instDesk&&instDesk();
   return `<div class="card stinst"><div class="hd2"><h3>${dk?'💻 App no seu computador':'📲 App no seu celular'}</h3><span>abre direto na sua agenda</span></div><p>${dk?'Instale a agenda no notebook ou no computador: ela abre numa janela própria, com ícone na área de trabalho, sem precisar abrir o navegador.':'Instale e abra a agenda com um toque, como um aplicativo, sem precisar entrar pelo navegador.'}</p><button type="button" class="btn" data-sin>Instalar o aplicativo</button><p class="fine" id="sinm"></p></div>`}
 async function sClick(e){const t=e.target.closest('button,a');if(!t)return;
+  if(t.dataset.stab){SD.tab=t.dataset.stab;sDraw();scrollTo(0,0);return}
   if(t.dataset.sout!=null){await sb.auth.signOut();location.replace('/?admin');return}
   if(t.dataset.stbar!=null){SD.bar=t.dataset.stbar;return sDraw()}
   if(t.dataset.scm!=null){SD.cmo=+t.dataset.scm;const r=cmR(),{data}=await sb.rpc('staff_commission',{p_from:r[0],p_to:r[1]});SD.CM=data||null;sDraw();const c=$('.stcm');if(c)c.scrollIntoView({block:'start'});return}
@@ -3594,7 +3617,7 @@ drawAg=function(){b0.apply(this,arguments);try{if(A.v!='dia'||(A.q||'').trim()||
 .cltoast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:420px;width:calc(100% - 32px);background:#14161c;color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .stclub>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}.stclub>summary::-webkit-details-marker{display:none}
 .stclub>summary b{font-size:16px}.stclub>summary span{font-size:12.5px;color:var(--mu)}
-.clst{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.clst div{background:var(--bg);border-radius:12px;padding:9px 10px}.clst small{display:block;font-size:11.5px;color:var(--mu)}.clst b{font-size:16px}
+.clst{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.clst div{background:var(--sf,#fff);border:1px solid var(--bd);border-radius:14px;padding:11px 12px}.clst small{display:block;font-size:11.5px;color:var(--mu)}.clst b{font-size:16px}
 .clsec{margin-top:14px}.clsec h4{margin:0 0 6px;font-size:14px}
 </style>
 <script>
@@ -3668,15 +3691,13 @@ function draw(){const box=document.getElementById('stclub');if(!box)return;if(!D
   const st=m=>{if(m.status!='ativo')return[m.status=='pausado'?'Pausado':'Cancelado',''];const d=dd(m);return d<0?['Vencido há '+(-d)+' dia(s)','bad']:d<=5?['Vence em '+d+' dia(s)','trial']:['Em dia','ok']};
   const use=m=>{const p=pl(m.plan_id),n=m.uses||0;return p.visits?`${n} de ${p.visits} usos no ciclo`:`${n} atendimento(s) no ciclo`};
   const gb='style="background:none;cursor:pointer"';
-  box.innerHTML=`<details class="card stclub"${open?' open':''}><summary><b>💳 Clube de assinatura</b><span>${act.length} ativo(s)${ven.length?' · '+ven.length+' vencido(s)':''}${C.length?' · '+C.length+' na fila':''}</span></summary>
-  ${clTop({wa,cc:C,mb:M,pl,link,who:'equipe'})}
+  box.innerHTML=`${clTop({wa,cc:C,mb:M,pl,link,who:'equipe'})}
   <div class="clst"><div><small>Assinantes ativos</small><b>${act.length}</b></div><div><small>Receita mensal prevista</small><b>${R$(mrr)}</b></div><div><small>Mensalidades vencidas</small><b>${ven.length}</b></div><div><small>Recebido no mês</small><b>${R$(rm)}</b></div></div>
-  <div class="clsec"><h4>Assinantes</h4>${M.length?M.map(m=>{const [t,c]=st(m);return `<div class="clrow"><b>${e(m.name)}</b> <span class="bdg ${c}">${t}</span><br><small>${e(pl(m.plan_id).name||'')}, vence ${dm(m.next_due)}, ${use(m)}</small>${clDueForm(m)}<div class="clbt">${m.status=='ativo'?`<button class="wa2" ${gb} data-clpay="${m.id}">Registrar pagamento ${R$(pl(m.plan_id).price||0)}</button>${clCobBtn(m,wa,CCm.get(m.id),link)}`:''}${m.status!='cancelado'?`<button class="wa2" ${gb} data-cldue="${m.id}">Alterar vencimento</button>`:''}<button class="wa2" style="background:none;cursor:pointer;border-color:var(--bd);color:var(--mu)" data-clst="${m.id}|${m.status=='ativo'?'pausado':'ativo'}">${m.status=='ativo'?'Pausar':'Reativar'}</button>${m.status!='cancelado'?`<button class="wa2" style="background:none;cursor:pointer;border-color:#c92a2a;color:#c92a2a" data-clst="${m.id}|cancelado">Cancelar</button>`:''}</div></div>`}).join(''):'<p>Nenhum assinante ainda.</p>'}</div>
-  ${P.some(p=>p.active)&&CU.length?`<div class="clsec"><h4>Adicionar assinante</h4><select class="fi" id="clc">${[...CU].sort((a,b)=>String(a.name).localeCompare(b.name)).map(c=>`<option value="${e(c.phone_key)}">${e(c.name)}${c.phone?' - '+e(c.phone):''}</option>`).join('')}</select><select class="fi" id="clp" style="margin-top:8px">${P.filter(p=>p.active).map(p=>`<option value="${p.id}">${e(p.name)} - ${R$(p.price)}</option>`).join('')}</select><label class="cldl">Dia do primeiro vencimento<input class="fi" type="date" id="cldu" value="${td}"></label><p class="eqerr" id="cle2"></p><button class="btn" id="cladd">Adicionar assinante</button><p class="fine" style="margin-top:8px">Cada pagamento registrado leva o vencimento para o mesmo dia do mês seguinte.</p></div>`:''}
-  <div class="clsec"><h4>Planos do clube</h4><p class="fine" style="margin:0 0 6px">Ex.: Corte ilimitado do mês por R$ 99. A cobrança é feita pela barbearia (Pix, dinheiro ou cartão); aqui vocês registram e acompanham.</p>${P.map(p=>`<div class="clrow" style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div><b>${e(p.name)}</b> ${p.active?'':'<span class="bdg">Inativo</span>'}<br><small>${R$(p.price)} por mês${p.visits?', até '+p.visits+' atendimentos':', sem limite'}</small></div><button class="wa2" ${gb} data-clpa="${p.id}|${p.active?0:1}">${p.active?'Desativar':'Ativar'}</button></div>`).join('')||'<p>Nenhum plano criado.</p>'}
+  <div class="card"><h3>Assinantes</h3>${M.length?M.map(m=>{const [t,c]=st(m);return `<div class="clrow"><b>${e(m.name)}</b> <span class="bdg ${c}">${t}</span><br><small>${e(pl(m.plan_id).name||'')}, vence ${dm(m.next_due)}, ${use(m)}</small>${clDueForm(m)}<div class="clbt">${m.status=='ativo'?`<button class="wa2" ${gb} data-clpay="${m.id}">Registrar pagamento ${R$(pl(m.plan_id).price||0)}</button>${clCobBtn(m,wa,CCm.get(m.id),link)}`:''}${m.status!='cancelado'?`<button class="wa2" ${gb} data-cldue="${m.id}">Alterar vencimento</button>`:''}<button class="wa2" style="background:none;cursor:pointer;border-color:var(--bd);color:var(--mu)" data-clst="${m.id}|${m.status=='ativo'?'pausado':'ativo'}">${m.status=='ativo'?'Pausar':'Reativar'}</button>${m.status!='cancelado'?`<button class="wa2" style="background:none;cursor:pointer;border-color:#c92a2a;color:#c92a2a" data-clst="${m.id}|cancelado">Cancelar</button>`:''}</div></div>`}).join(''):'<p>Nenhum assinante ainda.</p>'}</div>
+  ${P.some(p=>p.active)&&CU.length?`<div class="card"><h3>Adicionar assinante</h3><select class="fi" id="clc">${[...CU].sort((a,b)=>String(a.name).localeCompare(b.name)).map(c=>`<option value="${e(c.phone_key)}">${e(c.name)}${c.phone?' - '+e(c.phone):''}</option>`).join('')}</select><select class="fi" id="clp" style="margin-top:8px">${P.filter(p=>p.active).map(p=>`<option value="${p.id}">${e(p.name)} - ${R$(p.price)}</option>`).join('')}</select><label class="cldl">Dia do primeiro vencimento<input class="fi" type="date" id="cldu" value="${td}"></label><p class="eqerr" id="cle2"></p><button class="btn" id="cladd">Adicionar assinante</button><p class="fine" style="margin-top:8px">Cada pagamento registrado leva o vencimento para o mesmo dia do mês seguinte.</p></div>`:''}
+  <div class="card"><h3>Planos do clube</h3><p class="fine" style="margin:0 0 6px">Ex.: Corte ilimitado do mês por R$ 99. A cobrança é feita pela barbearia (Pix, dinheiro ou cartão); aqui vocês registram e acompanham.</p>${P.map(p=>`<div class="clrow" style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div><b>${e(p.name)}</b> ${p.active?'':'<span class="bdg">Inativo</span>'}<br><small>${R$(p.price)} por mês${p.visits?', até '+p.visits+' atendimentos':', sem limite'}</small></div><button class="wa2" ${gb} data-clpa="${p.id}|${p.active?0:1}">${p.active?'Desativar':'Ativar'}</button></div>`).join('')||'<p>Nenhum plano criado.</p>'}
    <input class="fi" id="cln" maxlength="80" placeholder="Nome do plano (ex.: Clube Corte + Barba)" style="margin-top:10px"><div class="row" style="margin-top:8px;gap:8px"><input class="fi" id="clv" inputmode="decimal" placeholder="Preço mensal R$" style="flex:1"><input class="fi" id="clu" inputmode="numeric" placeholder="Atendimentos/mês (opcional)" style="flex:1"></div><p class="eqerr" id="cle"></p><button class="btn ghost" id="clnew">Criar plano</button></div>
-  <div class="clsec">${clDev(wa,sid)}</div></details>`;
-  const det=box.querySelector('details');det.addEventListener('toggle',()=>{open=det.open});
+  ${clDev(wa,sid)}`;
   clBind(box,{sid,mb:M,owner:false,redraw,link});
   const R=async(fn,args,err)=>{const r=await sb.rpc(fn,args);if(r.error){toast(err);return false}await redraw();return true};
   box.querySelectorAll('[data-clpay]').forEach(b=>b.onclick=async()=>{const m=M.find(x=>x.id==b.dataset.clpay);if(!confirm('Registrar pagamento de '+R$(pl(m.plan_id).price||0)+' de '+m.name+'?'))return;b.disabled=true;if(await R('staff_club_pay',{p_membership:m.id},'Não foi possível registrar.'))toast('✓ Pagamento registrado. Novo vencimento no mesmo dia do mês que vem.');else b.disabled=false});
@@ -3688,7 +3709,9 @@ function draw(){const box=document.getElementById('stclub');if(!box)return;if(!D
     if(M.find(m=>m.phone_key==k&&m.status!='cancelado')){er.textContent='Este cliente já é assinante.';return}ad.disabled=true;
     const r=await sb.rpc('staff_club_member_add',{p_plan:box.querySelector('#clp').value,p_phone_key:k,p_due:box.querySelector('#cldu').value||null});
     if(r.error){er.textContent='Não foi possível adicionar agora.';ad.disabled=false;return}toast('✓ Assinante adicionado.');redraw()};
-  if(q.get('clube')&&!draw.did){draw.did=1;setTimeout(()=>det.scrollIntoView({behavior:'smooth',block:'start'}),200)}}
+}
+window.__clubStfPre=async()=>{if(D!==null||busy)return;busy=true;try{await load()}finally{busy=false}const n=document.querySelector('.stbn [data-stab=cl]');if(n&&__clubStfAlert()&&!n.querySelector('.stdot'))n.insertAdjacentHTML('beforeend','<i class="stdot"></i>')};
+window.__clubStfAlert=()=>{if(!D)return false;const td=td0();return (D.charges||[]).length>0||(D.members||[]).some(m=>m.status=='ativo'&&m.next_due<td)};
 
 /* aviso de cobrança no celular do dono: abre direto a aba Clube */
 if(q.get('clube')){let n=0;const go=()=>{const t=document.querySelector('#v-own>.tabs [data-t=u]');if(t&&t.offsetParent){t.click();return}if(++n<120)setTimeout(go,250)};setTimeout(go,400)}
