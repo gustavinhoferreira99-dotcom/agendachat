@@ -1616,21 +1616,23 @@ function drawEst(){const el=$('#t-e'),td=key(new Date()),mk0=td.slice(0,8)+'01',
     if((k=='venda'||k=='saida')&&q>p.qty&&!confirm('O estoque registrado é '+p.qty+'. Registrar mesmo assim?'))return;
     const {error}=await sb.from('stock_moves').insert({shop_id:shop.id,product_id:p.id,kind:k,qty:q,unit_price:Math.max(num($('#mv').value),0),barber:$('#mb').value||null,note:$('#mn').value.trim(),day:td});if(error){er.textContent='Não foi possível registrar agora.';return}await loadX();drawEst()}}
 /* ===== CLUBE DE ASSINATURAS (cobrança manual) ===== */
-async function clube(){const el=$('#t-u');el.innerHTML='<div class="card"><p>Carregando…</p></div>';if(!await load())return fail(el);await loadX();drawClu()}
+async function clube(){const el=$('#t-u');el.innerHTML='<div class="card"><p>Carregando…</p></div>';if(!await load())return fail(el);await loadX();await ccLoad();drawClu()}
+async function ccLoad(){try{const {data}=await sb.from('club_charges').select('*').eq('shop_id',shop.id).is('sent_at',null).is('dismissed_at',null).order('created_at');window.CC=data||[]}catch(_){window.CC=[]}}
 function drawClu(){const el=$('#t-u'),td=key(new Date()),mk0=td.slice(0,8)+'01',pl=id=>MPL.find(p=>p.id==id)||{},act=MB.filter(m=>m.status=='ativo'),ven=act.filter(m=>m.next_due<td),mrr=act.reduce((a,m)=>a+Number(pl(m.plan_id).price||0),0),rm=MP.filter(x=>x.paid_on>=mk0).reduce((a,x)=>a+Number(x.amount),0);
   const dd=m=>Math.round((new Date(m.next_due+'T12:00:00')-new Date(td+'T12:00:00'))/D1);
   const st=m=>{if(m.status!='ativo')return[m.status=='pausado'?'Pausado':'Cancelado',''];const d=dd(m);return d<0?['Vencido há '+(-d)+' dia(s)','bad']:d<=5?['Vence em '+d+' dia(s)','trial']:['Em dia','ok']};
-  const use=m=>{const p=pl(m.plan_id),a=addD(m.next_due,-31),n=BK.filter(b=>b.status=='concluido'&&pk(b.phone)==m.phone_key&&b.day>=a&&b.day<=td).length;return p.visits?`${n} de ${p.visits} usos no ciclo`:`${n} atendimento(s) no ciclo`};
-  const cob=m=>wl(m.phone,`Oi, ${m.name.split(' ')[0]}! Aqui é da ${shop.name}. A mensalidade do ${pl(m.plan_id).name||'clube'} (${brl(pl(m.plan_id).price||0)}) vence em ${dmy(m.next_due)}.`+(pixk?` Chave Pix: ${pixk}`:'')+' Obrigado!');
-  el.innerHTML=`<div class="stats">${tile([act.length,'assinantes ativos'])}${tile([brl(mrr),'receita mensal prevista'])}${tile([ven.length,'mensalidades vencidas'])}${tile([brl(rm),'recebido no mês'])}</div>`+
+  const use=m=>{const p=pl(m.plan_id),a=clPrevM(m.next_due),n=BK.filter(b=>b.status=='concluido'&&pk(b.phone)==m.phone_key&&b.day>=a&&b.day<=td).length;return p.visits?`${n} de ${p.visits} usos no ciclo`:`${n} atendimento(s) no ciclo`};
+  const cob=m=>wl(m.phone,clMsg(m,pl(m.plan_id),shop.name,pixk)),wa=clIsWA(shop.id),CCm=new Map((window.CC||[]).map(c=>[c.membership_id,c]));
+  el.innerHTML=clTop({wa,cc:window.CC||[],mb:MB,pl,link:cob,who:'dono'})+`<div class="stats">${tile([act.length,'assinantes ativos'])}${tile([brl(mrr),'receita mensal prevista'])}${tile([ven.length,'mensalidades vencidas'])}${tile([brl(rm),'recebido no mês'])}</div>`+
   `<div class="card"><h3>Planos do clube</h3><p>Ex.: Corte ilimitado do mês por R$ 99. A cobrança é feita por você (Pix, dinheiro ou cartão); aqui você registra e acompanha. O cliente continua agendando normalmente pelo link.</p>${MPL.map(p=>`<div class="bk"><div><b>${esc(p.name)}</b> ${p.active?'':'<span class="bdg">Inativo</span>'}<br><small>${brl(p.price)} por mês${p.visits?', até '+p.visits+' atendimentos':', sem limite'}</small></div><button class="wa2" style="background:none;cursor:pointer" data-ppa="${p.id}">${p.active?'Desativar':'Ativar'}</button></div>`).join('')||'<p>Nenhum plano criado.</p>'}<input class="fi" id="un" maxlength="80" placeholder="Nome do plano (ex.: Clube Corte + Barba)" style="margin-top:10px"><div class="row" style="margin-top:8px"><input class="fi" id="up" inputmode="decimal" placeholder="Preço mensal R$" style="flex:1"><input class="fi" id="uv" inputmode="numeric" placeholder="Atendimentos/mês (opcional)" style="flex:1"></div><p class="err" id="ue"></p><button class="btn" id="uad">Criar plano</button></div>`+
-  (MPL.some(p=>p.active)&&CU.length?`<div class="card"><h3>Adicionar assinante</h3><select class="fi" id="uc">${[...CU].sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${c.phone_key}">${esc(c.name)} - ${esc(c.phone)}</option>`).join('')}</select><select class="fi" id="us" style="margin-top:8px">${MPL.filter(p=>p.active).map(p=>`<option value="${p.id}">${esc(p.name)} - ${brl(p.price)}</option>`).join('')}</select><p class="err" id="ue2"></p><button class="btn" id="uas">Adicionar assinante</button><p style="margin-top:8px">Depois registre o primeiro pagamento para liberar 31 dias.</p></div>`:'')+
-  `<div class="card"><h3>Assinantes</h3>${MB.length?MB.map(m=>{const [t,c]=st(m);return `<div class="bk"><div><b>${esc(m.name)}</b> <span class="bdg ${c}">${t}</span><br><small>${esc(pl(m.plan_id).name||'')}, vence ${dmy(m.next_due)}, ${use(m)}</small><br>${m.status=='ativo'?`<button class="wa2" style="background:none;cursor:pointer" data-mpay="${m.id}">Registrar pagamento ${brl(pl(m.plan_id).price||0)}</button> <a class="wa2" target="_blank" rel="noopener" href="${cob(m)}">Cobrar no WhatsApp</a> `:''}<button class="wa2" style="background:none;cursor:pointer;border-color:var(--bd);color:var(--mu)" data-mst="${m.id}|${m.status=='ativo'?'pausado':'ativo'}">${m.status=='ativo'?'Pausar':'Reativar'}</button> ${m.status!='cancelado'?`<button class="wa2" style="background:none;cursor:pointer;border-color:#c92a2a;color:#c92a2a" data-mst="${m.id}|cancelado">Cancelar</button>`:''}</div></div>`}).join(''):'<p>Nenhum assinante ainda.</p>'}</div>`;
+  (MPL.some(p=>p.active)&&CU.length?`<div class="card"><h3>Adicionar assinante</h3><select class="fi" id="uc">${[...CU].sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${c.phone_key}">${esc(c.name)} - ${esc(c.phone)}</option>`).join('')}</select><select class="fi" id="us" style="margin-top:8px">${MPL.filter(p=>p.active).map(p=>`<option value="${p.id}">${esc(p.name)} - ${brl(p.price)}</option>`).join('')}</select><label class="cldl">Dia do primeiro vencimento<input class="fi" type="date" id="udue" value="${td}"></label><p class="err" id="ue2"></p><button class="btn" id="uas">Adicionar assinante</button><p style="margin-top:8px">Cada pagamento registrado leva o vencimento para o mesmo dia do mês seguinte.</p></div>`:'')+
+  `<div class="card"><h3>Assinantes</h3>${MB.length?MB.map(m=>{const [t,c]=st(m);return `<div class="bk"><div style="flex:1"><b>${esc(m.name)}</b> <span class="bdg ${c}">${t}</span><br><small>${esc(pl(m.plan_id).name||'')}, vence ${dmy(m.next_due)}, ${use(m)}</small><br>${clDueForm(m)}${m.status=='ativo'?`<button class="wa2" style="background:none;cursor:pointer" data-mpay="${m.id}">Registrar pagamento ${brl(pl(m.plan_id).price||0)}</button> ${clCobBtn(m,wa,CCm.get(m.id),cob)} `:''}${m.status!='cancelado'?`<button class="wa2" style="background:none;cursor:pointer" data-cldue="${m.id}">Alterar vencimento</button> `:''}<button class="wa2" style="background:none;cursor:pointer;border-color:var(--bd);color:var(--mu)" data-mst="${m.id}|${m.status=='ativo'?'pausado':'ativo'}">${m.status=='ativo'?'Pausar':'Reativar'}</button> ${m.status!='cancelado'?`<button class="wa2" style="background:none;cursor:pointer;border-color:#c92a2a;color:#c92a2a" data-mst="${m.id}|cancelado">Cancelar</button>`:''}</div></div>`}).join(''):'<p>Nenhum assinante ainda.</p>'}</div>`+clDev(wa,shop.id);
+  clBind(el,{sid:shop.id,mb:MB,owner:true,redraw:async()=>{await loadX();await ccLoad();drawClu()},link:cob});
   el.querySelectorAll('[data-ppa]').forEach(b=>b.onclick=async()=>{const p=pl(b.dataset.ppa);await sb.from('membership_plans').update({active:!p.active}).eq('id',p.id);await loadX();drawClu()});
   $('#uad').onclick=async()=>{const n=$('#un').value.trim(),p=num($('#up').value),v=parseInt($('#uv').value)||null,er=$('#ue');er.textContent='';if(!n||!(p>0)){er.textContent='Informe o nome e o preço mensal.';return}
     const {error}=await sb.from('membership_plans').insert({shop_id:shop.id,name:n,price:p,visits:v});if(error){er.textContent='Não foi possível criar agora.';return}await loadX();drawClu()};
   const as=$('#uas');if(as)as.onclick=async()=>{const k=$('#uc').value,c=CU.find(x=>x.phone_key==k),er=$('#ue2');er.textContent='';if(MB.find(m=>m.phone_key==k&&m.status!='cancelado')){er.textContent='Este cliente já é assinante.';return}
-    const {error}=await sb.from('memberships').insert({shop_id:shop.id,plan_id:$('#us').value,phone_key:k,name:c.name,phone:c.phone,started_on:td,next_due:td});if(error){er.textContent='Não foi possível adicionar agora.';return}await loadX();drawClu()};
+    const {error}=await sb.from('memberships').insert({shop_id:shop.id,plan_id:$('#us').value,phone_key:k,name:c.name,phone:c.phone,started_on:td,next_due:$('#udue').value||td});if(error){er.textContent='Não foi possível adicionar agora.';return}await loadX();drawClu()};
   el.querySelectorAll('[data-mpay]').forEach(b=>b.onclick=async()=>{const m=MB.find(x=>x.id==b.dataset.mpay),p=pl(m.plan_id);if(!confirm('Registrar pagamento de '+brl(p.price)+' de '+m.name+'?'))return;b.disabled=true;
     const {error}=await sb.from('membership_payments').insert({shop_id:shop.id,membership_id:m.id,amount:p.price,paid_on:td});if(error){alert('Não foi possível registrar.');b.disabled=false;return}await loadX();drawClu()});
   el.querySelectorAll('[data-mst]').forEach(b=>b.onclick=async()=>{const [id,s]=b.dataset.mst.split('|');if(s=='cancelado'&&!confirm('Cancelar esta assinatura?'))return;await sb.from('memberships').update({status:s}).eq('id',id);await loadX();drawClu()})}
@@ -2495,7 +2497,7 @@ function sDraw(){const v=$('#v-stf'),d=SD.d,lid=ME.role=='lider',ns=String(ME.sh
   h+=`<div class="card"><div class="hd sthd2"><h3>Agendamentos</h3></div>${L.map(sRow).join('')||'<p>Nada marcado neste dia.</p>'}</div>`;
   if(d>=today()&&own)h+=`<details class="card stblk"><summary><b>Bloquear vários horários de uma vez</b><span>almoço, compromisso, folga</span></summary><div class="row" style="margin-top:10px"><label style="flex:1"><small>De</small><select class="fi" id="sbf">${hs.map(t=>`<option>${t}</option>`).join('')}</select></label><label style="flex:1"><small>Até</small><select class="fi" id="sbt">${hs.map((t,i)=>`<option ${i==Math.min(2,hs.length-1)?'selected':''}>${t}</option>`).join('')}</select></label></div>
     <input class="fi" id="sbr" maxlength="80" placeholder="Motivo (opcional)" style="margin-top:8px"><p class="eqerr" id="sbe"></p><button class="btn" data-sbk>Bloquear ${lab(new Date(d+'T12:00:00')).toLowerCase()}${lid&&SD.bar?' para '+esc(SD.bar):''}</button></details>`;
-  h+=sComm()+sPush()+sLink()+sInst();v.innerHTML=h;sPushUi()}
+  h+=(window.__clubStfHtml?__clubStfHtml():'')+sComm()+sPush()+sLink()+sInst();v.innerHTML=h;sPushUi();window.__clubStfMount&&__clubStfMount()}
 /* horários do dia, igual à tela do dono: tocar num horário livre bloqueia, tocar num bloqueado libera */
 const mn2=t=>{const [a,b]=String(t).split(':');return +a*60+(+b||0)};
 function sSlots(d,gb){const P=proDay(ME.shop,gb,new Date(d+'T12:00:00').getDay());if(!P)return null;const td=today(),now=new Date(),nm=now.getHours()*60+now.getMinutes(),o=[];
@@ -3574,5 +3576,124 @@ drawAg=function(){b0.apply(this,arguments);try{if(A.v!='dia'||(A.q||'').trim()||
 })();
 
 </script>
+<style>
+.cldl{display:block;font-size:13px;color:var(--mu);margin-top:8px}.cldl .fi{margin-top:4px}
+.clq-on{background:none;border-color:#d9a400!important;color:#9a7400!important}
+.clcard{border:2px solid #1fa855}.clcard h3{display:flex;align-items:center;gap:6px}
+.clrow{padding:10px 0;border-bottom:1px solid var(--bd)}.clrow:last-child{border-bottom:0}
+.clrow small{color:var(--mu)}.clbt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.clsend{display:inline-block;background:#1fa855;color:#fff!important;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;text-decoration:none}
+.clgh{background:none;border:1px solid var(--bd);color:var(--mu);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.clsw{display:flex;justify-content:space-between;align-items:center;gap:12px}.clsw p{margin:4px 0 0;font-size:12.5px}
+.clsw button{flex:none;width:48px;height:28px;border-radius:999px;border:0;background:#cfd4dc;position:relative;cursor:pointer}
+.clsw button:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
+.clsw button.on{background:#1fa855}.clsw button.on:after{left:23px}
+.clask .clbt .btn{flex:1;margin:0}
+.cldf{margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.cldf .fi{flex:1;min-width:150px;margin:0}
+.cldf[hidden]{display:none!important}.cldf .clsend,.cldf .clgh{font-size:13px!important;padding:7px 14px!important;width:auto!important;min-height:0!important;line-height:1.2!important;flex:none!important}.cldf .clsend{background:#1fa855!important;color:#fff!important}.cldf .clgh{background:none!important;color:var(--mu)!important}
+.cltoast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:420px;width:calc(100% - 32px);background:#14161c;color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.stclub>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}.stclub>summary::-webkit-details-marker{display:none}
+.stclub>summary b{font-size:16px}.stclub>summary span{font-size:12.5px;color:var(--mu)}
+.clst{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.clst div{background:var(--bg);border-radius:12px;padding:9px 10px}.clst small{display:block;font-size:11.5px;color:var(--mu)}.clst b{font-size:16px}
+.clsec{margin-top:14px}.clsec h4{margin:0 0 6px;font-size:14px}
+</style>
+<script>
+/* ===== CLUBE: cobrança sempre pelo WhatsApp da barbearia + vencimento editável (dono e colaborador) ===== */
+(function(){
+const td0=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
+const e=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R$=n=>'R$ '+(Number(n)||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dm=k=>String(k||'').split('-').reverse().join('/');
+const waL=(ph,t)=>{const d=String(ph||'').replace(/\D/g,'');return 'https://wa.me/'+(d.length<=11?'55'+d:d)+'?text='+encodeURIComponent(t)};
+// mesmo dia do mês anterior (ex.: vence 06/02, ciclo começa 06/01)
+window.clPrevM=k=>{const [y,m,d]=String(k).split('-').map(Number),x=new Date(y,m-2,1),last=new Date(x.getFullYear(),x.getMonth()+1,0).getDate(),z=n=>String(n).padStart(2,'0');return x.getFullYear()+'-'+z(x.getMonth()+1)+'-'+z(Math.min(d,last))};
+window.clMsg=(m,p,shopName,pix)=>`Oi, ${String(m.name||'').split(' ')[0]}! Aqui é da ${shopName}. A mensalidade do ${(p&&p.name)||'clube'} (${R$((p&&p.price)||0)}) vence em ${dm(m.next_due)}.`+(pix?` Chave Pix: ${pix}`:'')+' Obrigado!';
+// aparelho: true = é o WhatsApp da barbearia, false = não é, null = ainda não respondeu
+const KEY=sid=>'ag:wamain:'+sid;
+window.clIsWA=sid=>{try{const v=localStorage.getItem(KEY(sid));return v==='1'?true:v==='0'?false:null}catch(_){return null}};
+async function syncPush(sid,on,owner){try{if(typeof pnSub!=='function')return;const s=await pnSub();if(!s)return;
+  if(owner)await sb.from('push_subs').update({wa_main:!!on}).eq('endpoint',s.endpoint);else await sb.rpc('staff_push_wa',{p_endpoint:s.endpoint,p_on:!!on})}catch(_){}}
+function setWA(sid,on,owner){try{localStorage.setItem(KEY(sid),on?'1':'0')}catch(_){}syncPush(sid,on,owner)}
+const synced={};function syncOnce(sid,owner){if(synced[sid])return;synced[sid]=1;if(clIsWA(sid)===true)syncPush(sid,true,owner)}
+function toast(t){const o=document.querySelector('.cltoast');if(o)o.remove();const d=document.createElement('div');d.className='cltoast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}
+const ago=ts=>{const m=Math.max(0,Math.round((Date.now()-new Date(ts).getTime())/6e4));return m<1?'agora':m<60?'há '+m+' min':m<1440?'há '+Math.round(m/60)+' h':'há '+Math.round(m/1440)+' dia(s)'};
+
+// topo da aba: pergunta do aparelho, fila de cobranças ou aviso de fila
+window.clTop=({wa,cc,mb,pl,link,who})=>{let h='';
+  if(wa===null&&who=='dono')h+=`<div class="card clask clcard" id="clask"><h3>📲 Este celular é o WhatsApp da barbearia?</h3><p>As cobranças do clube saem sempre do WhatsApp da barbearia. Nos outros celulares (dos colaboradores, por exemplo), o botão manda a cobrança para cá e você só toca em enviar.</p><div class="clbt"><button class="btn" data-cldev="1">Sim, é este</button><button class="btn ghost" data-cldev="0">Não</button></div></div>`;
+  const it=(cc||[]).map(c=>({c,m:mb.find(x=>x.id==c.membership_id)})).filter(x=>x.m);
+  if(wa===true&&it.length)h+=`<div class="card clcard"><h3>📲 Cobranças para enviar (${it.length})</h3>${it.map(({c,m})=>`<div class="clrow"><b>${e(m.name)}</b> · ${R$((pl(m.plan_id)||{}).price||0)}<br><small>Pedida por ${e(c.requested_by||'equipe')}, ${ago(c.created_at)} · vence ${dm(m.next_due)}</small><div class="clbt"><a class="clsend" target="_blank" rel="noopener" href="${link(m)}" data-clsend="${c.id}">Enviar no WhatsApp</a><button class="clgh" data-cldis="${c.id}">Descartar</button></div></div>`).join('')}</div>`;
+  else if(wa!==true&&it.length)h+=`<div class="card"><h3>⏳ Aguardando envio no WhatsApp da barbearia (${it.length})</h3><p>${it.map(x=>e(x.m.name)).join(', ')}. Quem está com o WhatsApp da barbearia recebe um aviso e envia de lá.</p></div>`;
+  return h};
+window.clCobBtn=(m,wa,pend,link)=>wa===true?`<a class="wa2" target="_blank" rel="noopener" href="${link(m)}"${pend?` data-clsend="${pend.id}"`:''}>Cobrar no WhatsApp</a>`
+  :pend?`<span class="wa2 clq-on">⏳ Na fila do WhatsApp da barbearia</span>`
+  :wa===null?`<button class="wa2" style="background:none;cursor:pointer" data-clask="1">Cobrar no WhatsApp</button>`
+  :`<button class="wa2" style="background:none;cursor:pointer" data-clq="${m.id}">Pedir cobrança ao WhatsApp da barbearia</button>`;
+window.clDueForm=m=>`<div class="cldf" hidden data-cldf="${m.id}"><input class="fi" type="date" value="${e(m.next_due)}"><button class="clsend" style="border:0;cursor:pointer" data-cldsv="${m.id}">Salvar</button><button class="clgh" data-cldx="${m.id}">Voltar</button></div>`;
+window.clDev=(wa,sid)=>`<div class="card"><div class="clsw"><div><b>Este celular é o WhatsApp da barbearia</b><p>${wa===true?'Ligado: as cobranças do clube saem daqui e os avisos de cobrança chegam neste celular.':'Desligado: aqui o botão manda a cobrança para o celular que está com o WhatsApp da barbearia.'}</p></div><button type="button" class="${wa===true?'on':''}" data-cldev="${wa===true?0:1}" aria-label="Este celular é o WhatsApp da barbearia"></button></div></div>`;
+
+// cliques da aba do clube (dono e colaborador)
+window.clBind=(el,o)=>{syncOnce(o.sid,o.owner);
+  el.querySelectorAll('[data-cldev]').forEach(b=>b.onclick=()=>{setWA(o.sid,b.dataset.cldev==='1',o.owner);toast(b.dataset.cldev==='1'?'Pronto! Este celular agora é o WhatsApp da barbearia.':'Pronto! Neste celular as cobranças vão para o WhatsApp da barbearia.');o.redraw()});
+  el.querySelectorAll('[data-clask]').forEach(b=>b.onclick=()=>{const a=document.getElementById('clask');if(a){a.scrollIntoView({behavior:'smooth',block:'center'});a.animate([{transform:'scale(1)'},{transform:'scale(1.02)'},{transform:'scale(1)'}],{duration:400})}});
+  el.querySelectorAll('[data-clq]').forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent='Enviando…';const id=b.dataset.clq;
+    const r=o.owner?await sb.from('club_charges').insert({shop_id:o.sid,membership_id:id,requested_by:'Dono'}):await sb.rpc('staff_club_charge',{p_membership:id});
+    if(r.error&&!/duplicate|unique/i.test(r.error.message||'')){toast('Não foi possível pedir a cobrança agora. Tente de novo.');b.disabled=false;b.textContent='Pedir cobrança ao WhatsApp da barbearia';return}
+    const m=o.mb.find(x=>x.id==id);toast('✓ Pronto! A cobrança'+(m?' de '+String(m.name).split(' ')[0]:'')+' foi para o celular da barbearia. É de lá que a mensagem sai.');o.redraw()});
+  el.querySelectorAll('[data-clsend]').forEach(a=>a.addEventListener('click',()=>{const id=a.dataset.clsend;
+    const p=o.owner?sb.from('club_charges').update({sent_at:new Date().toISOString()}).eq('id',id):sb.rpc('staff_club_charge_done',{p_id:id,p_kind:'sent'});
+    Promise.resolve(p).then(()=>setTimeout(o.redraw,600),()=>{})}));
+  el.querySelectorAll('[data-cldis]').forEach(b=>b.onclick=async()=>{b.disabled=true;const id=b.dataset.cldis;
+    if(o.owner)await sb.from('club_charges').update({dismissed_at:new Date().toISOString()}).eq('id',id);else await sb.rpc('staff_club_charge_done',{p_id:id,p_kind:'dismissed'});o.redraw()});
+  el.querySelectorAll('[data-cldue]').forEach(b=>b.onclick=()=>{const f=el.querySelector(`[data-cldf="${b.dataset.cldue}"]`);if(f){f.hidden=!f.hidden;if(!f.hidden)f.querySelector('input').focus()}});
+  el.querySelectorAll('[data-cldx]').forEach(b=>b.onclick=()=>{const f=el.querySelector(`[data-cldf="${b.dataset.cldx}"]`);if(f)f.hidden=true});
+  el.querySelectorAll('[data-cldsv]').forEach(b=>b.onclick=async()=>{const id=b.dataset.cldsv,f=el.querySelector(`[data-cldf="${id}"]`),v=f.querySelector('input').value;if(!v){toast('Escolha a data do vencimento.');return}
+    b.disabled=true;const r=o.owner?await sb.from('memberships').update({next_due:v}).eq('id',id):await sb.rpc('staff_club_due',{p_id:id,p_due:v});
+    if(r.error){toast('Não foi possível alterar o vencimento agora.');b.disabled=false;return}toast('✓ Vencimento alterado para '+dm(v)+'.');o.redraw()})};
+
+/* ---------- painel do colaborador: o mesmo clube do dono ---------- */
+let D=null,open=false,busy=false;
+const q=new URLSearchParams(location.search);if(q.get('clube'))open=true;
+window.__clubStfHtml=()=>'<div id="stclub"></div>';
+async function load(){const {data,error}=await sb.rpc('staff_club_get');if(error){D=null;return}D=data}
+window.__clubStfMount=async(force)=>{const box=document.getElementById('stclub');if(!box||!window.__stf)return;
+  if(D===null||force){if(busy)return;busy=true;try{await load()}finally{busy=false}}
+  draw()};
+const redraw=async()=>{await load();draw()};
+function draw(){const box=document.getElementById('stclub');if(!box)return;if(!D){box.innerHTML='';return}
+  const ME=window.__stf.ME,sid=ME.shop_id||ME.shop.id,td=td0(),P=D.plans||[],M=D.members||[],C=D.charges||[],CU=D.customers||[],pl=id=>P.find(p=>p.id==id)||{};
+  const wa=clIsWA(sid)===true,link=m=>waL(m.phone,clMsg(m,pl(m.plan_id),ME.shop.name,D.pix)),CCm=new Map(C.map(c=>[c.membership_id,c]));
+  const act=M.filter(m=>m.status=='ativo'),ven=act.filter(m=>m.next_due<td),mrr=act.reduce((a,m)=>a+Number(pl(m.plan_id).price||0),0),rm=(D.pays||[]).reduce((a,x)=>a+Number(x.amount),0);
+  const dd=m=>Math.round((new Date(m.next_due+'T12:00:00')-new Date(td+'T12:00:00'))/864e5);
+  const st=m=>{if(m.status!='ativo')return[m.status=='pausado'?'Pausado':'Cancelado',''];const d=dd(m);return d<0?['Vencido há '+(-d)+' dia(s)','bad']:d<=5?['Vence em '+d+' dia(s)','trial']:['Em dia','ok']};
+  const use=m=>{const p=pl(m.plan_id),n=m.uses||0;return p.visits?`${n} de ${p.visits} usos no ciclo`:`${n} atendimento(s) no ciclo`};
+  const gb='style="background:none;cursor:pointer"';
+  box.innerHTML=`<details class="card stclub"${open?' open':''}><summary><b>💳 Clube de assinatura</b><span>${act.length} ativo(s)${ven.length?' · '+ven.length+' vencido(s)':''}${C.length?' · '+C.length+' na fila':''}</span></summary>
+  ${clTop({wa,cc:C,mb:M,pl,link,who:'equipe'})}
+  <div class="clst"><div><small>Assinantes ativos</small><b>${act.length}</b></div><div><small>Receita mensal prevista</small><b>${R$(mrr)}</b></div><div><small>Mensalidades vencidas</small><b>${ven.length}</b></div><div><small>Recebido no mês</small><b>${R$(rm)}</b></div></div>
+  <div class="clsec"><h4>Assinantes</h4>${M.length?M.map(m=>{const [t,c]=st(m);return `<div class="clrow"><b>${e(m.name)}</b> <span class="bdg ${c}">${t}</span><br><small>${e(pl(m.plan_id).name||'')}, vence ${dm(m.next_due)}, ${use(m)}</small>${clDueForm(m)}<div class="clbt">${m.status=='ativo'?`<button class="wa2" ${gb} data-clpay="${m.id}">Registrar pagamento ${R$(pl(m.plan_id).price||0)}</button>${clCobBtn(m,wa,CCm.get(m.id),link)}`:''}${m.status!='cancelado'?`<button class="wa2" ${gb} data-cldue="${m.id}">Alterar vencimento</button>`:''}<button class="wa2" style="background:none;cursor:pointer;border-color:var(--bd);color:var(--mu)" data-clst="${m.id}|${m.status=='ativo'?'pausado':'ativo'}">${m.status=='ativo'?'Pausar':'Reativar'}</button>${m.status!='cancelado'?`<button class="wa2" style="background:none;cursor:pointer;border-color:#c92a2a;color:#c92a2a" data-clst="${m.id}|cancelado">Cancelar</button>`:''}</div></div>`}).join(''):'<p>Nenhum assinante ainda.</p>'}</div>
+  ${P.some(p=>p.active)&&CU.length?`<div class="clsec"><h4>Adicionar assinante</h4><select class="fi" id="clc">${[...CU].sort((a,b)=>String(a.name).localeCompare(b.name)).map(c=>`<option value="${e(c.phone_key)}">${e(c.name)}${c.phone?' - '+e(c.phone):''}</option>`).join('')}</select><select class="fi" id="clp" style="margin-top:8px">${P.filter(p=>p.active).map(p=>`<option value="${p.id}">${e(p.name)} - ${R$(p.price)}</option>`).join('')}</select><label class="cldl">Dia do primeiro vencimento<input class="fi" type="date" id="cldu" value="${td}"></label><p class="eqerr" id="cle2"></p><button class="btn" id="cladd">Adicionar assinante</button><p class="fine" style="margin-top:8px">Cada pagamento registrado leva o vencimento para o mesmo dia do mês seguinte.</p></div>`:''}
+  <div class="clsec"><h4>Planos do clube</h4><p class="fine" style="margin:0 0 6px">Ex.: Corte ilimitado do mês por R$ 99. A cobrança é feita pela barbearia (Pix, dinheiro ou cartão); aqui vocês registram e acompanham.</p>${P.map(p=>`<div class="clrow" style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div><b>${e(p.name)}</b> ${p.active?'':'<span class="bdg">Inativo</span>'}<br><small>${R$(p.price)} por mês${p.visits?', até '+p.visits+' atendimentos':', sem limite'}</small></div><button class="wa2" ${gb} data-clpa="${p.id}|${p.active?0:1}">${p.active?'Desativar':'Ativar'}</button></div>`).join('')||'<p>Nenhum plano criado.</p>'}
+   <input class="fi" id="cln" maxlength="80" placeholder="Nome do plano (ex.: Clube Corte + Barba)" style="margin-top:10px"><div class="row" style="margin-top:8px;gap:8px"><input class="fi" id="clv" inputmode="decimal" placeholder="Preço mensal R$" style="flex:1"><input class="fi" id="clu" inputmode="numeric" placeholder="Atendimentos/mês (opcional)" style="flex:1"></div><p class="eqerr" id="cle"></p><button class="btn ghost" id="clnew">Criar plano</button></div>
+  <div class="clsec">${clDev(wa,sid)}</div></details>`;
+  const det=box.querySelector('details');det.addEventListener('toggle',()=>{open=det.open});
+  clBind(box,{sid,mb:M,owner:false,redraw,link});
+  const R=async(fn,args,err)=>{const r=await sb.rpc(fn,args);if(r.error){toast(err);return false}await redraw();return true};
+  box.querySelectorAll('[data-clpay]').forEach(b=>b.onclick=async()=>{const m=M.find(x=>x.id==b.dataset.clpay);if(!confirm('Registrar pagamento de '+R$(pl(m.plan_id).price||0)+' de '+m.name+'?'))return;b.disabled=true;if(await R('staff_club_pay',{p_membership:m.id},'Não foi possível registrar.'))toast('✓ Pagamento registrado. Novo vencimento no mesmo dia do mês que vem.');else b.disabled=false});
+  box.querySelectorAll('[data-clst]').forEach(b=>b.onclick=async()=>{const [id,s]=b.dataset.clst.split('|');if(s=='cancelado'&&!confirm('Cancelar esta assinatura?'))return;b.disabled=true;await R('staff_club_status',{p_id:id,p_status:s},'Não foi possível alterar agora.')});
+  box.querySelectorAll('[data-clpa]').forEach(b=>b.onclick=async()=>{const [id,a]=b.dataset.clpa.split('|');b.disabled=true;await R('staff_club_plan_toggle',{p_id:id,p_active:a==='1'},'Não foi possível alterar o plano.')});
+  const nw=box.querySelector('#clnew');if(nw)nw.onclick=async()=>{const n=box.querySelector('#cln').value.trim(),p=parseFloat(String(box.querySelector('#clv').value).replace(/\./g,'').replace(',','.')),v=parseInt(box.querySelector('#clu').value)||null,er=box.querySelector('#cle');er.textContent='';
+    if(!n||!(p>0)){er.textContent='Informe o nome e o preço mensal.';return}nw.disabled=true;if(!await R('staff_club_plan_add',{p_name:n,p_price:p,p_visits:v},'Não foi possível criar agora.'))nw.disabled=false};
+  const ad=box.querySelector('#cladd');if(ad)ad.onclick=async()=>{const k=box.querySelector('#clc').value,er=box.querySelector('#cle2');er.textContent='';
+    if(M.find(m=>m.phone_key==k&&m.status!='cancelado')){er.textContent='Este cliente já é assinante.';return}ad.disabled=true;
+    const r=await sb.rpc('staff_club_member_add',{p_plan:box.querySelector('#clp').value,p_phone_key:k,p_due:box.querySelector('#cldu').value||null});
+    if(r.error){er.textContent='Não foi possível adicionar agora.';ad.disabled=false;return}toast('✓ Assinante adicionado.');redraw()};
+  if(q.get('clube')&&!draw.did){draw.did=1;setTimeout(()=>det.scrollIntoView({behavior:'smooth',block:'start'}),200)}}
+
+/* aviso de cobrança no celular do dono: abre direto a aba Clube */
+if(q.get('clube')){let n=0;const go=()=>{const t=document.querySelector('#v-own>.tabs [data-t=u]');if(t&&t.offsetParent){t.click();return}if(++n<120)setTimeout(go,250)};setTimeout(go,400)}
+})();
+</script>
+
 </body>
 </html>
