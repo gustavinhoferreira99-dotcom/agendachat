@@ -880,6 +880,14 @@ html.cxprinting #cxprint.cupom{width:72mm;font:11px/1.35 monospace;padding:4mm}h
 a.gcard{text-decoration:none;color:inherit;display:block}
 a.gcard h3{color:var(--tx)}
 .gcard .gmore{display:block;margin-top:10px;color:var(--ac);font-weight:700;font-size:14px}
+.cmex{align-items:center}.cmexb{display:flex;gap:8px;align-items:center;flex:none}.cmexb .btn{padding:8px 14px;width:auto;margin:0}
+.cmvd .cmamt{text-decoration:line-through;opacity:.6}.cmvt{font-size:11px;font-weight:800;letter-spacing:.5px;padding:2px 8px;border-radius:999px;background:rgba(245,158,11,.18);color:#f59e0b}
+.cmbx{border-radius:14px;padding:12px 14px;margin:0 0 10px;display:flex;flex-direction:column;gap:4px;font-size:14px}.cmbx span{opacity:.85;font-size:13px;line-height:1.35}
+.cmbx.good{background:rgba(34,197,94,.13);border:1px solid rgba(34,197,94,.45)}.cmbx.good b{color:#22c55e}
+.cmbx.bad{background:rgba(229,56,59,.13);border:1px solid rgba(229,56,59,.5)}.cmbx.bad b{color:#ff6b6b}
+.cmbx.warn{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.45)}.cmbx.warn b{color:#f59e0b}
+.cmreo.sure{background:#e5383b!important;color:#fff!important;border-color:#e5383b!important}
+.cfold{margin:-6px 0 8px 34px;font-size:12px;color:#f59e0b}.cfold.on{color:#22c55e}.cfinc{margin-top:10px}
 </style>
 <!-- Pixel da Meta (Agendachat Divulgação + conjunto da conta de anúncios 999866409577770). Não carrega nas páginas de agendamento dos clientes das barbearias (?s=). -->
 <script>
@@ -1562,7 +1570,7 @@ function segList(seg){const td=key(new Date()),L=custStats();let o;
 const tkAll=()=>{const d=BK.filter(b=>b.status=='concluido'&&b.pay_method);return d.length?d.reduce((a,b)=>a+paid(b),0)/d.length:0};
 /* ===== FINANCEIRO: extras ===== */
 function finExtra(el,r,m,cm,byP){
-  const rows=team().map(n=>{const v=(byP.find(x=>x[0]==n)||[0,0])[1],dev=r2(v*(+cm[n]||0)/100),pg=r2(CP.filter(p=>p.barber==n&&p.period_from==r[0]&&p.period_to==r[1]).reduce((a,p)=>a+Number(p.amount),0)),rest=Math.max(r2(dev-pg),0);
+  const rows=team().map(n=>{const v=(byP.find(x=>x[0]==n)||[0,0])[1],dev=r2(v*(+cm[n]||0)/100),pg=r2(CP.filter(p=>!p.voided_at&&p.barber==n&&p.period_from==r[0]&&p.period_to==r[1]).reduce((a,p)=>a+Number(p.amount),0)),rest=Math.max(r2(dev-pg),0);
     return `<div class="bk"><div><b>${esc(n)}</b><br><small>Devido ${brl(dev)}, pago ${brl(pg)}</small></div>${rest>0?`<button class="wa2" style="background:none;cursor:pointer" data-cp="${esc(n)}|${rest}">Pagar ${brl(rest)}</button>`:'<span class="bdg ok">Quitado</span>'}</div>`}).join('');
   const hist=CP.slice(0,8).map(p=>`<div class="bk"><div><b>${esc(p.barber)}</b> ${brl(p.amount)}<br><small>Período ${dmy(p.period_from)} a ${dmy(p.period_to)}, pago em ${new Date(p.paid_at).toLocaleDateString('pt-BR')}</small></div></div>`).join('');
   const vd=EXV.slice(0,8).map(e=>`<div class="bk"><div><b style="text-decoration:line-through">${esc(e.descr)}</b> ${brl(e.amount)}<br><small>Anulada: ${esc(e.void_reason||'sem motivo')}</small></div></div>`).join('');
@@ -2195,7 +2203,9 @@ const R=()=>rng();
 const ST=()=>(window.EQ&&EQ.set())||{},PV=()=>(window.EQ&&EQ.priv())||{};
 const KM={nao:0,dividir:.5,descontar:1},KT={nao:'Taxa do cartão não é descontada',dividir:'Taxa do cartão dividida meio a meio',descontar:'Taxa do cartão descontada do profissional'};
 const AK={vale:'Vale / adiantamento',bonus:'Bonificação',desconto:'Desconto'};
-const paidBy=(n,d)=>CP.find(p=>p.barber===n&&p.period_from<=d&&d<=p.period_to);
+const paidBy=(n,d)=>CP.find(p=>!p.voided_at&&p.barber===n&&p.period_from<=d&&d<=p.period_to);
+const adD=(k,n)=>{const d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);return key(d)};
+const oldOpen=(n,d0)=>{const a=adD(d0,-120),b=adD(d0,-1),t=calc(n,[a,b],'nao'),ds=t.it.map(x=>x.b.day).concat(t.aj.map(x=>x.day),t.pr.map(x=>x.x.day)).sort();return{t,first:ds[0]||null,days:[...new Set(ds)]}};
 const sum=(L,f)=>r2(L.reduce((a,x)=>a+f(x),0));
 function calc(n,r,show){const st=ST(),k=KM[st.fee_mode]||0,fc=+st.fee_card||0,pv=(PV()[n]||{}).svc||{},g=+((shop.commissions||{})[n])||0;
   const inR=d=>d>=r[0]&&d<=r[1],ok=d=>show=='todas'||(show=='pagas'?!!paidBy(n,d):!paidBy(n,d));
@@ -2232,14 +2242,16 @@ function draw(){const r=R(),ns=team(),sel=F.bar&&ns.includes(F.bar)?[F.bar]:ns,s
   <p class="fine">${KT[st.fee_mode||'nao']}${+st.fee_card?' ('+String(st.fee_card).replace('.',',')+'% da maquininha)':''} · ${st.products?'produtos entram na comissão ('+(+st.prod_pct||0)+'%)':'comissão só sobre serviços'}</p></div>
   ${sel.length>1?`<div class="cmsum"><span>${F.show=='pagas'?'Total pago':'Total a pagar para a equipe'}</span><b>${brl(tot)}</b></div>`:''}
   ${sel.map(n=>card(n,r)).join('')||'<div class="card"><p>Cadastre os profissionais no Perfil, em Equipe.</p></div>'}
-  <div class="card"><h3>Extrato de pagamentos</h3>${hist.length?hist.map(p=>`<div class="bk"><div><b>${esc(p.barber)}</b> ${brl(p.amount)}<br><small>${dmy(p.period_from)} a ${dmy(p.period_to)} · pago em ${new Date(p.paid_at||Date.now()).toLocaleDateString('pt-BR')}${p.method?' · '+esc(p.method):''}</small></div><button type="button" class="lnk" data-cmrc="${p.id}">Recibo</button></div>`).join(''):'<p class="fine">Nenhum pagamento registrado ainda.</p>'}</div></div>`;
+  <div class="card"><h3>Extrato de pagamentos</h3><p class="fine" style="margin-top:-4px">Toque em <b>Conferir</b> para ver atendimento por atendimento de cada pagamento, ou para reabrir se precisar corrigir.</p>${hist.length?hist.map(p=>`<div class="bk cmex${p.voided_at?' cmvd':''}"><div><b>${esc(p.barber)}</b> <span class="cmamt">${brl(p.amount)}</span>${p.voided_at?' <span class="cmvt">REABERTO</span>':''}<br><small>${dmy(p.period_from)} a ${dmy(p.period_to)} · pago em ${new Date(p.paid_at||Date.now()).toLocaleDateString('pt-BR')}${p.method?' · '+esc(p.method):''}${p.voided_at?' · reaberto em '+new Date(p.voided_at).toLocaleDateString('pt-BR'):''}</small></div><div class="cmexb"><button type="button" class="btn ghost" data-cmck="${p.id}">Conferir</button>${p.voided_at?'':`<button type="button" class="lnk" data-cmrc="${p.id}">Recibo</button>`}</div></div>`).join(''):'<p class="fine">Nenhum pagamento registrado ainda.</p>'}</div></div>`;
   wr.classList.add('on');document.documentElement.classList.add('cmon');pwire(wr,draw)}
 
 /* fechamento do período de pagamento (toda semana, a cada 15 dias ou todo mês) */
 const CYC={semanal:['semana','Toda semana','a semana','esta semana'],quinzenal:['quinzena','A cada 15 dias','a quinzena','esta quinzena'],mensal:['mes','Todo mês','o mês','este mês']};
 const cyc=()=>CYC[ST().pay_cycle]||null;
 let FO=0;
-function fechRows(off){const c=cyc()||CYC.mensal,r=perR({m:c[0],o:off}),to=r[1]<td()?r[1]:td();return{c,r,to,rows:team().map(n=>({n,t:calc(n,[r[0],to],'nao')}))}}
+let FINC=false;
+const dLst=ds=>{const f=k=>k.split('-').reverse().join('/').slice(0,5);return ds.length>4?ds.length+' dias, de '+f(ds[0])+' a '+f(ds[ds.length-1]):ds.map(f).join(', ')};
+function fechRows(off){const c=cyc()||CYC.mensal,r=perR({m:c[0],o:off}),to=r[1]<td()?r[1]:td();return{c,r,to,rows:team().map(n=>{const o=oldOpen(n,r[0]),inc=FINC&&o.t.total>0&&o.first,from=inc?o.first:r[0];return{n,o,from,t:calc(n,[from,to],'nao')}})}}
 function fechCard(){const c=cyc();if(!c)return `<div class="card cmfech"><div><b>Fechamento da comissão</b><small>Diga de quanto em quanto tempo você paga a equipe e feche o período de todos de uma vez.</small></div><button type="button" class="btn" data-cmfech>Configurar</button></div>`;
   const f=fechRows(0),tot=f.rows.reduce((a,x)=>a+Math.max(x.t.total,0),0),L=perLab({m:c[0]},f.r);
   return `<div class="card cmfech"><div><b>Pagamento: ${c[1].toLowerCase()}</b><small>${L.t} (${L.r}) · ${brl(tot)} a pagar</small></div><button type="button" class="btn" data-cmfech>Fechar ${c[2]}</button></div>`}
@@ -2247,12 +2259,13 @@ function fechSheet(){const c=cyc();
   if(!c){sh.innerHTML=`<div><div class="gr"></div><h3>De quanto em quanto tempo você paga a equipe?</h3><p class="fine">O app separa a comissão nesse período e você fecha o pagamento de todos de uma vez.</p><div class="op" id="cfcyc">${Object.entries(CYC).map(([k,v])=>`<button type="button" data-cy="${k}"><b>${v[1]}</b><small>${k=='semanal'?'Ex.: de segunda a sábado (dá para escolher o dia em que a semana começa)':k=='quinzenal'?'Do dia 1 ao 15 e do 16 ao fim do mês':'Do dia 1 ao último dia do mês'}</small></button>`).join('')}</div><button type="button" class="btn ghost" data-cmc>Cancelar</button></div>`;sh.classList.add('on');return}
   const f=fechRows(FO),L=perLab({m:c[0],o:FO},f.r),pay=f.rows.filter(x=>x.t.total>0),tot=pay.reduce((a,x)=>a+x.t.total,0);
   sh.innerHTML=`<div><div class="gr"></div><h3>Fechar ${c[2]}</h3><div class="pnav" style="margin:4px 0 6px"><button type="button" data-fo="-1" aria-label="Anterior">‹</button><div><b>${L.t}</b><small>${L.r}${f.to<f.r[1]?' · até hoje':''}</small></div><button type="button" data-fo="1" aria-label="Próximo" ${FO>=0?'disabled style="opacity:.35"':''}>›</button></div>
-  ${f.rows.map(x=>`<label class="cfrow"><input type="checkbox" data-cfn="${esc(x.n)}" ${x.t.total>0?'checked':'disabled'}><div><b>${esc(x.n)}</b><small>${x.t.n} atendimento${x.t.n==1?'':'s'} · serviços ${brl(x.t.svc)}${x.t.prod?' · produtos '+brl(x.t.prod):''}${x.t.bonus?' · bônus '+brl(x.t.bonus):''}${x.t.vale?' · vales − '+brl(x.t.vale):''}${x.t.desc?' · descontos − '+brl(x.t.desc):''}</small></div><b class="v">${x.t.total>0?brl(x.t.total):x.t.total<0?'− '+brl(-x.t.total):'—'}</b></label>`).join('')||'<p class="fine">Cadastre os profissionais no Perfil, em Equipe.</p>'}
-  ${pay.length?`<label class="who" style="margin-top:12px"><small>Forma de pagamento</small><select class="fi" id="cfm2"><option>Pix</option><option>Dinheiro</option><option>Transferência</option><option>Outro</option></select></label><p class="fine">Cada pagamento fica registrado com recibo e não pode ser apagado. Os atendimentos desse período passam a contar como pagos.</p><p class="eqerr" id="cfe"></p><button type="button" class="btn" data-cfgo>Registrar ${pay.length} pagamento${pay.length>1?'s':''} · ${brl(tot)}</button>`:'<p class="fine" style="margin-top:12px">Nada em aberto para pagar nesse período.</p>'}
+  ${f.rows.map(x=>`<label class="cfrow"><input type="checkbox" data-cfn="${esc(x.n)}" ${x.t.total>0?'checked':'disabled'}><div><b>${esc(x.n)}</b><small>${x.t.n} atendimento${x.t.n==1?'':'s'} · serviços ${brl(x.t.svc)}${x.t.prod?' · produtos '+brl(x.t.prod):''}${x.t.bonus?' · bônus '+brl(x.t.bonus):''}${x.t.vale?' · vales − '+brl(x.t.vale):''}${x.t.desc?' · descontos − '+brl(x.t.desc):''}</small></div><b class="v">${x.t.total>0?brl(x.t.total):x.t.total<0?'− '+brl(-x.t.total):'—'}</b></label>${x.o.t.total>0?`<p class="cfold${FINC?' on':''}">${FINC?'✔ Inclui':'⚠'} ${brl(x.o.t.total)} em aberto de antes (${dLst(x.o.days)})</p>`:''}`).join('')||'<p class="fine">Cadastre os profissionais no Perfil, em Equipe.</p>'}
+  ${f.rows.some(x=>x.o.t.total>0)?`<label class="eqsw row cfinc"><span class="nm">Incluir valores em aberto de períodos anteriores</span><input type="checkbox" id="cfinc" ${FINC?'checked':''}><span></span></label>`:''}
+  ${pay.length?`<label class="who" style="margin-top:12px"><small>Forma de pagamento</small><select class="fi" id="cfm2"><option>Pix</option><option>Dinheiro</option><option>Transferência</option><option>Outro</option></select></label><p class="fine">Cada pagamento fica registrado com recibo. Se precisar corrigir, dá para conferir e reabrir no Extrato. Os atendimentos desse período passam a contar como pagos.</p><p class="eqerr" id="cfe"></p><button type="button" class="btn" data-cfgo>Registrar ${pay.length} pagamento${pay.length>1?'s':''} · ${brl(tot)}</button>`:'<p class="fine" style="margin-top:12px">Nada em aberto para pagar nesse período.</p>'}
   <button type="button" class="btn ghost" data-cfcy>Mudar frequência (${c[1].toLowerCase()})</button><button type="button" class="btn ghost" data-cmc>Fechar</button></div>`;sh.classList.add('on')}
 async function fechSave(b){const f=fechRows(FO),st=ST(),sel=[...sh.querySelectorAll('[data-cfn]:checked')].map(i=>i.dataset.cfn),m=sh.querySelector('#cfm2').value,done=[];b.disabled=true;b.textContent='Registrando…';
   for(const x of f.rows.filter(x=>sel.includes(x.n)&&x.t.total>0)){const t=x.t,det={n:t.n,fat:t.fat,svc:t.svc,prod:t.prod,pfat:t.pfat,bonus:t.bonus,vale:t.vale,desc:t.desc,taxas:t.taxas,fee_mode:st.fee_mode||'nao',note:'Fechamento '+(f.c[2])};
-    const {data,error}=await sb.from('commission_payouts').insert({shop_id:shop.id,barber:x.n,period_from:f.r[0],period_to:f.to,amount:t.total,method:m,details:det,note:det.note}).select().single();
+    const {data,error}=await sb.from('commission_payouts').insert({shop_id:shop.id,barber:x.n,period_from:x.from,period_to:f.to,amount:t.total,method:m,details:det,note:det.note}).select().single();
     if(error){const e=sh.querySelector('#cfe');if(e)e.textContent='Não foi possível registrar o pagamento de '+x.n+'. Os anteriores foram registrados.';break}
     if(data&&!CP.some(p=>p.id==data.id))CP.unshift(data);done.push(data)}
   try{await loadX()}catch(_){}draw();
@@ -2280,13 +2293,35 @@ function paySheet(n){const r=R(),r2b=r[1]<td()?r[1]:td(),t=calc(n,[r[0],r2b],'na
   <div class="cmls">${ln('Comissão sobre serviços',brl(t.svc))}${t.prod?ln('Comissão sobre produtos',brl(t.prod)):''}${t.bonus?ln('Bonificações','+ '+brl(t.bonus),'up'):''}${t.vale?ln('Vales / adiantamentos','− '+brl(t.vale),'dn'):''}${t.desc?ln('Descontos','− '+brl(t.desc),'dn'):''}${ln('Total a pagar',brl(t.total),'tot')}</div>
   <label class="who"><small>Forma de pagamento</small><select class="fi" id="cmm"><option>Pix</option><option>Dinheiro</option><option>Transferência</option><option>Outro</option></select></label>
   <label class="who"><small>Observação (opcional)</small><input class="fi" id="cmo" maxlength="120"></label>
-  <p class="fine">O pagamento fica registrado e não pode ser apagado. Os atendimentos desse período passam a contar como pagos.</p>
+  <p class="fine">O pagamento fica registrado com recibo. Se precisar corrigir, dá para conferir e reabrir no Extrato. Os atendimentos desse período passam a contar como pagos.</p>
   <p class="eqerr" id="cme"></p><button type="button" class="btn" data-cmpays="${esc(n)}">Registrar pagamento de ${brl(t.total)}</button><button type="button" class="btn ghost" data-cmc>Cancelar</button></div>`;sh.classList.add('on')}
 async function paySave(n,b){const r=R(),to=r[1]<td()?r[1]:td(),t=calc(n,[r[0],to],'nao'),st=ST();if(!(t.total>0))return;b.disabled=true;b.textContent='Registrando…';
   const det={n:t.n,fat:t.fat,svc:t.svc,prod:t.prod,pfat:t.pfat,bonus:t.bonus,vale:t.vale,desc:t.desc,taxas:t.taxas,fee_mode:st.fee_mode||'nao',note:sh.querySelector('#cmo').value.trim().slice(0,120)};
   const {data,error}=await sb.from('commission_payouts').insert({shop_id:shop.id,barber:n,period_from:r[0],period_to:to,amount:t.total,method:sh.querySelector('#cmm').value,details:det,note:det.note||''}).select().single();
   if(error){sh.querySelector('#cme').textContent='Não foi possível registrar agora.';b.disabled=false;b.textContent='Tentar de novo';return}
   closeSh();try{await loadX()}catch(_){}if(data&&!CP.some(p=>p.id==data.id))CP.unshift(data);draw();receipt((data&&data.id)||CP[0].id)}
+
+/* conferir um pagamento já feito, e reabrir se precisar corrigir */
+let CKS='';
+function checkSheet(id){const p=CP.find(x=>x.id==id);if(!p)return;const n=p.barber,d=p.details||{},vd=!!p.voided_at,pd=new Date(p.paid_at||Date.now());
+  const t=vd?calc(n,[p.period_from,p.period_to],'todas'):calc(n,[p.period_from,p.period_to],'pagas'),dif=r2(t.total-Number(p.amount)),ok=Math.abs(dif)<.01;
+  const o=oldOpen(n,p.period_from),dm=k=>dmy(k).slice(0,5);
+  sh.innerHTML=`<div class="cmck"><div class="gr"></div><h3>Conferir pagamento</h3>
+  <p class="fine" style="margin:-2px 0 10px"><b>${esc(n)}</b> · ${dmy(p.period_from)} a ${dmy(p.period_to)} · pago em ${pd.toLocaleDateString('pt-BR')}${p.method?' por '+esc(p.method):''}</p>
+  ${vd?`<div class="cmbx warn"><b>Este pagamento foi reaberto em ${new Date(p.voided_at).toLocaleDateString('pt-BR')}.</b><span>Os atendimentos voltaram para “em aberto”. Feche o período de novo para gerar o pagamento certo.</span></div>`
+   :ok?`<div class="cmbx good"><b>✔ Bateu certinho</b><span>O valor pago (${brl(p.amount)}) é igual à conta de hoje dos ${t.n} atendimento${t.n==1?'':'s'} desse período.</span></div>`
+   :`<div class="cmbx bad"><b>⚠ Diferença de ${dif>0?'+':'−'} ${brl(Math.abs(dif))}</b><span>Foi pago ${brl(p.amount)}${d.n!=null?' por '+d.n+' atendimento'+(d.n==1?'':'s'):''}. Hoje a conta desse período dá ${brl(t.total)} em ${t.n} atendimento${t.n==1?'':'s'}. Alguma comanda ou atendimento foi alterado depois do pagamento.</span></div>`}
+  ${o.t.total>0?`<div class="cmbx warn"><b>Atenção: ${brl(o.t.total)} em aberto antes deste período</b><span>${o.t.n} atendimento${o.t.n==1?'':'s'} (${dLst(o.days)}) não entr${o.t.n==1?'ou':'aram'} em nenhum pagamento. Use “Fechar a semana” para incluir.</span></div>`:''}
+  <div class="cmls">${ln('Atendimentos',String(t.n))}${ln('Faturamento',brl(t.fat))}${ln('Comissão sobre serviços',brl(t.svc))}${t.prod?ln('Comissão sobre produtos',brl(t.prod)):''}${t.bonus?ln('Bonificações','+ '+brl(t.bonus),'up'):''}${t.vale?ln('Vales / adiantamentos','− '+brl(t.vale),'dn'):''}${t.desc?ln('Descontos','− '+brl(t.desc),'dn'):''}${ln(vd?'Conta de hoje':'Valor pago',brl(vd?t.total:p.amount),'tot')}</div>
+  <details class="stdet" open><summary>Atendimento por atendimento</summary>${t.it.length?t.it.map(x=>`<div class="cmtr"><span>${dm(x.b.day)}<small>${x.b.slot||''}</small></span><span><b>${esc(x.b.name||'Cliente')}</b><small>${esc(x.b.svc)}</small></span><span>${brl(x.v)}</span><span><b>${brl(x.com)}</b><small>${x.pct}%</small></span></div>`).join(''):'<p class="fine">Nenhum atendimento nesse período.</p>'}</details>
+  ${vd?'':`<button type="button" class="btn ghost" data-cmrc="${p.id}">Ver recibo</button><button type="button" class="btn ghost" data-cmwa="${p.id}">Reenviar pelo WhatsApp</button>
+  <button type="button" class="btn ghost cmreo${CKS==p.id?' sure':''}" data-cmreo="${p.id}">${CKS==p.id?'Toque de novo para reabrir':'Reabrir pagamento'}</button>
+  <p class="fine">${CKS==p.id?'Os atendimentos desse período voltam para “em aberto” e saem do “Já recebido” do '+esc(n)+'. O pagamento continua no extrato, marcado como reaberto. Depois é só fechar de novo.':'Reabrir serve para corrigir: o pagamento fica no extrato como reaberto e você fecha o período de novo, com o valor certo.'}</p>`}
+  <button type="button" class="btn ghost" data-cmc>Fechar</button></div>`;sh.classList.add('on')}
+async function reopen(id,b){if(CKS!=id){CKS=id;return checkSheet(id)}b.disabled=true;b.textContent='Reabrindo…';
+  const {data,error}=await sb.rpc('commission_payout_reopen',{p_id:id});if(error){CKS='';b.disabled=false;b.textContent='Não foi possível reabrir agora. Tentar de novo';return}
+  const p=CP.find(x=>x.id==id);if(p)p.voided_at=(data&&data.voided_at)||new Date().toISOString();CKS='';draw();
+  sh.innerHTML=`<div><div class="gr"></div><h3>Pagamento reaberto</h3><p>Os atendimentos de ${dmy(p.period_from)} a ${dmy(p.period_to)} de <b>${esc(p.barber)}</b> voltaram para “em aberto”.</p><p class="fine">Confira e feche de novo em “Fechar a semana” (ou “Pagar e gerar recibo”). Lembre de avisar o ${esc(p.barber)} que vai chegar um recibo novo.</p><button type="button" class="btn" data-cmrf>Fechar o período de novo</button><button type="button" class="btn ghost" data-cmc>Agora não</button></div>`;sh.classList.add('on')}
 
 /* recibo */
 function receipt(id){const p=CP.find(x=>x.id==id);if(!p)return;const d=p.details||{},n=p.barber,ex=[];
@@ -2322,11 +2357,13 @@ wr.addEventListener('click',e=>{const t=e.target,g=s=>t.closest(s);let b;
   if(b=g('[data-cmper]')){F.per=b.dataset.cmper;return draw()}
   if(b=g('[data-cmop]')){F.open=F.open===b.dataset.cmop?'':b.dataset.cmop;return draw()}
   if(g('[data-cmfech]')){FO=0;return fechSheet()}
-  if(b=g('[data-cmaj]'))return ajSheet(b.dataset.cmaj);if(b=g('[data-cmpay]'))return paySheet(b.dataset.cmpay);if(b=g('[data-cmrc]'))return receipt(b.dataset.cmrc);
+  if(b=g('[data-cmaj]'))return ajSheet(b.dataset.cmaj);if(b=g('[data-cmpay]'))return paySheet(b.dataset.cmpay);if(b=g('[data-cmrc]'))return receipt(b.dataset.cmrc);if(b=g('[data-cmck]')){CKS='';return checkSheet(b.dataset.cmck)}
   if(b=g('[data-cmdel]')){(async()=>{const id=b.dataset.cmdel;const {error}=await sb.from('commission_adjustments').delete().eq('id',id);if(!error){AJ=AJ.filter(x=>x.id!=id);draw()}})();return}});
 wr.addEventListener('change',e=>{const t=e.target;if(t.id=='cmbar'){F.bar=t.value;F.open='';draw()}else if(t.id=='cmsh'){F.show=t.value;draw()}else if(t.id=='cma'){F.a=t.value;draw()}else if(t.id=='cmb'){F.b=t.value;draw()}});
+sh.addEventListener('change',e=>{if(e.target.id=='cfinc'){FINC=e.target.checked;fechSheet()}});
 sh.addEventListener('click',e=>{const t=e.target,g=s=>t.closest(s);let b;
-  if(g('[data-cmc]'))return closeSh();
+  if(g('[data-cmc]')){CKS='';return closeSh()}
+  if(b=g('[data-cmreo]'))return reopen(b.dataset.cmreo,b);if(g('[data-cmrf]')){FO=0;return fechSheet()}
   if(b=g('#cmk [data-k]')){sh.querySelectorAll('#cmk button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(b=g('#cfm [data-m]')){sh.querySelectorAll('#cfm button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(b=g('[data-cy]'))return setCyc(b.dataset.cy);if(b=g('[data-fo]')){if(b.disabled)return;FO=Math.min(0,FO+(+b.dataset.fo));return fechSheet()}
