@@ -1146,11 +1146,20 @@ async function slots(d){const k=key(d),now=new Date(),nm=now.getHours()*60+now.g
 async function chooseDay(d){S.day=d;const sl=await slots(d);
   if(!sl.length&&S.closed){await say('Nesse dia a barbearia não vai atender. Escolha outro dia, por favor.');askDay();return}
   if(!sl.length){await say('Esse dia está lotado. Quer entrar na lista de espera? Se abrir uma vaga, a barbearia chama você.');ask([{t:'Entrar na lista de espera',v:1},{t:'Escolher outro dia',v:0}],v=>v?joinWait():askDay());return}
-  await say(`Estes horários estão livres (${lab(d).toLowerCase()}):`);ask(sl.map(t=>({t,v:t})),async t=>{S.time=t;await say('Anotado. Qual é o seu nome?');S.wait=getName})}
+  await say(`Estes horários estão livres (${lab(d).toLowerCase()}):`);ask(sl.map(t=>({t,v:t})),t=>{S.time=t;askName()})}
+function cliSaved(){try{const c=JSON.parse(localStorage.getItem('ag:cliente')||'null');return c&&c.nome&&c.telefone?c:null}catch(_){return null}}
+function cliSave(){try{if(!S.outraPessoa&&S.name&&S.phone)localStorage.setItem('ag:cliente',JSON.stringify({nome:S.name,telefone:S.phone}))}catch(_){}}
+async function askName(){const c=cliSaved();
+  if(!c){S.outraPessoa=false;await say('Anotado. Qual é o seu nome?');S.wait=getName;return}
+  await say(`Anotado. Oi, ${c.nome.split(' ')[0]}! Que bom te ver de novo 👋\nConfere se é você: ${c.nome} • ${c.telefone}`);
+  ask([{t:'Sou eu, continuar ✓',v:1},{t:'Corrigir meus dados',v:2},{t:'Agendar pra outra pessoa',v:3}],async v=>{
+    if(v==1){S.name=c.nome;S.phone=c.telefone;S.outraPessoa=false;return resumoAgendamento()}
+    S.outraPessoa=v==3;await say(v==3?'Sem problema! Qual é o nome de quem vai agendar?':'Sem problema! Qual é o seu nome?');S.wait=getName})}
 async function getName(v){S.name=v.slice(0,80);await say(`Prazer, ${v.split(' ')[0]}! Qual é o seu WhatsApp, com DDD?`);S.wait=getPhone}
 async function getPhone(v){
   if(v.replace(/\D/g,'').length<10){await say('Não consegui entender o número. Digite com DDD, por exemplo: (84) 99999-0000');S.wait=getPhone;return}
-  S.phone=v.slice(0,25);
+  S.phone=v.slice(0,25);return resumoAgendamento()}
+async function resumoAgendamento(){
   await say(`Confira seu agendamento:\n${S.svc.n} (${brl(S.svc.p)})\nProfissional: ${S.barber}\nQuando: ${lab(S.day)} às ${S.time}\nNome: ${S.name}`);
   ask([{t:'Confirmar',v:1},{t:'Mudar o horário',v:0}],confirmBooking)}
 async function confirmBooking(v){
@@ -1159,6 +1168,7 @@ async function confirmBooking(v){
   const tk=crypto.randomUUID();const {error}=await sb.from('bookings').insert({deposit:S.dep||'no',dur:S.svc.d,cancel_token:tk,shop_id:cfg.id,day:key(S.day),slot:S.time,svc:S.svc.n,price:S.svc.p,barber:S.barber,name:S.name,phone:S.phone});
   if(error){if(error.code=='23505'){await say('Esse horário acabou de ser ocupado por outra pessoa. Vamos escolher outro?');return chooseDay(S.day)}
     await say('Não consegui salvar agora. Tente de novo em instantes.');ask([{t:'Tentar de novo',v:1}],()=>confirmBooking(1));return}
+  cliSave();
   await say(`Agendado, ${S.name.split(' ')[0]}! Seu horário de ${lab(S.day).toLowerCase()} às ${S.time} está reservado. Chegue 5 minutos antes.`);
   const wa=(cfg.wa||'').replace(/\D/g,'');
   if(wa.length>=10){const txt=`Olá! Agendei pelo chat:\n${S.svc.n} com ${S.barber}\n${lab(S.day)} às ${S.time}\nNome: ${S.name}${S.dep=='promised'?'\nVou pagar o sinal de '+brl(cfg.deposit)+' por Pix e envio o comprovante aqui.':''}`;
@@ -1213,9 +1223,16 @@ function instalar(){if(matchMedia('(display-mode: standalone)').matches||navigat
   a.onclick=async e=>{e.preventDefault();if(dip){dip.prompt();dip=null;a.remove()}else await say('No iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início.')};msgs.appendChild(a);scroll()}
 async function showLoyalty(tk){const {data}=await sb.rpc('loyalty_progress',{p_token:tk});if(!data)return;const r=data.reward||'um prêmio';
   await say(data.credits>0?`Cartão fidelidade: você tem ${r} para resgatar! Avise a barbearia no seu próximo atendimento.`:`Cartão fidelidade: a cada ${data.n} atendimentos você ganha ${r}. Você já tem ${data.visits%data.n} de ${data.n}.`)}
-async function joinWait(){await say('Qual é o seu nome?');S.wait=async v=>{S.name=v.slice(0,80);await say('E o seu WhatsApp, com DDD?');S.wait=wPhone}}
+async function joinWait(){const c=cliSaved();
+  if(!c){S.outraPessoa=false;await say('Qual é o seu nome?');S.wait=async v=>{S.name=v.slice(0,80);await say('E o seu WhatsApp, com DDD?');S.wait=wPhone};return}
+  await say(`Oi, ${c.nome.split(' ')[0]}! Que bom te ver de novo 👋\nConfere se é você: ${c.nome} • ${c.telefone}`);
+  ask([{t:'Sou eu, entrar na lista ✓',v:1},{t:'Corrigir meus dados',v:2},{t:'Outra pessoa',v:3}],async v=>{
+    if(v==1){S.name=c.nome;S.outraPessoa=false;return wPhone(c.telefone)}
+    S.outraPessoa=v==3;await say(v==3?'Sem problema! Qual é o nome de quem vai entrar na lista?':'Sem problema! Qual é o seu nome?');
+    S.wait=async x=>{S.name=x.slice(0,80);await say('E o seu WhatsApp, com DDD?');S.wait=wPhone}})}
 async function wPhone(v){if(v.replace(/\D/g,'').length<10){await say('Digite com DDD, por exemplo: (84) 99999-0000');S.wait=wPhone;return}
   S.phone=v.slice(0,25);const {error}=await sb.from('waitlist').insert({shop_id:cfg.id,day:key(S.day),barber:S.barber,svc:S.svc.n,name:S.name,phone:S.phone});
+  if(!error||error.code=='23505')cliSave();
   await say(error&&error.code!='23505'?'Não consegui salvar agora. Tente de novo em instantes.':'Pronto! Você está na lista de espera. Se abrir uma vaga, a barbearia chama você no WhatsApp.');ask([{t:'Escolher outro dia',v:1}],()=>askDay())}
 async function showPix(tk){const {data}=await sb.rpc('get_pix',{p_token:tk});
   if(!data||!data.key){await say('A barbearia ainda não cadastrou a chave Pix. Combine o sinal pelo WhatsApp.');return}
