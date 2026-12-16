@@ -2439,7 +2439,7 @@ const genPw=()=>{const c='abcdefghjkmnpqrstuvwxyz23456789';let o='';const r=cryp
 
 function accessHtml(n){const r=ST[n],p=(r&&r.perms)||{};
   const tg=(k,t,s,on)=>`<label class="eqsw row stg"><span class="nm">${t}<small>${s}</small></span><input type="checkbox" data-stp="${k}" ${on?'checked':''}><span></span></label>`;
-  const role=`<div class="strole"><button type="button" data-strl="colaborador" class="${!r||r.role!='lider'?'on':''}"><b>Colaborador</b><small>Vê a agenda de todos, mexe só na sua</small></button><button type="button" data-strl="lider" class="${r&&r.role=='lider'?'on':''}"><b>Líder</b><small>Mexe na agenda de todos</small></button></div>`;
+  const role=`<div class="strole"><button type="button" data-strl="colaborador" class="${r&&r.role=='colaborador'?'on':''}"><b>Colaborador</b><small>Vê a agenda de todos, mexe só na sua</small></button><button type="button" data-strl="lider" class="${!r||r.role!='colaborador'?'on':''}"><b>Líder</b><small>Mexe na agenda de todos</small></button></div>`;
   const perms=tg('past','Mexer em dias que já passaram','Marcar como concluído ou faltou depois do dia',p.past)+tg('contacts','Ver o telefone dos clientes','Sem isso, o telefone aparece escondido',p.contacts)+tg('caixa','Usar o caixa','Abrir e fechar o caixa, lançar entradas e saídas e fazer comandas',p.caixa)+tg('comissao','Ver a própria comissão','Quanto vai receber, atendimento por atendimento',p.comissao);
   const head=`<p class="eqsub">Acesso ao app</p><p class="fine">${esc(n)} entra com o próprio e-mail e senha e vê a agenda. Não vê faturamento, despesas, comissões dos outros nem as configurações da barbearia.</p>`;
   const pwf=`<label><small>Senha do colaborador</small><div class="stpwr"><input class="fi" id="stpw" type="text" autocomplete="off" maxlength="72" value="${genPw()}"><button type="button" class="stnv" data-stgen aria-label="Gerar outra senha">↻</button></div></label>`;
@@ -2450,7 +2450,7 @@ function accessHtml(n){const r=ST[n],p=(r&&r.perms)||{};
 
 function mountAccess(n,sh){const old=sh.querySelector('.stacc');if(old)old.remove();if(!n)return;
   const box=document.createElement('div');box.className='stacc';box.innerHTML=accessHtml(n);const er=sh.querySelector('#eqer');er.parentNode.insertBefore(box,er);
-  const R={role:(ST[n]&&ST[n].role)||'colaborador'},serr=t=>{const e=box.querySelector('#ster');if(e)e.textContent=t||''};
+  const R={role:(ST[n]&&ST[n].role)||'lider'},serr=t=>{const e=box.querySelector('#ster');if(e)e.textContent=t||''};
   const perms=()=>{const o={};box.querySelectorAll('[data-stp]').forEach(i=>o[i.dataset.stp]=i.checked);return o};
   const saveRow=async()=>{const r=ST[n];if(!r)return;const v={role:R.role,perms:perms()};const {error}=await sb.from('shop_staff').update(v).eq('id',r.id);if(error){serr('Não foi possível salvar a permissão.');return}Object.assign(r,v);tst('Permissões de '+n+' salvas.')};
   const send=(j,pw)=>{const msg=waMsg(n,j.email,pw),w=waNum(n);
