@@ -966,6 +966,14 @@ fbq('init','4891114447783632');fbq('init','975005328694572');fbq('track','PageVi
     <label for="pw">Senha (mínimo 6 caracteres)</label><input class="fi" id="pw" type="password" autocomplete="current-password">
     <p class="err" id="ae"></p>
     <button class="btn" id="signup">Criar minha conta grátis</button><button class="btn ghost" id="login">Já tenho conta? Entrar</button>
+    <button type="button" class="lnk" id="forgot" style="display:block;margin:12px auto 0">Esqueci minha senha</button>
+  </div></div></div>
+
+  <div class="view" id="v-reset"><div class="pane"><div class="card">
+    <h3>Crie uma senha nova</h3><p>Digite a nova senha da sua conta. Depois é só usar ela para entrar.</p>
+    <label for="npw">Nova senha (mínimo 6 caracteres)</label><input class="fi" id="npw" type="password" autocomplete="new-password">
+    <p class="err" id="re"></p>
+    <button class="btn" id="rsave">Salvar nova senha e entrar</button>
   </div></div></div>
 
   <div class="view" id="v-onb"><div class="pane"><div class="card">
@@ -1244,7 +1252,7 @@ async function cancelMine(t){const {data}=await sb.rpc('cancel_booking',{p_token
 $('#send').onclick=send;inp.onkeydown=e=>{if(e.key=='Enter')send()};
 
 /* ---------- DONO ---------- */
-const AUTHERR={'Invalid login credentials':'E-mail ou senha incorretos.','User already registered':'Este e-mail já tem conta. Toque em Entrar.','Email not confirmed':'Seu acesso já está liberado. Toque em Entrar de novo.'};
+const AUTHERR={'Invalid login credentials':'E-mail ou senha incorretos. Se esqueceu a senha, toque em “Esqueci minha senha”.','User already registered':'Este e-mail já tem conta. Toque em Entrar. Se esqueceu a senha, toque em “Esqueci minha senha”.','Email not confirmed':'Seu acesso já está liberado. Toque em Entrar de novo.'};
 const TRACK=true,CONTATO={wa:'5584998299967',email:''};
 const FBEV={cta_trial:'Lead',signup_done:'CompleteRegistration',checkout_m:'InitiateCheckout',checkout_v:'InitiateCheckout',whatsapp:'Contact'};
 function track(n){try{window.gtag&&gtag('event',n)}catch(_){}try{window.fbq&&(FBEV[n]?fbq('track',FBEV[n]):fbq('trackCustom',n))}catch(_){}return TRACK?sb.rpc('track_event',{p_name:n}).then(()=>{},()=>{}):Promise.resolve()}
@@ -1258,6 +1266,7 @@ async function auth0(up){const email=$('#em').value.trim(),password=$('#pw').val
   owner()}
 async function owner(){
   const {data:{session}}=await sb.auth.getSession();if(!session){show('v-auth');return}
+  if(RESETTING){show('v-reset');return}
   $('#sw').hidden=false;uemail=session.user.email||'';
   if(!q.has('loja')&&(await sb.rpc('is_admin')).data===true)return admin();
   const {data}=await sb.from('shops').select(SCOLS).eq('owner',session.user.id).maybeSingle();
@@ -1546,6 +1555,19 @@ function drawCli(){const el=$('#t-c'),td=key(new Date()),M={},N=shop.loyalty_n||
   el.querySelectorAll('[data-cc]').forEach(b=>b.onclick=()=>{CF.c=b.dataset.cc;drawCli()});$('#cd').onchange=e=>{CF.d=+e.target.value;drawCli()};crmWire(el);
   el.querySelectorAll('.rd').forEach(b=>b.onclick=async()=>{await sb.from('loyalty_redeems').insert({shop_id:shop.id,phone_key:b.dataset.k});clientes()})}
 $('#login').onclick=()=>auth(false);$('#signup').onclick=()=>auth(true);
+/* esqueci a senha: manda o link por e-mail; ao voltar pelo link, pede a senha nova */
+$('#forgot').onclick=async()=>{const b=$('#forgot'),ae=$('#ae'),email=$('#em').value.trim();ae.textContent='';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ae.textContent='Digite seu e-mail no campo acima e toque de novo em “Esqueci minha senha”.';$('#em').focus();return}
+  b.disabled=true;const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/?redefinir=1'});b.disabled=false;
+  ae.textContent=error?((error.status==429||/rate/i.test(error.message||''))?'Muitos pedidos em pouco tempo. Aguarde alguns minutos e tente de novo.':'Não foi possível enviar agora. Tente de novo em instantes.')
+   :'Pronto! Se esse e-mail tem conta, enviamos um link para criar uma senha nova. Veja a caixa de entrada e também o spam.'};
+let RESETTING=/type=recovery/.test(location.hash)||q.has('redefinir');
+sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){RESETTING=true;show('v-reset')}});
+$('#rsave').onclick=async()=>{const pw=$('#npw').value,re=$('#re'),b=$('#rsave');re.textContent='';
+  if(pw.length<6){re.textContent='A senha precisa ter pelo menos 6 caracteres.';return}
+  b.disabled=true;const {error}=await sb.auth.updateUser({password:pw});b.disabled=false;
+  if(error){re.textContent=/session|expired|missing/i.test(error.message||'')?'O link expirou. Volte, digite seu e-mail e toque em “Esqueci minha senha” de novo.':'Não foi possível salvar. '+(error.message||'');return}
+  RESETTING=false;history.replaceState(null,'',location.pathname);owner()};
 $('#sw').onclick=async()=>{await sb.auth.signOut();location.href=location.pathname+'?admin'};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-ev]');if(!t)return;const ev=t.dataset.ev,go='go' in t.dataset;
   if(!go){if(ev)track(ev);return}
