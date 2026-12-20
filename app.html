@@ -1398,7 +1398,7 @@ function drawPainel(){const el=$('#t-r'),r=rng(),m=met(r),q=met(prv(r)),cn={},fi
   `<div class="card"><h3>Serviços mais vendidos</h3>${lines(topN(m.act,b=>b.svc),v=>v+'x')}</div><div class="card"><h3>Desempenho dos profissionais</h3>${lines(topN(m.act,b=>b.barber),(v)=>v+' agend.')}<p style="margin-top:10px">Receita recebida</p>${lines(topN(m.dn,b=>b.barber,paid),brl)}</div>`;
   pwire(el,drawPainel);fillFree();painelX(el,r,m)}
 async function fin(){const el=$('#t-f');el.innerHTML='<div class="card"><p>Carregando…</p></div>';if(!await load())return fail(el);await loadX();drawFin()}
-function drawFin(){const el=$('#t-f'),r=rng(),m=met(r),ex=EX.filter(e=>e.day>=r[0]&&e.day<=r[1]),te=ex.reduce((a,e)=>a+Number(e.amount),0),cm=shop.commissions||{},byP=topN(m.dn.filter(b=>!(window.CMB&&CMB.has(b.id))),b=>b.barber,paid,50),com=byP.reduce((a,[n,v])=>a+v*(+cm[n]||0)/100,0)+(window.CMI||[]).filter(x=>x.day>=r[0]&&x.day<=r[1]).reduce((a,x)=>a+x.paid_amount*(+cm[x.barber]||0)/100,0),td=key(new Date()),dd=BK.filter(b=>b.day==td&&b.status=='concluido'),dex=EX.filter(e=>e.day==td).reduce((a,e)=>a+Number(e.amount),0),drc=dd.reduce((a,b)=>a+paid(b),0);
+function drawFin(){const el=$('#t-f'),r=rng(),m=met(r),ex=EX.filter(e=>e.day>=r[0]&&e.day<=r[1]),te=ex.reduce((a,e)=>a+Number(e.amount),0),cm=shop.commissions||{},byP=topN(m.dn.filter(b=>!(window.CMB&&CMB.has(b.id))),b=>b.barber,paid,50),com=window.CMCALC?r2(team().reduce((a,n)=>{const t=CMCALC(n,r,'todas');return a+t.svc+t.prod},0)):byP.reduce((a,[n,v])=>a+v*(+cm[n]||0)/100,0)+(window.CMI||[]).filter(x=>x.day>=r[0]&&x.day<=r[1]).reduce((a,x)=>a+x.paid_amount*(+cm[x.barber]||0)/100,0),td=key(new Date()),dd=BK.filter(b=>b.day==td&&b.status=='concluido'),dex=EX.filter(e=>e.day==td).reduce((a,e)=>a+Number(e.amount),0),drc=dd.reduce((a,b)=>a+paid(b),0);
   const cats={aluguel:'Aluguel',produtos:'Produtos',salarios:'Salários',contas:'Contas',marketing:'Marketing',outros:'Outros'};
   el.innerHTML=pbar()+`<div class="stats">${tile([brl(m.rec),'faturamento de atendimentos'])}${tile([brl(finX(r).vp),'venda de produtos'])}${tile([brl(finX(r).cl),'mensalidades do clube'])}${finX(r).cx?tile([brl(finX(r).cx),'comandas e entradas do caixa']):''}${tile([brl(te),'despesas'])}${tile([brl(com),'comissões do período'])}${tile([brl(m.rec+finX(r).vp+finX(r).cl+finX(r).cx-te-com),'resultado líquido estimado'])}</div><p style="color:var(--mu);font-size:13px;margin:0 2px 12px">Agendamentos futuros, cancelados e faltas não entram no faturamento. A receber: ${brl(m.pre)}.</p>`+
   `<div class="card"><h3>Por forma de pagamento</h3>${lines(topN(m.dn,b=>PM[b.pay_method]||'Sem forma',paid),brl)}</div>`+
@@ -2200,6 +2200,7 @@ function calc(n,r,show){const st=ST(),k=KM[st.fee_mode]||0,fc=+st.fee_card||0,pv
   const aj=AJ.filter(x=>x.barber===n&&inR(x.day)&&ok(x.day)),ak=t=>sum(aj.filter(x=>x.kind==t),x=>+x.amount);
   const t={it,pr,aj,n:it.length,fat:sum(it,x=>x.v),svc:sum(it,x=>x.com),prod:sum(pr,x=>x.com),pfat:sum(pr,x=>x.v),bonus:ak('bonus'),vale:ak('vale'),desc:ak('desconto'),taxas:sum(it,x=>x.fee)};
   t.total=r2(t.svc+t.prod+t.bonus-t.vale-t.desc);return t}
+window.CMCALC=calc;
 async function loadAJ(){try{const {data}=await sb.from('commission_adjustments').select('*').eq('shop_id',shop.id).order('day',{ascending:false}).limit(2000);AJ=data||[]}catch(_){AJ=[]}}
 
 /* tela cheia */
