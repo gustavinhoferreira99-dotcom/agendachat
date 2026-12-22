@@ -1518,6 +1518,11 @@ $('#forgot').onclick=async()=>{const b=$('#forgot'),ae=$('#ae'),email=$('#em').v
   ae.textContent=error?((error.status==429||/rate/i.test(error.message||''))?'Muitos pedidos em pouco tempo. Aguarde alguns minutos e tente de novo.':'Não foi possível enviar agora. Tente de novo em instantes.')
    :'Pronto! Se esse e-mail tem conta, enviamos um link para criar uma senha nova. Veja a caixa de entrada e também o spam.'};
 let RESETTING=/type=recovery/.test(location.hash)||q.has('redefinir');
+/* link de redefinir senha expirado ou já usado: o Supabase volta com #error_code=otp_expired; avisa em vez de só mostrar o login */
+(()=>{const h=new URLSearchParams(location.hash.replace(/^#/,''));const code=h.get('error_code')||q.get('error_code'),err=h.get('error')||q.get('error');
+  if(!code&&!err)return;RESETTING=false;history.replaceState(null,'',location.pathname+'?admin');
+  const msg=code=='otp_expired'||/expired|invalid/i.test(h.get('error_description')||'')?'Esse link para criar senha nova expirou ou já foi usado. Digite seu e-mail abaixo e toque em “Esqueci minha senha” uma vez só. Depois abra o link do e-mail mais recente.':'Não foi possível abrir esse link. Digite seu e-mail e toque em “Esqueci minha senha” de novo.';
+  const put=()=>{const ae=document.getElementById('ae');if(ae)ae.textContent=msg;const em=document.getElementById('em');if(em)em.focus()};put();setTimeout(put,600);setTimeout(put,1600)})();
 sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){RESETTING=true;show('v-reset')}});
 $('#rsave').onclick=async()=>{const pw=$('#npw').value,re=$('#re'),b=$('#rsave');re.textContent='';
   if(pw.length<6){re.textContent='A senha precisa ter pelo menos 6 caracteres.';return}
