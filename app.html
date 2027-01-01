@@ -858,7 +858,7 @@ html.cxprinting #cxprint.cupom{width:72mm;font:11px/1.35 monospace;padding:4mm}h
 #sttoast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;transition:.2s;z-index:9999;pointer-events:none}
 #sttoast.on{opacity:1;transform:translateX(-50%)}
 
-.perb{padding-bottom:12px}.perpl{flex-wrap:wrap}.pnav{display:flex;align-items:center;gap:10px;margin-top:10px}.pnav>div{flex:1;text-align:center;display:flex;flex-direction:column;line-height:1.25}.pnav b{font-size:15px}.pnav small{color:var(--mu);font-size:12.5px}
+.perb{padding-bottom:12px}.perdirty [data-cmpay]{pointer-events:none;opacity:.35}.perdirty [data-pap]{outline:3px solid var(--ac);outline-offset:2px}.perpl{flex-wrap:wrap}.pnav{display:flex;align-items:center;gap:10px;margin-top:10px}.pnav>div{flex:1;text-align:center;display:flex;flex-direction:column;line-height:1.25}.pnav b{font-size:15px}.pnav small{color:var(--mu);font-size:12.5px}
 .pnav button{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--bd);background:var(--sf);color:var(--tx);font-size:22px;font-weight:700;cursor:pointer;flex:none;touch-action:manipulation}.pnav button:active{transform:scale(.94)}
 .pnow{display:block;margin:8px auto 0;background:none;border:0;color:var(--ac);font:inherit;font-weight:700;font-size:13px;cursor:pointer}.pws{display:block;margin:10px 0 0;font-size:12.5px;color:var(--mu);text-align:center}.pws select{font:inherit;font-weight:700;color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:3px 6px;margin-left:4px}
 .cmfech{display:flex;align-items:center;gap:12px;border:1.5px solid var(--ac)!important}.cmfech>div{flex:1;min-width:0}.cmfech b{display:block}.cmfech small{color:var(--mu)}.cmfech .btn{width:auto;flex:none;padding:12px 16px}
@@ -1370,11 +1370,14 @@ const pcore=()=>{perLoad();const r=perR(P),L=perLab(P,r),ws=wkStart();return `<d
   <div class="pnav"><button type="button" data-po="-1" aria-label="Período anterior">‹</button><div><b>${L.t}</b><small>${L.r}</small></div><button type="button" data-po="1" aria-label="Próximo período">›</button></div>
   ${P.o?'<button type="button" class="pnow" data-po="0">Voltar para o atual</button>':''}
   ${P.m=='semana'?`<label class="pws">Minha semana começa no(a) <select data-pws>${WSN.map((n,i)=>`<option value="${i}" ${i==ws?'selected':''}>${n}</option>`).join('')}</select></label>`:''}
-  ${P.m=='custom'?`<div class="row" style="margin-top:8px;gap:10px;align-items:flex-end"><label style="flex:1;margin:0;font-size:12.5px;color:var(--mu)">De (início)<input type="date" class="fi" data-pa value="${P.a}" style="margin-top:4px"></label><label style="flex:1;margin:0;font-size:12.5px;color:var(--mu)">Até (fim)<input type="date" class="fi" data-pz value="${P.b}" style="margin-top:4px"></label></div>${P.a&&P.b&&P.a>P.b?'<p class="fine" style="color:#c92a2a;margin:6px 0 0">A data de início precisa ser antes da data de fim.</p>':''}`:''}`};
+  ${P.m=='custom'?`<div class="row" style="margin-top:8px;gap:10px;align-items:flex-end"><label style="flex:1;margin:0;font-size:12.5px;color:var(--mu)">De (início)<input type="date" class="fi" data-pa value="${P.a}" style="margin-top:4px"></label><label style="flex:1;margin:0;font-size:12.5px;color:var(--mu)">Até (fim)<input type="date" class="fi" data-pz value="${P.b}" style="margin-top:4px"></label></div><p class="fine" data-pe style="color:#c92a2a;margin:6px 0 0">${P.a&&P.b&&P.a>P.b?'A data de início precisa ser antes da data de fim.':''}</p><button type="button" class="btn" data-pap style="margin-top:8px">Ver este período</button>`:''}`};
 const pbar=()=>`<div class="card perb">${pcore()}</div>`;
 function pwire(el,fn){el.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{P.m=b.dataset.pm;P.o=0;if(P.m=='custom'&&!(P.a&&P.b)){const r=perR({m:'semana'});P.a=r[0];P.b=key(new Date())}perSave();fn()});
   el.querySelectorAll('[data-po]').forEach(b=>b.onclick=()=>{const v=+b.dataset.po;P.o=v?(+P.o||0)+v:0;fn()});
-  const a=el.querySelector('[data-pa]'),z=el.querySelector('[data-pz]'),w=el.querySelector('[data-pws]');if(a)a.onchange=()=>{P.a=a.value;P.o=0;perSave();fn()};if(z)z.onchange=()=>{P.b=z.value;P.o=0;perSave();fn()};
+  const a=el.querySelector('[data-pa]'),z=el.querySelector('[data-pz]'),w=el.querySelector('[data-pws]');/* não redesenhar a cada mudança: no iPhone isso fechava o calendário no meio da escolha. Só vale ao tocar em "Ver este período" */
+  const ap=el.querySelector('[data-pap]'),pe=el.querySelector('[data-pe]');el.classList.remove('perdirty');
+  if(a&&z&&ap){const mk=()=>{el.classList.toggle('perdirty',a.value!=P.a||z.value!=P.b);if(pe)pe.textContent=el.classList.contains('perdirty')?'Toque em “Ver este período” para usar as datas novas.':''};a.oninput=a.onchange=z.oninput=z.onchange=mk;
+    ap.onclick=()=>{if(!a.value||!z.value)return pe.textContent='Escolha as duas datas.';if(a.value>z.value)return pe.textContent='A data de início precisa ser antes da data de fim.';P.a=a.value;P.b=z.value;P.o=0;perSave();fn()}}
   if(w)w.onchange=async()=>{const v=+w.value;try{localStorage.setItem('agws:'+shop.slug,v)}catch(_){}try{if(window.EQ&&EQ.setSet)await EQ.setSet({...EQ.set(),week_start:v})}catch(_){}fn()}}
 const fail=el=>{el.innerHTML='<div class="card"><h3>Não foi possível carregar</h3><p>Confira sua conexão e abra a aba de novo.</p></div>'};
 async function painel(){const el=$('#t-r');el.innerHTML='<div class="card"><p>Carregando…</p></div>';if(!await load())return fail(el);await loadX();drawPainel()}
@@ -2842,7 +2845,7 @@ async function regData(reg){const [m,c]=await Promise.all([sb.from('cash_moves')
 function drawHist(){const r=HR();
   wr.innerHTML=`<div class="cmin">${top('Histórico de caixas',dmy(r[0])+' a '+dmy(r[1]),'reg')}
   <div class="card cmf"><div class="cmseg">${[['mes','Este mês'],['passado','Mês passado'],['custom','Período']].map(([k,l])=>`<button type="button" data-hper="${k}" class="${HF.per==k?'on':''}">${l}</button>`).join('')}</div>
-  ${HF.per=='custom'?`<div class="row"><input type="date" class="fi" id="hxa" value="${HF.a||r[0]}"><input type="date" class="fi" id="hxb" value="${HF.b||r[1]}"></div>`:''}</div>
+  ${HF.per=='custom'?`<div class="row"><input type="date" class="fi" id="hxa" value="${HF.a||r[0]}"><input type="date" class="fi" id="hxb" value="${HF.b||r[1]}"></div><p class="fine" id="hxe" style="color:#c92a2a;margin:6px 0 0"></p><button type="button" class="btn" data-hxap style="margin-top:8px">Ver este período</button>`:''}</div>
   <div class="card">${HIS.map(h=>`<button type="button" class="cxl" data-hx="${h.id}"><span class="t">${dmy(h.day).slice(0,5)}</span><span class="d">${h.status=='aberto'?'<span class="bdg trial">Aberto</span>':'<span class="bdg ok">Fechado</span>'} ${hhmm(h.opened_at)}${h.closed_at?' às '+hhmm(h.closed_at):''}<small>Inicial ${brl(h.opening_amount)}${h.counted_cash!=null?' · contado '+brl(h.counted_cash):''}</small></span><b>›</b></button>`).join('')||'<p>Nenhum caixa nesse período.</p>'}</div></div>`;wr.scrollTop=0}
 async function openDet(id){const reg=HIS.find(h=>h.id==id)||(await sb.from('cash_registers').select('*').eq('id',id).single()).data;if(!reg)return;
   const D=await regData(reg),save=[CMD,CIT];CMD=D.cm;CIT=D.its;const L=lines(reg,D.mv,D.cm,bkIn(reg)),T=totals(L);CMD=save[0];CIT=save[1];HD={reg,L,T};VIEW='det';
@@ -2874,14 +2877,14 @@ window.openComanda=async bk=>{await Promise.all([loadReg(),window.EQ?EQ.load():0
 
 wr.addEventListener('input',e=>{if(VIEW=='cmd'&&e.target.matches('#ccd,#ccr,[data-ip],[data-spv]')){clearTimeout(wr._t);wr._t=setTimeout(()=>{const a=document.activeElement,id=a&&(a.id||''),ds=a&&a.dataset?{...a.dataset}:{},pos=a&&a.selectionStart;readCmd();drawCmd();
   const sel=id?'#'+id:Object.keys(ds).length?`[data-${Object.keys(ds)[0].replace(/[A-Z]/g,c=>'-'+c.toLowerCase())}="${Object.values(ds)[0]}"]`:null,n=sel&&wr.querySelector(sel);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}},500)}});
-wr.addEventListener('change',e=>{if(VIEW=='cmd'&&e.target.matches('[data-ib],[data-spm]')){readCmd();drawCmd()}
-  if(e.target.matches('#hxa,#hxb')){HF.a=wr.querySelector('#hxa').value;HF.b=wr.querySelector('#hxb').value;openHist()}});
+wr.addEventListener('change',e=>{if(VIEW=='cmd'&&e.target.matches('[data-ib],[data-spm]')){readCmd();drawCmd()}});
 wr.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
   if(d.m){const g=b.closest('[data-pm]');g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));if(g.dataset.pm=='one'){readCmd();CM.pay=[{method:d.m}];drawCmd()}return}
   if(d.cxc){const k=CMD.find(x=>x.id==d.cxc);return openCmd(k)}
   if(d.cxl){const [k,id]=d.cxl.split(':');if(k=='entrada'||k=='saida'||k=='vale'||k=='cmd')lineSheet(k,id);return}
   if(d.hx)return openDet(d.hx);
   if(d.hper){HF.per=d.hper;return openHist()}
+  if(d.hxap!=null){const a=wr.querySelector('#hxa').value,z=wr.querySelector('#hxb').value,m=wr.querySelector('#hxe');if(!a||!z)return m.textContent='Escolha as duas datas.';if(a>z)return m.textContent='A data de início precisa ser antes da data de fim.';HF.a=a;HF.b=z;return openHist()}
   if(d.iq){readCmd();const [n,s]=d.iq.split(':').map(Number),i=CM.items[n];i.qty=Math.max(1,Math.min(999,i.qty+s));return drawCmd()}
   if(d.ir!=null){readCmd();const [x]=CM.items.splice(+d.ir,1);if(x&&x.id)CM.del.push(x.id);return drawCmd()}
   if(d.spr!=null){readCmd();CM.pay.splice(+d.spr,1);return drawCmd()}
